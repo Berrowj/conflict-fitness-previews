@@ -9,8 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Saira+Condensed:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="../assets/poster-class.jpg">
-  <link rel="preload" as="image" href="../assets/poster-promo-welcome.jpg">
+  <link rel="preload" as="image" href="../assets/hero-main-conflict.jpg">
   <style>
 /* Hallmark · shape: full-bleed-cinema · genre: editorial-reel · theme: conflict-reel (by request)
  * hero: CinemaReel · nav: push-down-crimson-drawer · footer: cinema-credits · enrichment: live-track-switcher · signature: six-track-cinema-hud
@@ -54,16 +53,17 @@
       --rule-hud: oklch(98% 0.004 90 / .22);
       --shadow-track: 0 2px 14px oklch(5% 0.008 255 / .44);
       --scrim-coach-low: oklch(5% 0.008 255 / .34);
-      --scrim-top-1: oklch(4% 0.008 255 / .84);
-      --scrim-top-2: oklch(4% 0.008 255 / .58);
-      --scrim-bot-1: oklch(4% 0.008 255 / .79);
-      --scrim-bot-2: oklch(4% 0.008 255 / .68);
-      --scrim-bot-3: oklch(4% 0.008 255 / .55);
-      --scrim-bot-4: oklch(4% 0.008 255 / .13);
-      --scrim-left-1: oklch(4% 0.008 255 / .80);
-      --scrim-left-2: oklch(4% 0.008 255 / .55);
-      --scrim-left-3: oklch(4% 0.008 255 / .38);
-      --scrim-left-4: oklch(4% 0.008 255 / .15);
+      --scrim-top-1: oklch(7% 0.009 255 / .62);
+      --mask-cinema-fade: linear-gradient(90deg, transparent 0%, oklch(5% 0.008 50) 24%, oklch(5% 0.008 50) 100%);
+      --scrim-top-2: oklch(7% 0.009 255 / .18);
+      --scrim-bot-1: oklch(7% 0.009 255 / .64);
+      --scrim-bot-2: oklch(7% 0.009 255 / .42);
+      --scrim-bot-3: oklch(7% 0.009 255 / .16);
+      --scrim-bot-4: oklch(7% 0.009 255 / .05);
+      --scrim-left-1: oklch(10% 0.010 255 / .92);
+      --scrim-left-2: oklch(10% 0.010 255 / .56);
+      --scrim-left-3: oklch(10% 0.010 255 / .24);
+      --scrim-left-4: oklch(10% 0.010 255 / .06);
       --hairline: 1px solid var(--color-rule);
       color-scheme: dark;
     }
@@ -514,54 +514,32 @@
       color: var(--color-ink);
     }
 
-    .cinema-wall {
+    .cinema-stage-media {
       position: absolute;
       z-index: -4;
-      inset: 0;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0;
-      width: 100%;
+      inset: 0 0 0 auto;
+      width: clamp(520px, 50vw, 720px);
       height: 100svh;
       overflow: hidden;
-      background: var(--color-paper-2);
+      background: var(--color-paper);
       color: var(--color-ink);
-    }
-
-    .panel {
-      position: relative;
-      min-width: 0;
-      height: 100%;
-      overflow: hidden;
-      isolation: isolate;
-      background: var(--color-paper-2);
-      color: var(--color-ink);
-    }
-
-    .panel + .panel::after {
-      content: "";
-      position: absolute;
-      z-index: 4;
-      inset: 0 auto 0 0;
-      width: 1px;
-      background: var(--panel-divider);
+      -webkit-mask-image: var(--mask-cinema-fade);
+      mask-image: var(--mask-cinema-fade);
     }
 
     .media-layer {
       position: absolute;
       inset: 0;
       overflow: hidden;
-      transition: opacity .65s var(--ease), transform 1.05s var(--ease);
+      transition: opacity .55s var(--ease);
     }
 
     html.js .media-layer {
       opacity: 0;
-      transform: scale(1.035);
     }
 
     html.js .media-layer.is-visible {
       opacity: 1;
-      transform: scale(1);
     }
 
     .media-layer img,
@@ -572,26 +550,11 @@
       height: 100%;
       max-width: none;
       object-fit: cover;
-      object-position: var(--position, 50% 50%);
-      filter: saturate(.8) contrast(1.08);
+      object-position: var(--position, 50% 24%);
     }
 
     .media-layer img {
-      animation: photographic-drift 16s linear infinite alternate;
-      animation-play-state: paused;
-    }
-
-    .media-layer.is-visible img {
-      animation-play-state: running;
-    }
-
-    .cinema.is-paused .media-layer img {
-      animation-play-state: paused;
-    }
-
-    @keyframes photographic-drift {
-      from { transform: scale(1); }
-      to { transform: scale(1.065); }
+      filter: saturate(.84) contrast(1.06);
     }
 
     .cinema-scrim {
@@ -600,19 +563,8 @@
       inset: 0;
       pointer-events: none;
       background:
-        linear-gradient(180deg, var(--scrim-top-1) 0%, var(--scrim-top-2) 13%, transparent 38%),
-        linear-gradient(90deg, var(--scrim-bot-1) 0%, var(--scrim-bot-2) 31%, var(--scrim-bot-3) 54%, var(--scrim-bot-4) 78%),
-        linear-gradient(0deg, var(--scrim-left-1) 0%, var(--scrim-left-3) 41%, var(--scrim-left-4) 100%);
-    }
-
-    .cinema-grain {
-      position: absolute;
-      z-index: -2;
-      inset: 0;
-      pointer-events: none;
-      opacity: .035;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.9' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
-      background-size: 180px 180px;
+        linear-gradient(90deg, var(--color-paper) 0%, var(--color-paper) 34%, var(--scrim-left-2) 50%, var(--scrim-left-4) 72%, transparent 86%),
+        linear-gradient(180deg, var(--scrim-top-1) 0%, transparent 24%, transparent 66%, var(--scrim-bot-1) 100%);
     }
 
     .cinema-header {
@@ -758,12 +710,11 @@
     .track-title {
       display: block;
       font-family: var(--font-display);
-      font-size: clamp(32px, min(4.4vw, 7.35svh), 95px);
-      font-weight: 800;
-      letter-spacing: -.027em;
-      line-height: 1.02;
+      font-size: clamp(24px, min(2.7vw, 4.4svh), 40px);
+      font-weight: 700;
+      letter-spacing: -.015em;
+      line-height: 1.08;
       white-space: nowrap;
-      text-transform: uppercase;
       text-shadow: var(--shadow-track);
       transform-origin: left center;
       transition: transform .4s var(--ease);
@@ -991,8 +942,9 @@
     /* Statement */
 
     .statement {
-      background: var(--color-field);
-      color: var(--color-accent-ink);
+      background: var(--color-paper-2);
+      color: var(--color-ink);
+      border-block: var(--hairline);
     }
 
     .statement-inner {
@@ -1004,8 +956,8 @@
     }
 
     .statement h2 {
-      font-size: clamp(50px, 7.1vw, 140px);
-      line-height: .91;
+      font-size: clamp(34px, 4.4vw, 62px);
+      line-height: 1.04;
     }
 
     .statement h2 span {
@@ -1055,7 +1007,7 @@
     .coaches-head h2,
     .visit h2,
     .faq h2 {
-      font-size: clamp(56px, 6.3vw, 118px);
+      font-size: clamp(36px, 4.4vw, 66px);
       line-height: 1.02;
     }
 
@@ -1541,18 +1493,17 @@
     }
 
     @media (max-width: 819px) {
-      .cinema-wall {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .panel:not(:first-child) {
-        display: none;
+      .cinema-stage-media {
+        inset: 0;
+        width: 100%;
+        -webkit-mask-image: none;
+        mask-image: none;
       }
 
       .cinema-scrim {
         background:
-          linear-gradient(180deg, var(--scrim-top-1), var(--scrim-top-2) 18%, var(--scrim-left-3) 50%, var(--scrim-bot-1) 100%),
-          linear-gradient(90deg, var(--scrim-left-1), var(--scrim-left-2) 65%, var(--scrim-left-3));
+          linear-gradient(180deg, var(--scrim-top-1) 0%, transparent 28%, var(--scrim-bot-2) 62%, var(--scrim-bot-1) 100%),
+          linear-gradient(90deg, var(--scrim-left-2) 0%, var(--scrim-left-3) 65%, transparent 100%);
       }
 
       .cinema-header {
@@ -2292,12 +2243,12 @@
               K1 &amp; Thai
               <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
             </a>
-            <a class="drawer-link" href="#reel" data-select-track="2">
-              Kids
+            <a class="drawer-link" href="#reel" data-select-track="1">
+              Women &amp; Padwork
               <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
             </a>
-            <a class="drawer-link" href="#reel" data-select-track="3">
-              Conditioning
+            <a class="drawer-link" href="#reel" data-select-track="2">
+              Kids
               <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
             </a>
             <a class="drawer-link" href="#schedule">
@@ -2345,26 +2296,13 @@
   <div id="pageContent">
     <main>
       <section class="cinema" id="reel" aria-labelledby="reelTitle" aria-roledescription="carousel">
-        <div class="cinema-wall" aria-hidden="true">
-          <div class="panel" data-panel="0">
-            <div class="media-layer is-visible">
-              <video muted loop playsinline preload="metadata" poster="../assets/poster-class.jpg" src="../assets/video-class.mp4" tabindex="-1"></video>
-            </div>
-          </div>
-          <div class="panel" data-panel="1">
-            <div class="media-layer is-visible">
-              <video muted loop playsinline preload="metadata" poster="../assets/poster-promo-welcome.jpg" src="../assets/video-promo-welcome.mp4" tabindex="-1"></video>
-            </div>
-          </div>
-          <div class="panel" data-panel="2">
-            <div class="media-layer is-visible">
-              <video muted loop playsinline preload="metadata" poster="../assets/poster-raw-pads.jpg" src="../assets/video-raw-pads.mp4" tabindex="-1"></video>
-            </div>
+        <div class="cinema-stage-media" id="cinemaMedia" aria-hidden="true">
+          <div class="media-layer is-visible" data-source="../assets/hero-main-conflict.mp4">
+            <video autoplay muted loop playsinline preload="metadata" poster="../assets/hero-main-conflict.jpg" src="../assets/hero-main-conflict.mp4" tabindex="-1"></video>
           </div>
         </div>
 
         <div class="cinema-scrim" aria-hidden="true"></div>
-        <div class="cinema-grain" aria-hidden="true"></div>
 
         <header class="cinema-header">
           <a class="wordmark" href="#reel" aria-label="Conflict Fitness home">
@@ -2395,13 +2333,13 @@
               <li>
                 <button class="track" type="button" data-track="0" aria-pressed="true" aria-controls="trackDetails">
                   <span class="track-number">[01]</span>
-                  <span class="track-title">All-levels K1 &amp; Thai</span>
+                  <span class="track-title">Adult K1 &amp; Thai</span>
                 </button>
               </li>
               <li>
                 <button class="track" type="button" data-track="1" aria-pressed="false" aria-controls="trackDetails">
                   <span class="track-number">[02]</span>
-                  <span class="track-title">1-on-1 Personal Training</span>
+                  <span class="track-title">Women &amp; Padwork</span>
                 </button>
               </li>
               <li>
@@ -2413,19 +2351,7 @@
               <li>
                 <button class="track" type="button" data-track="3" aria-pressed="false" aria-controls="trackDetails">
                   <span class="track-number">[04]</span>
-                  <span class="track-title">Conditioning &amp; S&amp;C</span>
-                </button>
-              </li>
-              <li>
-                <button class="track" type="button" data-track="4" aria-pressed="false" aria-controls="trackDetails">
-                  <span class="track-number">[05]</span>
-                  <span class="track-title">Women &amp; Padwork</span>
-                </button>
-              </li>
-              <li>
-                <button class="track" type="button" data-track="5" aria-pressed="false" aria-controls="trackDetails">
-                  <span class="track-number">[06]</span>
-                  <span class="track-title">Clinch &amp; Fight Prep</span>
+                  <span class="track-title">Conditioning &amp; PT</span>
                 </button>
               </li>
             </ol>
@@ -2434,11 +2360,11 @@
           <aside class="hud" id="hud" aria-label="Reel controls">
             <div class="hud-meta mono">
               <span class="hud-label"><span class="record-light" aria-hidden="true"></span>Active Track</span>
-              <span class="hud-count"><strong id="activeNumber">01</strong> / 06</span>
+              <span class="hud-count"><strong id="activeNumber">01</strong> / 04</span>
             </div>
 
             <div class="hud-copy" id="trackDetails" aria-live="off" aria-atomic="true">
-              <h2 class="display" id="activeTitle">All-levels K1 &amp; Thai</h2>
+              <h2 class="display" id="activeTitle">Adult K1 &amp; Thai</h2>
               <p id="activeDetail">Mon, Wed, Thu, Fri, Sat. Beginners and women welcome, £12 card drop-in.</p>
             </div>
 
@@ -2458,8 +2384,6 @@
               <span class="progress-segment"></span>
               <span class="progress-segment"></span>
               <span class="progress-segment"></span>
-              <span class="progress-segment"></span>
-              <span class="progress-segment"></span>
             </div>
 
             <div class="reel-controls">
@@ -2470,7 +2394,7 @@
               <button type="button" id="pauseReel" aria-pressed="false">
                 <svg class="pause-icon" aria-hidden="true"><use href="#icon-pause"/></svg>
                 <svg class="play-icon" aria-hidden="true"><use href="#icon-play"/></svg>
-                <span>Pause reel</span>
+                <span>Pause video</span>
               </button>
               <button type="button" id="nextTrack" aria-label="Next track">
                 Next
@@ -2812,79 +2736,40 @@
 
       const tracks = [
         {
-          title: "All-levels K1 & Thai",
+          title: "Adult K1 & Thai",
           detail: "Mon, Wed, Thu, Fri, Sat. Beginners and women welcome, £12 card drop-in.",
           cta: "View timetable",
           href: "#schedule",
-          media: [
-            film("video-class.mp4", "poster-class.jpg"),
-            film("video-promo-welcome.mp4", "poster-promo-welcome.jpg"),
-            film("video-raw-pads.mp4", "poster-raw-pads.jpg")
-          ]
-        },
-        {
-          title: "1-on-1 Personal Training",
-          detail: "1-hour bespoke sessions. £45 standard or £20 add-on for members.",
-          cta: "Book on Wix",
-          href: "https://www.conflictfitness.co.uk/booking-calendar/open-gym-pt",
-          media: [
-            photo("col-pt-pads.jpg"),
-            photo("bw-pt-pads.jpg"),
-            photo("col-josh-coaching.jpg", "50% 40%")
-          ]
-        },
-        {
-          title: "Kids Ages 7 to 12",
-          detail: "Mondays 17:30-18:30. £10 PAYG or £60 monthly via Wix.",
-          cta: "See Kids plan",
-          href: "#plans",
-          media: [
-            photo("col-josh-coaching.jpg", "50% 42%"),
-            photo("bw-gloves.jpg"),
-            photo("col-smile-spar.jpg", "50% 42%")
-          ]
-        },
-        {
-          title: "Conditioning & S&C",
-          detail: "Tuesdays 19:00-20:00. All abilities welcome outdoors and indoors.",
-          cta: "Tuesday slot",
-          href: "#schedule",
-          media: [
-            photo("sc-rower-smile.jpg"),
-            film("video-skipping.mp4", "poster-skipping.jpg"),
-            photo("sc-assault-bike.jpg")
-          ]
+          media: film("hero-main-conflict.mp4", "hero-main-conflict.jpg", "50% 24%")
         },
         {
           title: "Women & Padwork",
           detail: "Supportive coached padwork and drills. Ladies kickboxing coming soon.",
           cta: "Join classes",
           href: "#plans",
-          media: [
-            photo("col-women-pads.jpg"),
-            film("video-raw-pads.mp4", "poster-raw-pads.jpg"),
-            photo("col-woman-ring.jpg", "50% 40%")
-          ]
+          media: film("clip-pads-graded.mp4", "clip-pads-graded.jpg", "50% 22%")
         },
         {
-          title: "Clinch & Fight Prep",
-          detail: "Thu 18:00 Clinch and Sun 11:30 Sparring. Call first if new.",
-          cta: "Call Josh",
-          href: "tel:+447867770122",
-          media: [
-            film("video-ig-stencil.mp4", "poster-ig-stencil.jpg"),
-            film("video-fight-prep.mp4", "poster-fight-prep.jpg"),
-            photo("bw-josh-ring.jpg", "50% 40%")
-          ]
+          title: "Kids Ages 7 to 12",
+          detail: "Mondays 17:30-18:30. £10 PAYG or £60 monthly via Wix.",
+          cta: "See Kids plan",
+          href: "#plans",
+          media: photo("col-josh-coaching.jpg", "50% 35%")
+        },
+        {
+          title: "Conditioning & PT",
+          detail: "Tuesday 19:00 S&C plus 1-hour personal training from £45.",
+          cta: "Book PT",
+          href: "https://www.conflictfitness.co.uk/booking-calendar/open-gym-pt",
+          media: film("clip-warmup-graded.mp4", "clip-warmup-graded.jpg", "50% 22%")
         }
       ];
 
       const root = document.documentElement;
       const cinema = document.getElementById("reel");
-      const panels = [...document.querySelectorAll(".panel")];
+      const stageMedia = document.getElementById("cinemaMedia");
       const trackIndex = document.getElementById("trackIndex");
       const trackButtons = [...document.querySelectorAll(".track")];
-      const hud = document.getElementById("hud");
       const title = document.getElementById("activeTitle");
       const detail = document.getElementById("activeDetail");
       const copy = document.getElementById("trackDetails");
@@ -2895,7 +2780,6 @@
       const progress = [...document.querySelectorAll(".progress-segment")];
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const mobile = window.matchMedia("(max-width: 819px)");
-      const hoverCapable = window.matchMedia("(hover: hover) and (pointer: fine)");
 
       const drawer = document.getElementById("drawer");
       const page = document.getElementById("pageContent");
@@ -2903,50 +2787,36 @@
       const closeMenu = document.getElementById("closeMenu");
       const drawerShade = document.getElementById("drawerShade");
 
-      const duration = 10000;
       let active = 0;
-      let elapsed = 0;
-      let lastTime = performance.now();
       let paused = reducedMotion.matches;
       let inView = true;
       let menuOpen = false;
-      let hoveringTracks = false;
-      let hoveringHud = false;
-      let keyboardFocus = false;
       let keyboardMode = false;
       let renderVersion = 0;
-      let currentFrame = 0;
       let closingTimer = 0;
+      let lastTime = performance.now();
+      let currentFrame = 0;
 
       const imageCache = new Map();
-
-      function twoDigits(value) {
-        return String(value).padStart(2, "0");
-      }
+      function twoDigits(value) { return String(value).padStart(2, "0"); }
 
       function preloadImage(src) {
         if (!imageCache.has(src)) {
           const image = new Image();
           image.decoding = "async";
-
           const ready = new Promise(resolve => {
             image.onload = () => resolve(true);
             image.onerror = () => resolve(false);
           });
-
           image.src = src;
           imageCache.set(src, { image, ready });
         }
-
         return imageCache.get(src).ready;
       }
 
       function warmTrack(index) {
-        const track = tracks[index];
-        track.media.forEach((item, position) => {
-          if (mobile.matches && position !== 0) return;
-          preloadImage(item.poster || item.src);
-        });
+        const item = tracks[index].media;
+        preloadImage(item.poster || item.src);
       }
 
       function mediaAllowed() {
@@ -2955,28 +2825,20 @@
 
       function syncPlayback() {
         cinema.classList.toggle("is-paused", !mediaAllowed());
-
-        panels.forEach((panel, index) => {
-          const isDisplayed = !mobile.matches || index === 0;
-
-          panel.querySelectorAll("video").forEach(video => {
-            const current = video.parentElement.classList.contains("is-visible");
-
-            if (current && isDisplayed && mediaAllowed()) {
-              video.muted = true;
-              video.defaultMuted = true;
-              video.playsInline = true;
-
-              const attempt = video.play();
-              if (attempt) attempt.catch(() => {});
-            } else {
-              video.pause();
-            }
-          });
+        stageMedia.querySelectorAll("video").forEach(video => {
+          const isCurrent = video.parentElement.classList.contains("is-visible");
+          if (isCurrent && mediaAllowed()) {
+            video.muted = true;
+            video.defaultMuted = true;
+            video.playsInline = true;
+            const attempt = video.play();
+            if (attempt) attempt.catch(() => {});
+          } else {
+            video.pause();
+          }
         });
-
         pauseButton.setAttribute("aria-pressed", String(paused));
-        pauseButton.querySelector("span").textContent = paused ? "Play reel" : "Pause reel";
+        pauseButton.querySelector("span").textContent = paused ? "Play video" : "Pause video";
       }
 
       function createLayer(item) {
@@ -2984,7 +2846,6 @@
         layer.className = "media-layer";
         layer.style.setProperty("--position", item.position);
         layer.dataset.source = item.src;
-
         if (item.type === "video") {
           const video = document.createElement("video");
           video.muted = true;
@@ -3005,74 +2866,51 @@
           image.src = item.src;
           layer.append(image);
         }
-
         return layer;
       }
 
       function discardLayer(layer) {
         const video = layer.querySelector("video");
-
         if (video) {
           video.pause();
           video.removeAttribute("src");
           video.load();
         }
-
         layer.remove();
       }
 
-      async function swapWall(index) {
+      async function swapMedia(index) {
         const version = ++renderVersion;
-        const items = tracks[index].media;
-
-        const readiness = items.map((item, panelIndex) => {
-          if (mobile.matches && panelIndex !== 0) return Promise.resolve(true);
-          return preloadImage(item.poster || item.src);
-        });
-
+        const item = tracks[index].media;
         await Promise.race([
-          Promise.all(readiness),
-          new Promise(resolve => window.setTimeout(resolve, 850))
+          preloadImage(item.poster || item.src),
+          new Promise(resolve => window.setTimeout(resolve, 750))
         ]);
-
         if (version !== renderVersion) return;
 
-        panels.forEach((panel, panelIndex) => {
-          const item = items[panelIndex];
-          const current = panel.querySelector(".media-layer.is-visible");
+        const current = stageMedia.querySelector(".media-layer.is-visible");
+        if (current && current.dataset.source === item.src) return;
+        stageMedia.querySelectorAll(".media-layer:not(.is-visible)").forEach(discardLayer);
 
-          if (current && current.dataset.source === item.src) return;
+        const nextLayer = createLayer(item);
+        stageMedia.append(nextLayer);
 
-          panel.querySelectorAll(".media-layer:not(.is-visible)").forEach(discardLayer);
-
-          const nextLayer = createLayer(item);
-          panel.append(nextLayer);
-
-          requestAnimationFrame(() => {
-            if (version !== renderVersion || !nextLayer.isConnected) {
-              discardLayer(nextLayer);
-              return;
-            }
-
-            nextLayer.classList.add("is-visible");
-
-            if (current) {
-              current.classList.remove("is-visible");
-
-              const oldVideo = current.querySelector("video");
-              if (oldVideo) oldVideo.pause();
-
-              window.setTimeout(() => {
-                if (!current.classList.contains("is-visible")) {
-                  discardLayer(current);
-                }
-              }, reducedMotion.matches ? 0 : 750);
-            }
-
-            syncPlayback();
-          });
+        requestAnimationFrame(() => {
+          if (version !== renderVersion || !nextLayer.isConnected) {
+            discardLayer(nextLayer);
+            return;
+          }
+          nextLayer.classList.add("is-visible");
+          if (current) {
+            current.classList.remove("is-visible");
+            const oldVideo = current.querySelector("video");
+            if (oldVideo) oldVideo.pause();
+            window.setTimeout(() => {
+              if (!current.classList.contains("is-visible")) discardLayer(current);
+            }, reducedMotion.matches ? 0 : 620);
+          }
+          syncPlayback();
         });
-
         warmTrack((index + 1) % tracks.length);
       }
 
@@ -3080,10 +2918,7 @@
         progress.forEach((segment, index) => {
           segment.classList.toggle("is-complete", index < active);
           segment.classList.toggle("is-current", index === active);
-
-          if (index === active) {
-            segment.style.setProperty("--progress", String(Math.min(1, elapsed / duration)));
-          }
+          segment.style.setProperty("--progress", index === active ? "1" : "0");
         });
       }
 
@@ -3091,10 +2926,7 @@
         const next = (index + tracks.length) % tracks.length;
         const changed = active !== next;
         const track = tracks[next];
-
         active = next;
-        elapsed = 0;
-        lastTime = performance.now();
 
         trackButtons.forEach((button, position) => {
           button.setAttribute("aria-pressed", String(position === active));
@@ -3105,7 +2937,6 @@
         detail.textContent = track.detail;
         cta.querySelector("span").textContent = track.cta;
         cta.setAttribute("href", track.href);
-
         if (track.href.startsWith("https://")) {
           cta.setAttribute("target", "_blank");
           cta.setAttribute("rel", "noopener noreferrer");
@@ -3118,75 +2949,27 @@
           copy.classList.remove("is-changing");
           void copy.offsetWidth;
           copy.classList.add("is-changing");
-          swapWall(active);
+          swapMedia(active);
         }
 
         if (options.announce) {
           announcement.textContent =
             `Track ${active + 1} of ${tracks.length}. ${track.title}. ${track.detail}`;
         }
-
         updateProgress();
       }
 
       function setPaused(value) {
         paused = value;
-        lastTime = performance.now();
         syncPlayback();
       }
 
-      function shouldAdvance() {
-        return mediaAllowed() &&
-          !hoveringTracks &&
-          !hoveringHud &&
-          !keyboardFocus;
-      }
-
-      function tick(time) {
-        const delta = Math.min(100, Math.max(0, time - lastTime));
-        lastTime = time;
-
-        if (shouldAdvance()) {
-          elapsed += delta;
-
-          if (elapsed >= duration) {
-            selectTrack(active + 1);
-          } else {
-            progress[active].style.setProperty("--progress", String(elapsed / duration));
-          }
-        }
-
-        currentFrame = requestAnimationFrame(tick);
-      }
-
-      panels.forEach((panel, index) => {
-        const layer = panel.querySelector(".media-layer");
-        layer.dataset.source = tracks[0].media[index].src;
-      });
-
       trackButtons.forEach((button, index) => {
-        button.addEventListener("pointerenter", event => {
-          if (hoverCapable.matches && event.pointerType !== "touch") {
-            hoveringTracks = true;
-
-            if (index !== active) selectTrack(index);
-          }
-        });
-
         button.addEventListener("click", () => {
           selectTrack(index, { announce: true });
         });
-
-        button.addEventListener("focus", () => {
-          if (keyboardMode) {
-            keyboardFocus = true;
-            selectTrack(index, { announce: true });
-          }
-        });
-
         button.addEventListener("keydown", event => {
           let destination;
-
           switch (event.key) {
             case "ArrowDown":
             case "ArrowRight":
@@ -3205,92 +2988,34 @@
             default:
               return;
           }
-
           event.preventDefault();
           keyboardMode = true;
           trackButtons[destination].focus({ preventScroll: true });
+          selectTrack(destination, { announce: true });
         });
-      });
-
-      trackIndex.addEventListener("pointerleave", () => {
-        hoveringTracks = false;
-      });
-
-      hud.addEventListener("pointerenter", event => {
-        if (hoverCapable.matches && event.pointerType !== "touch") {
-          hoveringHud = true;
-        }
-      });
-
-      hud.addEventListener("pointerleave", () => {
-        hoveringHud = false;
-      });
-
-      document.addEventListener("keydown", event => {
-        if (event.key === "Tab" || event.key.startsWith("Arrow")) {
-          keyboardMode = true;
-        }
-      }, true);
-
-      document.addEventListener("pointerdown", () => {
-        keyboardMode = false;
-        keyboardFocus = false;
-      }, true);
-
-      cinema.addEventListener("focusin", event => {
-        if (keyboardMode && (trackIndex.contains(event.target) || hud.contains(event.target))) {
-          keyboardFocus = true;
-        }
-      });
-
-      cinema.addEventListener("focusout", event => {
-        if (!trackIndex.contains(event.relatedTarget) && !hud.contains(event.relatedTarget)) {
-          keyboardFocus = false;
-        }
       });
 
       document.getElementById("previousTrack").addEventListener("click", () => {
         selectTrack(active - 1, { announce: true });
       });
-
       document.getElementById("nextTrack").addEventListener("click", () => {
         selectTrack(active + 1, { announce: true });
       });
-
-      pauseButton.addEventListener("click", () => {
-        setPaused(!paused);
-      });
+      pauseButton.addEventListener("click", () => setPaused(!paused));
 
       if ("IntersectionObserver" in window) {
         const observer = new IntersectionObserver(entries => {
           inView = entries[0].isIntersecting;
-          lastTime = performance.now();
           syncPlayback();
         }, { threshold: .05 });
-
         observer.observe(cinema);
       }
 
-      document.addEventListener("visibilitychange", () => {
-        lastTime = performance.now();
-        syncPlayback();
-
-        if (document.hidden) {
-          cancelAnimationFrame(currentFrame);
-        } else {
-          cancelAnimationFrame(currentFrame);
-          currentFrame = requestAnimationFrame(tick);
-        }
-      });
-
+      document.addEventListener("visibilitychange", syncPlayback);
       reducedMotion.addEventListener("change", event => {
         if (event.matches) setPaused(true);
       });
-
-      mobile.addEventListener("change", () => {
-        syncPlayback();
-        warmTrack((active + 1) % tracks.length);
-      });
+      mobile.addEventListener("change", () => syncPlayback());
 
       function measureDrawer() {
         const height = Math.ceil(drawer.getBoundingClientRect().height);
@@ -3437,7 +3162,7 @@
       updateProgress();
       syncPlayback();
       warmTrack(1);
-      currentFrame = requestAnimationFrame(tick);
+      
     })();
   </script>
 </body>

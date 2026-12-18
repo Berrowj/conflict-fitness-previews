@@ -17,7 +17,7 @@
     :root {
       --color-paper: oklch(97% 0.004 240);
       --color-white: oklch(99% 0.003 240);
-      --color-studio: oklch(18% 0.015 65);
+      --color-studio: oklch(10.5% 0.008 55);
       --color-obsidian: oklch(13.5% 0.010 245);
       --color-slate-surface: oklch(24.5% 0.012 245);
       --color-ink: oklch(18% 0.012 245);
@@ -30,9 +30,10 @@
       --color-rule: oklch(84% 0.008 240);
       --color-rule-strong: oklch(68% 0.010 240);
       --color-hero-rim: oklch(98% 0.004 240 / .45);
-      --color-scrim-top: oklch(8% 0.010 65 / .30);
-      --color-scrim-mid: oklch(8% 0.010 65 / .22);
-      --color-scrim-deep: oklch(8% 0.010 65 / .78);
+      --mask-studio-fade: linear-gradient(90deg, transparent 0%, oklch(5% 0.008 50) 20%, oklch(5% 0.008 50) 80%, transparent 100%);
+      --color-scrim-top: oklch(8% 0.008 55 / .34);
+      --color-scrim-mid: oklch(8% 0.008 55 / .18);
+      --color-scrim-deep: oklch(8% 0.008 55 / .44);
       --color-card-top: oklch(12% 0.012 245 / .92);
       --color-card-low: oklch(12% 0.012 245 / .62);
       --color-film-top: oklch(10% 0.010 245 / .08);
@@ -396,43 +397,32 @@
       place-items: center;
     }
     .hero-films {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0;
       position: absolute;
       inset: 0;
       z-index: -3;
+      display: flex;
+      justify-content: center;
+      background: var(--color-studio);
+      color: var(--color-ink-light);
       overflow: hidden;
     }
     .hero-films video {
-      width: 100%;
+      width: min(100%, 660px);
       height: 100%;
-      min-width: 0;
-      min-height: 0;
       object-fit: cover;
-      filter: saturate(.65) sepia(.12);
+      object-position: center 15%;
+      -webkit-mask-image: var(--mask-studio-fade);
+      mask-image: var(--mask-studio-fade);
     }
-    .hero-films video:first-child { object-position: 48% center; }
-    .hero-films video:last-child { object-position: 58% center; }
     .hero::before {
       content: "";
       position: absolute;
       z-index: -2;
       inset: 0;
       background:
+        linear-gradient(90deg, var(--color-studio) 0%, var(--color-studio) 22%, transparent 36%, transparent 64%, var(--color-studio) 78%, var(--color-studio) 100%),
         linear-gradient(180deg, var(--color-scrim-top), transparent 28%, transparent 68%, var(--color-scrim-top)),
-        radial-gradient(ellipse at center, transparent 15%, var(--color-scrim-mid) 100%),
         var(--color-scrim-deep);
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      opacity: .06;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.75' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
-      background-size: 180px;
     }
     .hero-copy {
       width: 100%;
@@ -679,59 +669,27 @@
 
     /* Panoramic film */
 
-    .panorama {
-      position: relative;
-      isolation: isolate;
-      width: 100%;
-      margin: 0;
-      background: var(--color-obsidian);
-      color: var(--color-ink-light);
+    .spaces {
+      padding-block: 0 var(--section);
     }
-    .film-strip {
-      display: flex;
-      width: 100%;
-      gap: 0;
-      overflow: hidden;
+    .diptych {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6);
     }
-    .film-frame {
+    .diptych figure {
       position: relative;
-      flex: 1 1 25%;
-      min-width: 0;
-      height: clamp(410px, 46vw, 780px);
       overflow: hidden;
+      border-radius: 16px;
+      aspect-ratio: 4 / 3;
       background: var(--color-slate-surface);
     }
-    .film-frame img, .film-frame video {
+    .diptych img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: saturate(.72);
-    }
-    .film-frame:nth-child(2) img { object-position: 50% 40%; }
-    .film-frame:nth-child(3) img { object-position: 48% 35%; }
-    .film-frame:nth-child(4) img { object-position: 50% 18%; }
-    .panorama::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, var(--color-film-top) 45%, var(--color-film-low));
-      pointer-events: none;
-    }
-    .film-caption {
-      position: absolute;
-      bottom: clamp(22px, 3vw, 48px);
-      left: var(--edge);
-      right: var(--edge);
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-3);
-    }
-    .film-mark {
-      width: clamp(160px, 15vw, 220px);
-      height: auto;
-      object-fit: contain;
+      object-position: 50% 25%;
+      filter: saturate(.88) contrast(1.04);
     }
 
     /* Weekly programme */
@@ -1016,9 +974,12 @@
     }
 
     @media (max-width: 819px) {
-      .hero-films { grid-template-columns: minmax(0, 1fr); }
-      .hero-films video:last-child { display: none; }
-      .hero-films video:first-child { object-position: 50% center; }
+      .hero-films video { width: 100%; object-position: center 15%; -webkit-mask-image: none; mask-image: none; }
+      .hero::before {
+        background:
+          linear-gradient(180deg, var(--color-scrim-top), transparent 28%, transparent 66%, var(--color-scrim-top)),
+          var(--color-scrim-deep);
+      }
       .site-header { padding-top: max(var(--space-5), env(safe-area-inset-top)); }
       .header-left { order: 1; }
       .header-left .header-link { display: none; }
@@ -1046,9 +1007,7 @@
       .day { grid-template-columns: minmax(95px, .65fr) 2fr; }
       .schedule-grid { row-gap: 0; }
       .schedule-column + .schedule-column { border-top: 0; }
-      .film-strip { flex-wrap: wrap; }
-      .film-frame { flex-basis: 50%; height: 62vw; }
-      .film-mark { width: 164px; }
+      .diptych { grid-template-columns: minmax(0, 1fr); }
       .ledger-row { grid-template-columns: 1fr auto; row-gap: var(--space-2); }
       .ledger-row dd:not(.price) { grid-column: 1 / -1; grid-row: 2; }
       .ledger-row .price { grid-column: 2; grid-row: 1; }
@@ -1088,8 +1047,7 @@
       .day { grid-template-columns: 1fr; }
       .lesson { font-size: 14px; }
       .lesson .mono { font-size: 12px; }
-      .film-caption { bottom: 16px; }
-      .film-mark { width: 144px; }
+
       .film-control { font-size: var(--space-3); gap: var(--space-2); }
       .circle-icon { width: 44px; height: 44px; }
       .footer-inner { grid-template-columns: minmax(0, 1fr); }
@@ -1240,13 +1198,9 @@
   <main>
     <section class="hero" id="home" aria-labelledby="hero-title" data-film>
       <div class="hero-films" aria-hidden="true">
-        <video id="skipping-film" muted loop playsinline preload="metadata"
-               poster="../assets/poster-skipping.jpg">
-          <source src="../assets/video-skipping.mp4" type="video/mp4">
-        </video>
-        <video id="class-film" muted loop playsinline preload="metadata"
-               poster="../assets/poster-class.jpg" data-desktop>
-          <source src="../assets/video-class.mp4" type="video/mp4">
+        <video id="main-film" autoplay muted loop playsinline preload="metadata"
+               poster="../assets/hero-main-conflict.jpg">
+          <source src="../assets/hero-main-conflict.mp4" type="video/mp4">
         </video>
       </div>
 
@@ -1269,7 +1223,7 @@
           </span>
         </a>
         <button class="film-control" type="button" data-paused="true"
-                aria-controls="skipping-film class-film">
+                aria-controls="main-film">
           <span class="film-label">Play film</span>
           <span class="circle-icon" aria-hidden="true">
             <svg class="icon pause-icon"><use href="#pause"/></svg>
@@ -1334,33 +1288,14 @@
       </div>
     </section>
 
-    <section class="panorama" id="spaces" aria-label="Training spaces" data-film>
-      <div class="film-strip">
-        <figure class="film-frame">
-          <video id="pads-film" muted loop playsinline preload="none"
-                 poster="../assets/poster-raw-pads.jpg" aria-label="Pad training at Conflict Fitness">
-            <source src="../assets/video-raw-pads.mp4" type="video/mp4">
-          </video>
+    <section class="spaces wrap" id="spaces" aria-label="Training spaces">
+      <div class="diptych">
+        <figure>
+          <img src="../assets/col-smile-spar.jpg" alt="Friendly pad and glove work at Conflict Fitness" loading="lazy" width="600" height="900">
         </figure>
-        <figure class="film-frame">
-          <img src="../assets/col-pt-pads.jpg" alt="One-to-one pad training" loading="lazy" width="600" height="900">
+        <figure>
+          <img src="../assets/col-pt-pads.jpg" alt="Coached one-to-one training in the ring" loading="lazy" width="600" height="900">
         </figure>
-        <figure class="film-frame">
-          <img src="../assets/col-smile-spar.jpg" alt="A smile during sparring practice" loading="lazy" width="600" height="900">
-        </figure>
-        <figure class="film-frame">
-          <img src="../assets/sc-rower-smile.jpg" alt="Strength and conditioning on the rowing machine" loading="lazy" width="600" height="900">
-        </figure>
-      </div>
-      <div class="film-caption">
-        <img class="film-mark" src="../assets/logo-light-ink.png" alt="" width="960" height="161">
-        <button class="film-control" type="button" data-paused="true" aria-controls="pads-film">
-          <span class="film-label">Play film</span>
-          <span class="circle-icon" aria-hidden="true">
-            <svg class="icon pause-icon"><use href="#pause"/></svg>
-            <svg class="icon play-icon"><use href="#play"/></svg>
-          </span>
-        </button>
       </div>
     </section>
 
