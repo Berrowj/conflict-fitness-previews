@@ -1227,6 +1227,19 @@
   box-shadow: var(--space-1) var(--space-1) 0 var(--color-accent-deep);
 }
 
+#arcadeIntro .arcade-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+#arcadeIntro .arcade-rematch {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  font-size: 13px;
+  font-weight: 600;
+}
+
 #arcadeIntro .arcade-location {
   margin: 0;
   color: var(--color-ink-2);
@@ -1335,6 +1348,20 @@
     border-color 160ms ease, transform 120ms ease;
 }
 
+#arcadeIntro .pad-special {
+  border-color: var(--color-accent);
+}
+
+#arcadeIntro .arcade-controls .arcade-enter {
+  flex: 1 1 100%;
+  width: 100%;
+  max-width: none;
+  min-height: 58px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
 #arcadeIntro .arcade-controls .btn:active {
   transform: translateY(2px);
 }
@@ -1371,8 +1398,12 @@
   }
 
   #arcadeIntro .arcade-location {
-    max-width: 96px;
-    font-size: 12px;
+    display: none;
+  }
+
+  #arcadeIntro .arcade-controls .arcade-enter {
+    min-height: 54px;
+    font-size: 15px;
   }
 
   #arcadeIntro .arcade-pad {
@@ -2022,7 +2053,12 @@
   <div class="arcade-cabinet">
     <header class="arcade-header">
       <h2 class="arcade-title" id="arcadeTitle">Team Conflict</h2>
-      <p class="arcade-location">Old Woking, Surrey</p>
+      <div class="arcade-meta">
+        <p class="arcade-location">Old Woking, Surrey</p>
+        <button type="button" id="restartFightBtn" class="btn btn-ghost arcade-rematch">
+          Rematch
+        </button>
+      </div>
     </header>
 
     <div class="arcade-screen">
@@ -2046,16 +2082,13 @@
       <div class="arcade-pad-group">
         <button type="button" id="padPunch" class="btn btn-ghost pad-btn">Punch</button>
         <button type="button" id="padKick" class="btn btn-ghost pad-btn">Kick</button>
-        <button type="button" id="padSpecial" class="btn btn-red pad-btn">Special</button>
+        <button type="button" id="padSpecial" class="btn btn-ghost pad-btn pad-special">Special</button>
       </div>
     </div>
 
     <div class="arcade-controls">
-      <button type="button" id="enterGymBtn" class="btn btn-red">
-        Enter the gym
-      </button>
-      <button type="button" id="restartFightBtn" class="btn btn-ghost">
-        Rematch
+      <button type="button" id="enterGymBtn" class="btn btn-red arcade-enter">
+        Skip the game. Enter the gym
       </button>
     </div>
 
