@@ -6,6 +6,12 @@
   <meta name="theme-color" content="#100e0d">
   <meta name="description" content="Train with Conflict Fitness in Old Woking. Adult K1 and Muay Thai, children's classes, strength and conditioning, and personal training.">
   <title>Conflict Fitness | Muay Thai &amp; Kickboxing in Old Woking</title>
+  <link rel="canonical" href="https://www.conflictfitness.co.uk/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.conflictfitness.co.uk/">
+  <meta property="og:title" content="Conflict Fitness | Muay Thai &amp; Kickboxing in Old Woking">
+  <meta property="og:description" content="Train with Conflict Fitness in Old Woking. Adult K1 and Muay Thai, children's classes, strength and conditioning, and personal training.">
+  <meta property="og:image" content="https://www.conflictfitness.co.uk/assets/hero-main-conflict.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -320,49 +326,80 @@
     .mast-actions {
       display: flex;
       align-items: center;
-      gap: var(--space-4);
+      gap: var(--space-5);
     }
 
     .mast-actions .btn {
-      min-height: 48px;
-      padding-inline: var(--space-5);
+      height: 44px;
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--color-ink-2);
+      font-size: 14px;
+      line-height: 1;
+      font-weight: 500;
+      gap: var(--space-2);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 6px;
+      text-decoration-color: var(--color-rule-strong);
+      transition: color 220ms var(--ease), text-decoration-color 220ms var(--ease);
+    }
+
+    .mast-actions .btn:hover {
+      transform: none;
+      color: var(--color-ink);
+      text-decoration-color: var(--color-ink);
+    }
+
+    .mast-actions .btn .icon {
+      width: 14px;
+      height: 14px;
+    }
+
+    .mast-actions .btn:hover .icon {
+      transform: translateY(2px);
     }
 
     .circle-button {
       display: inline-flex;
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
       justify-content: center;
       flex: 0 0 auto;
-      gap: var(--space-1);
-      width: 64px;
-      height: 64px;
+      gap: var(--space-2);
+      width: auto;
+      min-width: 44px;
+      height: 44px;
       min-height: 44px;
-      border: 1px solid currentColor;
-      border-radius: 50%;
-      color: var(--color-ink);
-      font-size: 13px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--color-ink-2);
+      font-size: 14px;
       line-height: 1;
-      font-weight: 600;
-      transition: transform 300ms var(--ease);
+      font-weight: 500;
+      transition: color 220ms var(--ease);
     }
 
     .circle-button:hover {
-      transform: rotate(-7deg);
-      background: var(--color-ink);
-      color: var(--color-paper);
+      transform: none;
+      background: transparent;
+      color: var(--color-ink);
     }
 
     .menu-lines {
-      width: 22px;
-      height: 7px;
+      width: 16px;
+      height: 6px;
       border-block: 1.5px solid currentColor;
-      transform: skewX(-25deg);
     }
 
     .circle-button .icon {
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
     }
 
     .hero {
@@ -980,11 +1017,11 @@
     }
 
     .review blockquote {
-      max-width: 16ch;
+      max-width: 22ch;
       font-family: var(--font-display);
-      font-size: clamp(48px, 7.8vw, 144px);
+      font-size: clamp(38px, 5.4vw, 96px);
       font-weight: 400;
-      line-height: 1.045;
+      line-height: 1.06;
       text-transform: uppercase;
     }
 
@@ -1643,13 +1680,18 @@
         padding-inline: var(--space-4);
       }
 
+      .wordmark img {
+        width: clamp(136px, 38vw, 176px);
+      }
+
       .mast-actions {
-        gap: var(--space-2);
+        gap: var(--space-4);
       }
 
       .mast-actions .btn {
+        height: 44px;
         min-height: 44px;
-        padding-inline: var(--space-3);
+        padding: 0;
         font-size: 13px;
       }
 
@@ -1658,9 +1700,15 @@
       }
 
       .circle-button {
-        width: 54px;
-        height: 54px;
-        font-size: 12px;
+        width: auto;
+        height: 44px;
+        min-height: 44px;
+        padding: 0;
+        font-size: 13px;
+      }
+
+      .menu-lines {
+        width: 15px;
       }
 
       .menu-top {
@@ -1888,7 +1936,7 @@
 
     @media (max-width: 379px) {
       .wordmark img {
-        width: 146px;
+        width: 132px;
       }
 
       .masthead {
@@ -1896,17 +1944,18 @@
       }
 
       .mast-actions {
-        gap: var(--space-2);
+        gap: var(--space-3);
       }
 
       .mast-actions .btn {
-        padding-inline: var(--space-2);
+        padding: 0;
         font-size: 12px;
       }
 
       .mast-actions .circle-button {
-        width: 48px;
-        height: 48px;
+        width: auto;
+        height: 44px;
+        font-size: 12px;
       }
 
       .hero-hud {
@@ -1962,11 +2011,12 @@
       }
 
       .mast-actions .circle-button {
-        width: 48px;
-        height: 48px;
+        width: auto;
+        height: 44px;
       }
 
       .mast-actions .btn {
+        height: 44px;
         min-height: 44px;
       }
 
@@ -2491,7 +2541,7 @@
           </a>
           <a
             class="btn btn-ghost"
-            href="https://www.conflictfitness.co.uk/booking-calendar/open-gym-pt"
+            href="https://team-conflict-limited.odoo.com/form?product=pts-woking"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -2559,13 +2609,13 @@
       <div class="wrap">
         <figure>
           <blockquote>
-            <span class="quote-mark">“</span>Since joining conflict, my confidence has improved dramatically.<span class="quote-mark">”</span>
+            <span class="quote-mark">“</span>Since joining, my ability, mental sharpness and fitness have increased to a level I didn’t feel possible.<span class="quote-mark">”</span>
           </blockquote>
           <figcaption>
-            <cite>Local Gym UK</cite>
+            <cite>Jack Berrow</cite>
             <a
               class="text-link"
-              href="https://www.conflictfitness.co.uk/reviews"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Team%20Conflict%2C%20Woking&amp;query_place_id=ChIJFeCK0MrZdUgRpTGxEyhvZmk"
               target="_blank"
               rel="noopener noreferrer"
             >
