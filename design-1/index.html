@@ -2854,7 +2854,7 @@
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const permitted = () => !motion.matches;
-    const autoOpen = () => !motion.matches && new URLSearchParams(location.search).has("arcade");
+    const autoOpen = () => !motion.matches && !new URLSearchParams(location.search).has("skip");
 
     const W = 240;
     const H = 135;
