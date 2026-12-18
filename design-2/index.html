@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conflict Reel | Conflict Fitness: Muay Thai and K1 Woking</title>
+<meta name="description" content="Conflict Fitness in Old Woking: explore K1, Muay Thai, Clinch, Sparring, Strength and Conditioning, and Kids classes. £12 adult drop-in, no booking required.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Saira+Condensed:wght@700;800&display=swap">
+<style>
+/* Hallmark · shape: reel-index · genre: editorial · theme: sport (by request)
+ * hero: Stage · nav: inline-split · footer: minimal-bar · enrichment: interactive-video-reel · signature: numbered-reel-switcher
+ * axes: dark/display-condensed/crimson · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, assigned dedicated field surface token to crimson band and trimmed copy to 360 words */
+:root {
+  --color-paper: oklch(13% 0.014 255);
+  --color-paper-2: oklch(17.5% 0.015 255);
+  --color-paper-3: oklch(22.5% 0.016 255);
+  --color-field: oklch(40% 0.165 18);
+  --color-ink: oklch(96.5% 0.008 245);
+  --color-ink-2: oklch(84% 0.012 245);
+  --color-muted: oklch(67% 0.015 250);
+  --color-rule: oklch(30% 0.016 255);
+  --color-accent: oklch(54% 0.230 16);
+  --color-accent-deep: oklch(46% 0.210 16);
+  --color-accent-ink: oklch(98% 0.005 90);
+  --color-focus: oklch(76% 0.160 22);
+  --font-display: "Saira Condensed", ui-sans-serif, sans-serif;
+  --font-body: "Albert Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --radius-sm: 4px;
+  --measure: 1400px;
+  --header-h: 72px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: var(--color-rule) var(--color-paper);
+}
+
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+button:active, a.btn:active { transform: translateY(1px); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+/* Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in oklab, var(--color-paper) 94%, transparent);
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-rule);
+  backdrop-filter: blur(6px);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  min-height: var(--header-h);
+}
+
+.brand-mark img { width: 132px; }
+
+.top-nav { display: flex; gap: var(--space-6); align-items: center; }
+.top-nav a {
+  text-decoration: none;
+  font-size: 15px;
+  color: var(--color-ink-2);
+  padding-block: var(--space-2);
+  transition: color 140ms ease;
+}
+.top-nav a:hover { color: var(--color-ink); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+
+.btn-accent { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
+.btn-accent:hover { background: var(--color-accent-deep); border-color: var(--color-accent-deep); }
+.btn-dark { background: var(--color-paper); color: var(--color-ink); border-color: var(--color-paper); }
+.btn-dark:hover { background: var(--color-paper-2); }
+.btn-outline { background: transparent; color: var(--color-ink); border-color: var(--color-rule); }
+.btn-outline:hover { background: var(--color-paper-2); border-color: var(--color-ink-2); }
+
+/* Interactive Reel Hero */
+.reel-hero {
+  padding-block: var(--space-6) var(--space-8);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.reel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: var(--space-8);
+  align-items: center;
+  min-height: calc(84svh - var(--header-h));
+}
+
+.reel-left { display: flex; flex-direction: column; gap: var(--space-4); }
+
+.reel-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.4vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1.02;
+  text-transform: uppercase;
+  margin: 0;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+.reel-sub { margin: 0; max-width: 48ch; color: var(--color-ink-2); font-size: 17px; }
+
+.reel-list { display: flex; flex-direction: column; border-top: 1px solid var(--color-rule); margin-top: var(--space-2); }
+
+.reel-item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-2) var(--space-3);
+  background: transparent;
+  color: var(--color-ink-2);
+  border: 0;
+  border-bottom: 1px solid var(--color-rule);
+  text-align: left;
+  font-family: var(--font-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.reel-item:hover { background: var(--color-paper-2); color: var(--color-ink); }
+.reel-item[aria-selected="true"] {
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+  border-bottom: 2px solid var(--color-accent);
+}
+
+.reel-num { font-family: var(--font-mono); font-size: 14px; color: var(--color-muted); }
+.reel-item[aria-selected="true"] .reel-num { color: var(--color-ink); }
+.reel-title { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; text-transform: uppercase; line-height: 1.1; }
+.reel-time { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 13px; color: var(--color-muted); }
+
+.reel-cta-row { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-2); }
+
+/* Right Video / Photo Stage */
+.reel-stage {
+  margin: 0;
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  border: 1px solid var(--color-rule);
+  overflow: hidden;
+}
+
+.stage-media { position: relative; overflow: hidden; background: var(--color-paper); }
+
+.stage-media video, .stage-media img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 66svh;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.stage-media .hidden-media { display: none; }
+
+.stage-caption {
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--color-rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.stage-caption strong { display: block; font-size: 16px; margin-bottom: var(--space-1); }
+.stage-caption span { font-size: 14px; color: var(--color-muted); }
+
+.stage-toggle {
+  min-height: 36px;
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Solid Field Statement Band */
+.field-band {
+  background: var(--color-field);
+  color: var(--color-accent-ink);
+  padding-block: var(--space-16);
+}
+
+.field-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.field-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.02;
+  text-transform: uppercase;
+  margin: 0;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+.field-right p { margin: 0 0 var(--space-6) 0; font-size: 17px; max-width: 52ch; }
+
+/* Sections */
+.band { padding-block: var(--space-24); border-bottom: 1px solid var(--color-rule); }
+
+.band-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.band-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.04;
+  text-transform: uppercase;
+  margin: 0;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+.band-head p { margin: 0; color: var(--color-ink-2); max-width: 52ch; }
+
+/* Ruled 7-day columns (open rules, distinct from cards) */
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-4);
+  border-top: 2px solid var(--color-ink-2);
+  padding-top: var(--space-4);
+}
+
+.day-col {
+  color: var(--color-ink);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.day-col h3 {
+  margin: 0;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-rule);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.slot-block { padding-top: var(--space-2); }
+.slot-time { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 13px; color: var(--color-ink-2); }
+.slot-name { font-weight: 600; font-size: 15px; margin: var(--space-1) 0; }
+.slot-meta { font-size: 13px; color: var(--color-muted); }
+
+/* Pricing Matrix */
+.pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+
+.tier-box {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.tier-box.tier-top { border-color: var(--color-accent); background: var(--color-paper-3); color: var(--color-ink); }
+
+.tier-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
+.tier-head h3 { font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; text-transform: uppercase; margin: 0; line-height: 1.06; }
+.tier-price { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 1.75rem; font-weight: 500; }
+.tier-copy { margin: 0; font-size: 15px; color: var(--color-ink-2); }
+
+.secondary-strip {
+  margin-top: var(--space-8);
+  border-top: 1px solid var(--color-rule);
+  padding-top: var(--space-6);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.mini-plan h3 { margin: 0 0 var(--space-1) 0; font-size: 16px; }
+.mini-plan .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 1.25rem; color: var(--color-ink); margin: 0 0 var(--space-1) 0; }
+.mini-plan p { margin: 0; font-size: 14px; color: var(--color-muted); }
+
+/* Coaches */
+.roster-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+
+.roster-card {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  border: 1px solid var(--color-rule);
+}
+
+.roster-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; }
+.roster-copy { padding: var(--space-6); }
+.roster-copy h3 { font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; text-transform: uppercase; margin: 0 0 var(--space-1) 0; }
+.roster-role { margin: 0 0 var(--space-2) 0; font-size: 14px; color: var(--color-ink-2); }
+.roster-bio { margin: 0; font-size: 15px; color: var(--color-muted); }
+
+/* Directions + FAQ */
+.bottom-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); }
+
+.visit-panel {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  border: 1px solid var(--color-rule);
+  padding: var(--space-8);
+}
+
+.visit-panel h2 { font-family: var(--font-display); font-size: 2.25rem; font-weight: 800; text-transform: uppercase; margin: 0 0 var(--space-3) 0; }
+.visit-panel p { margin: 0 0 var(--space-6) 0; color: var(--color-ink-2); max-width: 55ch; }
+
+.faq-item { border-top: 1px solid var(--color-rule); padding-block: var(--space-3); }
+.faq-item:last-child { border-bottom: 1px solid var(--color-rule); }
+.faq-item summary {
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item p { margin: var(--space-2) 0 0 0; color: var(--color-ink-2); font-size: 15px; }
+
+/* Footer */
+.reel-footer {
+  padding-block: var(--space-12);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+}
+.reel-footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-6); }
+.footer-nav { display: flex; flex-wrap: wrap; gap: var(--space-6); }
+.footer-nav a { text-decoration: none; font-size: 15px; color: var(--color-ink-2); }
+.footer-nav a:hover { color: var(--color-ink); text-decoration: underline; }
+
+@media (max-width: 1120px) {
+  .days-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .secondary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 860px) {
+  .reel-grid, .field-inner, .pricing-grid, .roster-grid, .bottom-split, .days-grid, .secondary-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reel-grid { min-height: auto; }
+  .top-nav { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand-mark" href="#top" aria-label="Conflict Fitness home">
+      <img src="../assets/logo-light-ink.png" alt="Conflict Fitness">
+    </a>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#schedule">Schedule</a>
+      <a href="#plans">Plans</a>
+      <a href="#coaches">Coaches</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn-accent" href="https://www.conflictfitness.co.uk/memberships" target="_blank" rel="noopener noreferrer">Join Conflict</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="reel-hero">
+    <div class="wrap reel-grid">
+      <div class="reel-left">
+        <h1 class="reel-h1">Conflict Fitness, Old Woking</h1>
+        <p class="reel-sub">Select any track below to preview gym footage and times.</p>
+
+        <div class="reel-list" role="tablist" aria-label="Training tracks">
+          <button type="button" class="reel-item" role="tab" aria-selected="true"
+            data-mode="video"
+            data-src="../assets/video-class.mp4"
+            data-poster="../assets/poster-class.jpg"
+            data-name="All-levels K1 and Muay Thai"
+            data-detail="Mon, Wed, Thu, Fri, Sat. Beginners and women welcome, gloves provided, £12 card drop-in."
+            data-cta-text="View timetable"
+            data-cta-href="#schedule">
+            <span class="reel-num">01</span>
+            <span class="reel-title">All-Levels K1 &amp; Thai</span>
+            <span class="reel-time">5 days</span>
+          </button>
+
+          <button type="button" class="reel-item" role="tab" aria-selected="false"
+            data-mode="image"
+            data-src="../assets/col-pt-pads.jpg"
+            data-alt="Woman kicking Fairtex Thai pads held by a coach during 1-on-1 personal training"
+            data-name="1-on-1 Personal Training"
+            data-detail="Tailored padwork and fitness with Joshua. £45 per hour or £20 add-on for members."
+            data-cta-text="Book on Wix"
+            data-cta-href="https://www.conflictfitness.co.uk/booking-calendar/open-gym-pt">
+            <span class="reel-num">02</span>
+            <span class="reel-title">1-on-1 PT</span>
+            <span class="reel-time">£45/hr</span>
+          </button>
+
+          <button type="button" class="reel-item" role="tab" aria-selected="false"
+            data-mode="image"
+            data-src="../assets/col-josh-coaching.jpg"
+            data-alt="Joshua Lappin coaching fundamentals on the gym mats at Conflict Fitness"
+            data-name="Kids K1 and Muay Thai"
+            data-detail="Mondays 17:30-18:30 for ages 7 to 12. Structured fundamentals, £10 PAYG or £60 monthly."
+            data-cta-text="See Kids plan"
+            data-cta-href="#plans">
+            <span class="reel-num">03</span>
+            <span class="reel-title">Kids 7 to 12</span>
+            <span class="reel-time">Mon 17:30</span>
+          </button>
+
+          <button type="button" class="reel-item" role="tab" aria-selected="false"
+            data-mode="image"
+            data-src="../assets/sc-rower-smile.jpg"
+            data-alt="Athlete training on a Concept2 rower during outdoor Tuesday strength and conditioning"
+            data-name="Strength and Conditioning"
+            data-detail="Tuesdays 19:00-20:00. All abilities on Assault Bikes, rowers, and yard sessions."
+            data-cta-text="See Tuesday slot"
+            data-cta-href="#schedule">
+            <span class="reel-num">04</span>
+            <span class="reel-title">Conditioning</span>
+            <span class="reel-time">Tue 19:00</span>
+          </button>
+
+          <button type="button" class="reel-item" role="tab" aria-selected="false"
+            data-mode="video"
+            data-src="../assets/video-promo.mp4"
+            data-poster="../assets/poster-promo.jpg"
+            data-name="Inside Conflict Fitness"
+            data-detail="Supportive Old Woking gym. Ladies’ kickboxing coming soon."
+            data-cta-text="Check plans"
+            data-cta-href="#plans">
+            <span class="reel-num">05</span>
+            <span class="reel-title">Gym Family Reel</span>
+            <span class="reel-time">All levels</span>
+          </button>
+
+          <button type="button" class="reel-item" role="tab" aria-selected="false"
+            data-mode="video"
+            data-src="../assets/video-fight-prep.mp4"
+            data-poster="../assets/poster-fight-prep.jpg"
+            data-name="Clinch and Sparring"
+            data-detail="Thu 18:00 Clinch and Sun 11:30 Sparring. Call ahead before your first sparring session."
+            data-cta-text="Call Josh"
+            data-cta-href="tel:+447867770122">
+            <span class="reel-num">06</span>
+            <span class="reel-title">Clinch &amp; Spar</span>
+            <span class="reel-time">Thu, Sun</span>
+          </button>
+        </div>
+
+        <div class="reel-cta-row">
+          <a class="btn btn-accent" id="reelPrimaryBtn" href="#schedule">View timetable</a>
+          <a class="btn btn-outline" href="https://wa.me/447867770122?text=Hi%20Team%20Conflict%2C%20I%27d%20like%20to%20find%20out%20more%20about%20your%20classes." target="_blank" rel="noopener noreferrer">WhatsApp Josh</a>
+        </div>
+      </div>
+
+      <figure class="reel-stage">
+        <div class="stage-media">
+          <video id="stageVideo" autoplay muted loop playsinline preload="metadata" poster="../assets/poster-class.jpg" aria-label="Conflict Fitness class atmosphere reel">
+            <source src="../assets/video-class.mp4" type="video/mp4">
+          </video>
+          <img id="stageImg" class="hidden-media" src="../assets/col-pt-pads.jpg" alt="1-on-1 Personal Training at Conflict Fitness">
+        </div>
+        <figcaption class="stage-caption">
+          <div>
+            <strong id="stageTitle">All-levels K1 and Muay Thai</strong>
+            <span id="stageDetail">Mon, Wed, Thu, Fri, Sat. Beginners and women welcome, gloves provided, £12 card drop-in.</span>
+          </div>
+          <button type="button" class="stage-toggle" id="stageToggle" aria-pressed="false">Pause video</button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="field-band">
+    <div class="wrap field-inner">
+      <h2 class="field-title">Serious about training. Welcoming from day one.</h2>
+      <div class="field-right">
+        <p>Wear comfortable sportswear and bring water. Gloves and pads are provided, and regular sessions never need booking.</p>
+        <a class="btn btn-dark" href="https://wa.me/447867770122?text=Hi%20Team%20Conflict%2C%20I%27d%20like%20to%20find%20out%20more%20about%20your%20classes." target="_blank" rel="noopener noreferrer">Message Josh</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="schedule">
+    <div class="wrap">
+      <div class="band-head">
+        <h2>Seven-day timetable</h2>
+        <p>11 Manor Way, Old Woking, GU22 9JX. Ladies’ kickboxing coming soon.</p>
+      </div>
+      <div class="days-grid">
+        <article class="day-col">
+          <h3>Mon</h3>
+          <div class="slot-block"><div class="slot-time">17:30-18:30</div><div class="slot-name">Kids K1 and Thai</div><div class="slot-meta">Ages 7 to 12</div></div>
+          <div class="slot-block"><div class="slot-time">19:00-20:00</div><div class="slot-name">K1 and Thai</div><div class="slot-meta">All levels</div></div>
+        </article>
+        <article class="day-col">
+          <h3>Tue</h3>
+          <div class="slot-block"><div class="slot-time">19:00-20:00</div><div class="slot-name">Strength and Conditioning</div><div class="slot-meta">All abilities</div></div>
+        </article>
+        <article class="day-col">
+          <h3>Wed</h3>
+          <div class="slot-block"><div class="slot-time">18:30-20:00</div><div class="slot-name">K1 and Thai</div><div class="slot-meta">All levels</div></div>
+        </article>
+        <article class="day-col">
+          <h3>Thu</h3>
+          <div class="slot-block"><div class="slot-time">18:00-19:00</div><div class="slot-name">Clinch</div><div class="slot-meta">Muay Thai clinch</div></div>
+          <div class="slot-block"><div class="slot-time">19:00-20:30</div><div class="slot-name">K1 and Thai</div><div class="slot-meta">All levels</div></div>
+        </article>
+        <article class="day-col">
+          <h3>Fri</h3>
+          <div class="slot-block"><div class="slot-time">18:30-19:30</div><div class="slot-name">K1 and Thai</div><div class="slot-meta">All levels</div></div>
+        </article>
+        <article class="day-col">
+          <h3>Sat</h3>
+          <div class="slot-block"><div class="slot-time">10:00-11:00</div><div class="slot-name">K1 and Thai</div><div class="slot-meta">All levels</div></div>
+        </article>
+        <article class="day-col">
+          <h3>Sun</h3>
+          <div class="slot-block"><div class="slot-time">11:30-12:30</div><div class="slot-name">Sparring</div><div class="slot-meta">Call first if new</div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="plans">
+    <div class="wrap">
+      <div class="band-head">
+        <h2>Memberships and Pay As You Go</h2>
+        <p>Wix Pricing Plans and Checkout. Boxing and Karate are separate.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="tier-box tier-top">
+          <div>
+            <div class="tier-head"><h3>Adults Unlimited</h3><span class="tier-price">£90/mo</span></div>
+            <p class="tier-copy">Unlimited classes, Open Gym, and £20 additional 1-on-1s (normally £30).</p>
+          </div>
+          <a class="btn btn-accent" href="https://www.conflictfitness.co.uk/memberships" target="_blank" rel="noopener noreferrer">Select Unlimited</a>
+        </article>
+        <article class="tier-box">
+          <div>
+            <div class="tier-head"><h3>Adults Moderate</h3><span class="tier-price">£80/mo</span></div>
+            <p class="tier-copy">Three classes weekly across K1/Thai, Conditioning, Clinch, and Sparring.</p>
+          </div>
+          <a class="btn btn-outline" href="https://www.conflictfitness.co.uk/memberships" target="_blank" rel="noopener noreferrer">Select Moderate</a>
+        </article>
+        <article class="tier-box">
+          <div>
+            <div class="tier-head"><h3>Adults Basic</h3><span class="tier-price">£60/mo</span></div>
+            <p class="tier-copy">Two classes weekly plus £20 additional 1-on-1s (normally £30).</p>
+          </div>
+          <a class="btn btn-outline" href="https://www.conflictfitness.co.uk/memberships" target="_blank" rel="noopener noreferrer">Select Basic</a>
+        </article>
+      </div>
+
+      <div class="secondary-strip">
+        <div class="mini-plan"><h3>Kids Monthly</h3><p class="mono">£60/mo</p><p>Unlimited junior sessions.</p></div>
+        <div class="mini-plan"><h3>Adults PAYG</h3><p class="mono">£12</p><p>Pay by card on arrival.</p></div>
+        <div class="mini-plan"><h3>Kids PAYG</h3><p class="mono">£10</p><p>Under-18 card pass.</p></div>
+        <div class="mini-plan"><h3>1-Hour PT</h3><p class="mono">£45</p><p><a href="https://www.conflictfitness.co.uk/booking-calendar/open-gym-pt" target="_blank" rel="noopener noreferrer">Wix Calendar</a> or call.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="coaches">
+    <div class="wrap">
+      <div class="band-head">
+        <h2>The coaches</h2>
+        <p>“Since joining conflict, my confidence has improved dramatically.” Local Gym UK</p>
+      </div>
+      <div class="roster-grid">
+        <article class="roster-card">
+          <img src="../assets/coach-josh.jpg" alt="Joshua Lappin holding pads in the ring" loading="lazy">
+          <div class="roster-copy">
+            <h3>Joshua Lappin</h3>
+            <p class="roster-role">Founder, 15+ years coaching</p>
+            <p class="roster-bio">Competed in K1, Muay Thai, MMA, and Bare Knuckle after Judo at age 6.</p>
+          </div>
+        </article>
+        <article class="roster-card">
+          <img src="../assets/coach-scott.jpg" alt="Scott Saunders wearing Fairtex gloves" loading="lazy">
+          <div class="roster-copy">
+            <h3>Scott Saunders</h3>
+            <p class="roster-role">Coach, 30+ years Muay Thai</p>
+            <p class="roster-bio">Trained under Mick Murphy and Jesse Saunders, plus K1 with Matt Powell.</p>
+          </div>
+        </article>
+        <article class="roster-card">
+          <img src="../assets/coach-luca.jpg" alt="Luca Cipollone in Team Conflict ring shorts" loading="lazy">
+          <div class="roster-copy">
+            <h3>Luca Cipollone</h3>
+            <p class="roster-role">Fighter &amp; Coach, 10+ years</p>
+            <p class="roster-bio">Started at Conflict aged 12; coaches newcomers and active fighters.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="visit">
+    <div class="wrap bottom-split">
+      <div class="visit-panel">
+        <h2>Old Woking GU22 9JX</h2>
+        <p>11 Manor Way, Old Woking. 10 mins from Guildford, West Byfleet, and Knaphill; 20 to 25 mins from Walton.</p>
+        <div class="reel-cta-row">
+          <a class="btn btn-accent" href="https://www.google.com/maps/search/?api=1&query=Team%20Conflict%2C%20Woking&query_place_id=ChIJFeCK0MrZdUgRpTGxEyhvZmk" target="_blank" rel="noopener noreferrer">Google Maps</a>
+          <a class="btn btn-outline" href="https://app.revu.cloud/f-157544" target="_blank" rel="noopener noreferrer">Feedback</a>
+        </div>
+      </div>
+
+      <div>
+        <details class="faq-item" open>
+          <summary>Do I need to book a class?<span>+</span></summary>
+          <p>No booking needed. Bring water and gym wear; we provide gloves and pads.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do you offer free trials?<span>+</span></summary>
+          <p>No free trials; try before you buy on Pay As You Go.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I book PT or Open Gym?<span>+</span></summary>
+          <p>Use the Wix Calendar or call Josh on 07867 770122.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="reel-footer">
+  <div class="wrap reel-footer-inner">
+    <a class="brand-mark" href="#top" aria-label="Conflict Fitness back to top">
+      <img src="../assets/logo-light-ink.png" alt="Conflict Fitness">
+    </a>
+    <div class="footer-nav">
+      <a href="tel:+447867770122">07867 770122</a>
+      <a href="mailto:joshua@conflictfitness.com">joshua@conflictfitness.com</a>
+      <a href="https://www.instagram.com/teamconflictt/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="http://www.facebook.com/teamconflict1" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://www.conflictfitness.co.uk/reviews" target="_blank" rel="noopener noreferrer">Reviews</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const items = document.querySelectorAll('.reel-item');
+const stageVideo = document.getElementById('stageVideo');
+const stageImg = document.getElementById('stageImg');
+const stageTitle = document.getElementById('stageTitle');
+const stageDetail = document.getElementById('stageDetail');
+const stageToggle = document.getElementById('stageToggle');
+const primaryBtn = document.getElementById('reelPrimaryBtn');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let userPaused = reduceMotion;
+
+function syncToggleUI() {
+  if (stageVideo.classList.contains('hidden-media')) {
+    stageToggle.style.display = 'none';
+    return;
+  }
+  stageToggle.style.display = '';
+  const paused = stageVideo.paused || userPaused;
+  stageToggle.textContent = paused ? 'Play video' : 'Pause video';
+  stageToggle.setAttribute('aria-pressed', String(paused));
+}
+
+if (reduceMotion) {
+  stageVideo.pause();
+  stageVideo.removeAttribute('autoplay');
+}
+syncToggleUI();
+
+stageToggle.addEventListener('click', () => {
+  if (stageVideo.paused) {
+    userPaused = false;
+    stageVideo.play().catch(() => {});
+  } else {
+    userPaused = true;
+    stageVideo.pause();
+  }
+  syncToggleUI();
+});
+
+function selectItem(btn) {
+  items.forEach(i => i.setAttribute('aria-selected', String(i === btn)));
+  if (btn.dataset.mode === 'video') {
+    stageImg.classList.add('hidden-media');
+    stageVideo.classList.remove('hidden-media');
+    stageVideo.poster = btn.dataset.poster;
+    stageVideo.querySelector('source').src = btn.dataset.src;
+    stageVideo.load();
+    if (!userPaused) stageVideo.play().catch(() => {});
+  } else {
+    stageVideo.pause();
+    stageVideo.classList.add('hidden-media');
+    stageImg.classList.remove('hidden-media');
+    stageImg.src = btn.dataset.src;
+    stageImg.alt = btn.dataset.alt;
+  }
+  stageTitle.textContent = btn.dataset.name;
+  stageDetail.textContent = btn.dataset.detail;
+  primaryBtn.textContent = btn.dataset.ctaText;
+  primaryBtn.href = btn.dataset.ctaHref;
+  if (btn.dataset.ctaHref.startsWith('http')) {
+    primaryBtn.target = '_blank';
+    primaryBtn.rel = 'noopener noreferrer';
+  } else {
+    primaryBtn.removeAttribute('target');
+    primaryBtn.removeAttribute('rel');
+  }
+  syncToggleUI();
+}
+
+items.forEach(btn => btn.addEventListener('click', () => selectItem(btn)));
+</script>
+</body>
+</html>

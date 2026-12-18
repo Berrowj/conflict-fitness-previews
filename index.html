@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conflict Fitness Redesign Previews: Three Directions</title>
+<meta name="description" content="Compare three redesign concepts for Conflict Fitness in Old Woking: The Training Room, Conflict Reel, and Quiet Steel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Hallmark · shape: preview-switcher · genre: modern-minimal · theme: switcher (by request)
+ * hero: none · nav: switcher-bar · footer: none · enrichment: viewport-toggle · signature: clean-comparison-bar
+ * axes: dark/sans/crimson · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S4 R5 V5 · weakest: S, kept top switcher bar compact at 56px so full previews stay front and centre */
+:root {
+  --color-paper: oklch(12% 0.010 55);
+  --color-paper-2: oklch(17% 0.011 55);
+  --color-ink: oklch(95% 0.008 80);
+  --color-ink-2: oklch(78% 0.010 80);
+  --color-rule: oklch(28% 0.012 55);
+  --color-accent: oklch(54% 0.220 22);
+  --color-accent-ink: oklch(98% 0.005 80);
+  --color-focus: oklch(72% 0.180 25);
+  --font-body: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius-sm: 4px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.4;
+  scrollbar-color: var(--color-rule) var(--color-paper);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+button:active, a:active { transform: translateY(1px); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.hub-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-rule);
+  flex-wrap: wrap;
+}
+
+.hub-brand {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.hub-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.hub-tab, .hub-btn {
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-rule);
+  background: transparent;
+  color: var(--color-ink-2);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.hub-tab[aria-selected="true"] {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.hub-btn-primary {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border-color: var(--color-accent);
+}
+
+.hub-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stage-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background: var(--color-paper);
+  padding: 0;
+}
+
+.preview-frame {
+  width: 100%;
+  height: calc(100svh - 58px);
+  border: 0;
+  display: block;
+  background: var(--color-paper);
+}
+
+.preview-frame.is-mobile {
+  width: 390px;
+  border-inline: 1px solid var(--color-rule);
+}
+
+@media (max-width: 900px) {
+  .vp-toggle { display: none; }
+  .preview-frame { height: calc(100svh - 102px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="hub-bar">
+  <h1 class="hub-brand">Conflict Fitness Previews</h1>
+  <nav class="hub-tabs" role="tablist" aria-label="Choose design concept">
+    <button type="button" class="hub-tab" role="tab" aria-selected="true" data-key="design-1" data-url="./design-1/index.html">01 The Training Room</button>
+    <button type="button" class="hub-tab" role="tab" aria-selected="false" data-key="design-2" data-url="./design-2/index.html">02 Conflict Reel</button>
+    <button type="button" class="hub-tab" role="tab" aria-selected="false" data-key="design-3" data-url="./design-3/index.html">03 Quiet Steel</button>
+  </nav>
+  <div class="hub-tools">
+    <button type="button" class="hub-btn vp-toggle" id="vpToggle" aria-pressed="false">Mobile view</button>
+    <a class="hub-btn hub-btn-primary" id="openFull" href="./design-1/index.html" target="_blank" rel="noopener noreferrer">Open full page</a>
+  </div>
+</header>
+
+<main class="stage-wrap">
+  <iframe id="previewFrame" class="preview-frame" src="./design-1/index.html" title="Conflict Fitness website redesign preview"></iframe>
+</main>
+
+<script>
+const tabs = document.querySelectorAll('.hub-tab');
+const frame = document.getElementById('previewFrame');
+const openFull = document.getElementById('openFull');
+const vpToggle = document.getElementById('vpToggle');
+
+function loadDesign(key, updateHash = true) {
+  const match = Array.from(tabs).find(t => t.dataset.key === key) || tabs[0];
+  tabs.forEach(t => t.setAttribute('aria-selected', String(t === match)));
+  frame.src = match.dataset.url;
+  openFull.href = match.dataset.url;
+  if (updateHash) history.replaceState(null, '', '#' + match.dataset.key);
+}
+
+tabs.forEach(t => t.addEventListener('click', () => loadDesign(t.dataset.key)));
+
+vpToggle.addEventListener('click', () => {
+  const mobile = frame.classList.toggle('is-mobile');
+  vpToggle.setAttribute('aria-pressed', String(mobile));
+  vpToggle.textContent = mobile ? 'Desktop view' : 'Mobile view';
+});
+
+const initial = location.hash.replace('#', '');
+if (['design-1', 'design-2', 'design-3'].includes(initial)) loadDesign(initial, false);
+</script>
+</body>
+</html>
