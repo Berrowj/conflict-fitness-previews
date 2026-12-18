@@ -1,647 +1,1507 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Team Conflict | The Training Room: Muay Thai and K1 in Old Woking</title>
-<meta name="description" content="Muay Thai, K1 kickboxing, clinch, sparring, and strength and conditioning at 11 Manor Way, Old Woking. Drop in for £12 with no booking needed.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap">
-<style>
-/* Hallmark · shape: exhibition · genre: editorial · theme: manifesto (by request)
- * hero: Poster · nav: editorial-split · footer: address-ledger · enrichment: poster-deck-dialog · signature: zine-poster-exhibition
- * axes: dark/display-condensed/crimson · posture: committed · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: E, balanced arcade intro with instant skip and tightened word budget to 380 words */
-:root {
-  --color-paper: oklch(12.5% 0.010 50);
-  --color-paper-2: oklch(16.5% 0.011 50);
-  --color-paper-3: oklch(21.5% 0.012 50);
-  --color-ink: oklch(95% 0.012 85);
-  --color-ink-2: oklch(83% 0.012 80);
-  --color-muted: oklch(68% 0.014 70);
-  --color-rule: oklch(30% 0.014 55);
-  --color-rule-strong: oklch(44% 0.018 55);
-  --color-accent: oklch(55% 0.225 25);
-  --color-accent-deep: oklch(47% 0.200 25);
-  --color-accent-ink: oklch(97% 0.006 85);
-  --color-focus: oklch(72% 0.190 28);
-  --font-display: "Anton", "Impact", sans-serif;
-  --font-body: "Public Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --space-24: 96px;
-  --radius-sharp: 2px;
-  --measure: 1380px;
-  --header-h: 72px;
-  --z-nav: 30;
-  --z-dialog: 60;
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-
-html, body {
-  overflow-x: clip;
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  background: var(--color-paper);
-  color: var(--color-ink);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-  scrollbar-color: var(--color-rule-strong) var(--color-paper);
-}
-
-::selection {
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
-}
-
-img, video { display: block; max-width: 100%; height: auto; }
-a { color: inherit; }
-
-:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-}
-
-button, a, summary { cursor: pointer; }
-button:active, a.btn:active { transform: translateY(1px); }
-button:disabled { opacity: 0.5; cursor: not-allowed; }
-
-.wrap {
-  width: 100%;
-  max-width: var(--measure);
-  margin-inline: auto;
-  padding-inline: var(--space-6);
-}
-
-/* Header */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: var(--z-nav);
-  background: color-mix(in oklab, var(--color-paper) 94%, transparent);
-  color: var(--color-ink);
-  border-bottom: 1px solid var(--color-rule);
-  backdrop-filter: blur(6px);
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-6);
-  min-height: var(--header-h);
-}
-
-.brand-link {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-  text-decoration: none;
-}
-
-.brand-link img { width: 132px; }
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: var(--space-6);
-  flex-wrap: wrap;
-}
-
-.nav-links a {
-  text-decoration: none;
-  font-size: 15px;
-  color: var(--color-ink-2);
-  padding-block: var(--space-2);
-  border-bottom: 2px solid transparent;
-  transition: color 140ms ease, border-color 140ms ease;
-}
-
-.nav-links a:hover {
-  color: var(--color-ink);
-  border-bottom-color: var(--color-accent);
-}
-
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: var(--space-3) var(--space-6);
-  border-radius: var(--radius-sharp);
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 600;
-  white-space: nowrap;
-  text-decoration: none;
-  border: 1px solid transparent;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
-}
-
-.btn-primary {
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
-  border-color: var(--color-accent);
-}
-
-.btn-primary:hover {
-  background: var(--color-accent-deep);
-  border-color: var(--color-accent-deep);
-}
-
-.btn-ghost {
-  background: transparent;
-  color: var(--color-ink);
-  border-color: var(--color-rule-strong);
-}
-
-.btn-ghost:hover {
-  background: var(--color-paper-2);
-  border-color: var(--color-ink-2);
-}
-
-/* Hero Poster + Instagram Video */
-.hero {
-  border-bottom: 2px solid var(--color-rule-strong);
-  padding-block: var(--space-6) var(--space-8);
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  gap: var(--space-8);
-  align-items: center;
-  min-height: calc(82svh - var(--header-h));
-}
-
-.hero-copy {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(3.25rem, 6.6vw, 6rem);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  margin: 0;
-  overflow-wrap: break-word;
-  min-width: 0;
-  text-wrap: balance;
-}
-
-.hero-lede {
-  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
-  color: var(--color-ink-2);
-  max-width: 48ch;
-  margin: 0;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  margin-top: var(--space-2);
-}
-
-.hero-facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
-  border-top: 1px solid var(--color-rule);
-  padding-top: var(--space-4);
-  margin-top: var(--space-3);
-}
-
-.fact-cell dt {
-  font-size: 13px;
-  color: var(--color-muted);
-  margin-bottom: var(--space-1);
-}
-
-.fact-cell dd {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 15px;
-  color: var(--color-ink);
-}
-
-.hero-poster {
-  margin: 0;
-  position: relative;
-  border: 2px solid var(--color-rule-strong);
-  background: var(--color-paper-2);
-  color: var(--color-ink);
-}
-
-.hero-poster video {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  max-height: 68svh;
-  object-fit: cover;
-  object-position: center 20%;
-}
-
-.hero-poster figcaption {
-  padding: var(--space-3) var(--space-4);
-  border-top: 1px solid var(--color-rule);
-  font-size: 13px;
-  color: var(--color-muted);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.reel-toggle {
-  min-height: 36px;
-  padding: var(--space-1) var(--space-3);
-  background: var(--color-paper-3);
-  color: var(--color-ink);
-  border: 1px solid var(--color-rule-strong);
-  border-radius: var(--radius-sharp);
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.reel-toggle:hover {
-  border-color: var(--color-ink);
-}
-
-/* Sections */
-.section {
-  padding-block: var(--space-24);
-  border-bottom: 1px solid var(--color-rule);
-}
-
-.section-compact {
-  padding-block: var(--space-16);
-  border-bottom: 1px solid var(--color-rule);
-}
-
-.section-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-6);
-  margin-bottom: var(--space-8);
-  flex-wrap: wrap;
-}
-
-.section-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 4.5vw, 3.75rem);
-  font-weight: 400;
-  line-height: 1.04;
-  text-transform: uppercase;
-  margin: 0;
-  overflow-wrap: break-word;
-  min-width: 0;
-  text-wrap: balance;
-}
-
-.section-sub {
-  margin: 0;
-  max-width: 48ch;
-  color: var(--color-ink-2);
-  font-size: 16px;
-}
-
-/* Exhibition Poster Deck */
-.deck-controls { display: flex; gap: var(--space-2); }
-
-.poster-deck {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(250px, 300px);
-  gap: var(--space-6);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: var(--space-4);
-  scrollbar-color: var(--color-accent) var(--color-paper-2);
-}
-
-.poster-card {
-  margin: 0;
-  scroll-snap-align: start;
-  background: var(--color-paper-2);
-  color: var(--color-ink);
-  border: 1px solid var(--color-rule);
-  display: flex;
-  flex-direction: column;
-  transition: border-color 150ms ease, transform 150ms ease;
-}
-
-.poster-card:hover {
-  border-color: var(--color-accent);
-  transform: translateY(-2px);
-}
-
-.poster-trigger {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  width: 100%;
-  text-align: left;
-  color: inherit;
-  font: inherit;
-}
-
-.poster-trigger img {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: center 20%;
-}
-
-.poster-meta {
-  padding: var(--space-3) var(--space-4);
-  border-top: 1px solid var(--color-rule);
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-3);
-}
-
-.poster-meta span:first-child { font-size: 14px; color: var(--color-ink); }
-.poster-meta span:last-child { font-family: var(--font-mono); font-size: 13px; color: var(--color-muted); }
-
-/* Interactive Timetable (ruled layout) */
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-bottom: var(--space-6);
-}
-
-.filter-btn {
-  min-height: 44px;
-  padding: var(--space-2) var(--space-4);
-  background: transparent;
-  color: var(--color-ink-2);
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius-sharp);
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
-}
-
-.filter-btn[aria-pressed="true"] {
-  background: var(--color-paper-3);
-  color: var(--color-ink);
-  border-color: var(--color-ink);
-}
-
-.schedule-table-wrap { overflow-x: auto; border-top: 2px solid var(--color-rule-strong); }
-
-.schedule-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-  min-width: 580px;
-}
-
-.schedule-table th, .schedule-table td {
-  padding: var(--space-4) var(--space-3);
-  border-bottom: 1px solid var(--color-rule);
-  font-size: 15px;
-}
-
-.schedule-table th {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--color-muted);
-}
-
-.schedule-table td.mono {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 14px;
-  white-space: nowrap;
-}
-
-.schedule-note {
-  margin-top: var(--space-4);
-  font-size: 14px;
-  color: var(--color-muted);
-  max-width: 65ch;
-}
-
-/* Memberships & Ruled PAYG Ledger */
-.plans-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-4);
-}
-
-.plan-card {
-  background: var(--color-paper-2);
-  color: var(--color-ink);
-  border: 1px solid var(--color-rule);
-  padding: var(--space-6);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.plan-card.plan-featured {
-  border-color: var(--color-accent);
-  background: var(--color-paper-3);
-  color: var(--color-ink);
-}
-
-.plan-name {
-  font-family: var(--font-display);
-  font-size: 1.65rem;
-  font-weight: 400;
-  line-height: 1.08;
-  text-transform: uppercase;
-  margin: 0 0 var(--space-2) 0;
-  overflow-wrap: break-word;
-  min-width: 0;
-}
-
-.plan-price {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 2rem;
-  font-weight: 500;
-  color: var(--color-ink);
-  margin: 0;
-}
-
-.plan-cycle { font-size: 14px; color: var(--color-muted); margin: var(--space-1) 0 var(--space-3) 0; }
-.plan-desc { font-size: 14px; color: var(--color-ink-2); margin: 0; }
-
-.plan-perk {
-  font-size: 13px;
-  color: var(--color-ink);
-  border-top: 1px solid var(--color-rule);
-  padding-top: var(--space-2);
-  margin: var(--space-3) 0 0 0;
-}
-
-.payg-ledger {
-  margin-top: var(--space-8);
-  border-top: 1px solid var(--color-rule-strong);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-6);
-  padding-top: var(--space-6);
-}
-
-.payg-item h3 { margin: 0 0 var(--space-1) 0; font-size: 16px; }
-.payg-price {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 1.375rem;
-  margin: 0 0 var(--space-1) 0;
-  color: var(--color-ink);
-}
-
-/* Coaches */
-.coaches-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-6);
-}
-
-.coach-card {
-  background: var(--color-paper-2);
-  color: var(--color-ink);
-  border: 1px solid var(--color-rule);
-  display: flex;
-  flex-direction: column;
-}
-
-.coach-card img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: center top;
-}
-
-.coach-body {
-  padding: var(--space-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.coach-body h3 {
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 400;
-  line-height: 1.06;
-  text-transform: uppercase;
-  margin: 0;
-}
-
-.coach-role { font-size: 14px; color: var(--color-ink-2); font-weight: 600; margin: 0 0 var(--space-2) 0; }
-.coach-bio { font-size: 15px; color: var(--color-muted); margin: 0; max-width: 50ch; }
-
-/* Proof & FAQs */
-.proof-faq-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: var(--space-8);
-  align-items: start;
-}
-
-.quote-box {
-  background: var(--color-paper-2);
-  color: var(--color-ink);
-  border: 1px solid var(--color-rule);
-  border-top: 3px solid var(--color-accent);
-  padding: var(--space-8);
-}
-
-.quote-box blockquote {
-  margin: 0 0 var(--space-4) 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
-  line-height: 1.12;
-  text-transform: uppercase;
-}
-
-.quote-box p { margin: 0 0 var(--space-6) 0; color: var(--color-muted); font-size: 14px; }
-
-.faq-list details { border-top: 1px solid var(--color-rule); padding-block: var(--space-4); }
-.faq-list details:last-child { border-bottom: 1px solid var(--color-rule); }
-.faq-list summary {
-  font-weight: 600;
-  font-size: 16px;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-4);
-  min-height: 44px;
-}
-.faq-list summary::-webkit-details-marker { display: none; }
-.faq-list details p { margin: var(--space-2) 0 0 0; color: var(--color-ink-2); max-width: 60ch; }
-
-/* Footer */
-.site-footer {
-  padding-block: var(--space-16) var(--space-12);
-  background: var(--color-paper-2);
-  color: var(--color-ink);
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 0.8fr);
-  gap: var(--space-8);
-}
-
-.footer-brand img { width: 150px; margin-bottom: var(--space-4); }
-.footer-heading { font-size: 15px; font-weight: 600; margin: 0 0 var(--space-3) 0; color: var(--color-ink); }
-.footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
-.footer-links a { text-decoration: none; color: var(--color-ink-2); font-size: 15px; }
-.footer-links a:hover { color: var(--color-ink); text-decoration: underline; }
-.footer-replay { margin-top: var(--space-4); }
-
-/* Lightbox dialog */
-dialog.poster-dialog {
-  max-width: 560px;
-  width: calc(100% - 32px);
-  background: var(--color-paper-2);
-  color: var(--color-ink);
-  border: 2px solid var(--color-rule-strong);
-  padding: var(--space-4);
-  z-index: var(--z-dialog);
-}
-dialog.poster-dialog::backdrop { background: color-mix(in oklab, var(--color-paper) 88%, transparent); }
-.dialog-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); margin-bottom: var(--space-3); }
-.dialog-img { width: 100%; max-height: 70svh; object-fit: contain; }
-
-#arcadeIntro {
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e0d">
+  <meta name="description" content="Train with Conflict Fitness in Old Woking. Adult K1 and Muay Thai, children's classes, strength and conditioning, and personal training.">
+  <title>The Training Room | Conflict Fitness | Old Woking</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="../assets/poster-raw-pads.jpg">
+
+  <style>
+/* Hallmark · shape: exhibition-garuda · genre: editorial-poster · theme: training-room (by request)
+ * hero: Monumental · nav: diagonal-fullscreen-photo-swap · footer: dark-studio · enrichment: arcade-intro-and-lightbox · signature: floating-ring-exhibition
+ * axes: dark/display-anton/crimson · posture: bold · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, grounded translucent scrims and arcade tokens inside root */
+    :root {
+      --color-paper: oklch(10.5% 0.009 50);
+      --color-paper-2: oklch(15.5% 0.011 50);
+      --color-paper-3: oklch(21% 0.012 50);
+      --color-ink: oklch(95.5% 0.010 85);
+      --color-ink-2: oklch(83% 0.012 80);
+      --color-muted: oklch(68% 0.014 70);
+      --color-rule: oklch(30% 0.014 55);
+      --color-rule-strong: oklch(44% 0.018 55);
+      --color-accent: oklch(54% 0.225 22);
+      --color-accent-deep: oklch(46% 0.200 22);
+      --color-accent-ink: oklch(98% 0.005 85);
+      --color-focus: oklch(72% 0.190 28);
+      --font-display: "Anton", "Impact", sans-serif;
+      --font-body: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --scrim-hero-1: oklch(7% 0.008 50 / .14);
+      --scrim-hero-2: oklch(7% 0.008 50 / .72);
+      --scrim-hero-3: oklch(7% 0.008 50 / .54);
+      --scrim-hero-4: oklch(7% 0.008 50 / .88);
+      --shadow-portal: 0 24px 64px oklch(3% 0.005 50 / .45);
+      --shadow-card: 0 18px 44px oklch(3% 0.005 50 / .52);
+      --rim-card: oklch(98% 0.004 85 / .16);
+      --scrim-dialog: oklch(6% 0.008 50 / .94);
+      --scrim-lightbox: oklch(7% 0.008 50 / .88);
+      --scrim-wall-1: oklch(5% 0.006 50 / .13);
+      --scrim-wall-2: oklch(5% 0.006 50 / .89);
+      --scrim-wall-pill: oklch(7% 0.008 50 / .82);
+      --scrim-coach-1: oklch(6% 0.008 50 / .18);
+      --scrim-coach-2: oklch(6% 0.008 50 / .93);
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-12: 48px;
+      --space-16: 64px;
+      --space-24: 96px;
+      --radius-sharp: 2px;
+      --gutter: clamp(24px, 4vw, 80px);
+      --mast-height: clamp(86px, 11svh, 116px);
+      --hud-height: clamp(104px, 13svh, 144px);
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --section-space: clamp(88px, 10vw, 180px);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      overflow-x: clip;
+    }
+
+    html {
+      color-scheme: dark;
+      scrollbar-color: var(--color-rule-strong) var(--color-paper);
+      scroll-behavior: smooth;
+      caret-color: var(--color-accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    html:has(dialog[open]) {
+      overflow-y: hidden;
+    }
+
+    body {
+      background: var(--color-paper);
+      color: var(--color-ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--color-accent);
+      color: var(--color-accent-ink);
+    }
+
+    h1,
+    h2,
+    h3 {
+      text-wrap: balance;
+    }
+
+    h1,
+    h2,
+    h3,
+    p,
+    figure,
+    blockquote,
+    dl,
+    dd {
+      margin: 0;
+    }
+
+    img,
+    video,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    a,
+    summary {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    button {
+      appearance: none;
+      border: 0;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-focus);
+      outline-offset: 5px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 12px;
+      left: 12px;
+      padding: var(--space-4) var(--space-5);
+      background: var(--color-ink);
+      color: var(--color-paper);
+      transform: translateY(-160%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-3);
+      min-height: 52px;
+      padding: 0 var(--space-6);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sharp);
+      font-size: 15px;
+      line-height: 1.2;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform 280ms var(--ease);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn .icon {
+      transition: transform 280ms var(--ease);
+    }
+
+    .btn:hover .icon {
+      transform: translate(3px, -3px);
+    }
+
+    .btn-red {
+      background: var(--color-accent);
+      color: var(--color-accent-ink);
+    }
+
+    .btn-red:hover {
+      background: var(--color-accent-deep);
+      color: var(--color-accent-ink);
+    }
+
+    button:disabled,
+    [aria-disabled="true"] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-light {
+      background: transparent;
+      color: var(--color-ink);
+      border-color: var(--color-ink);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--color-ink);
+      border-color: var(--color-rule-strong);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--color-ink);
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: 44px;
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      text-decoration-thickness: 1px;
+    }
+
+    .text-link:hover {
+      color: var(--color-focus);
+    }
+
+    .text-link .icon {
+      width: 16px;
+      height: 16px;
+      transition: transform 250ms var(--ease);
+    }
+
+    .text-link:hover .icon {
+      transform: translate(3px, -3px);
+    }
+
+    .wrap {
+      width: min(100%, 1680px);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .masthead {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--mast-height);
+      padding-inline: var(--gutter);
+      background: transparent;
+      color: var(--color-ink);
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+      min-height: 44px;
+    }
+
+    .wordmark img {
+      width: clamp(168px, 18vw, 232px);
+      height: auto;
+    }
+
+    .mast-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .mast-actions .btn {
+      min-height: 48px;
+      padding-inline: var(--space-5);
+    }
+
+    .circle-button {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      gap: var(--space-1);
+      width: 64px;
+      height: 64px;
+      min-height: 44px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      color: var(--color-ink);
+      font-size: 13px;
+      line-height: 1;
+      font-weight: 600;
+      transition: transform 300ms var(--ease);
+    }
+
+    .circle-button:hover {
+      transform: rotate(-7deg);
+      background: var(--color-ink);
+      color: var(--color-paper);
+    }
+
+    .menu-lines {
+      width: 22px;
+      height: 7px;
+      border-block: 1.5px solid currentColor;
+      transform: skewX(-25deg);
+    }
+
+    .circle-button .icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    .exhibition {
+      position: relative;
+      isolation: isolate;
+      background: var(--color-paper);
+      color: var(--color-ink);
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-rows: var(--mast-height) minmax(0, 1fr) var(--hud-height);
+      width: 100%;
+      max-width: 100%;
+      height: 100svh;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--color-paper);
+      color: var(--color-ink);
+    }
+
+    .ambient,
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .ambient {
+      z-index: -3;
+      object-fit: cover;
+      opacity: .26;
+      filter: saturate(.65) contrast(1.1);
+    }
+
+    .hero-vignette {
+      z-index: -2;
+      background:
+        radial-gradient(ellipse at 50% 42%, transparent 12%, var(--scrim-hero-1) 55%, var(--scrim-hero-2) 100%),
+        linear-gradient(180deg, var(--scrim-hero-3), transparent 28%, transparent 65%, var(--scrim-hero-4));
+      color: var(--color-ink);
+    }
+
+    .hero-field {
+      position: relative;
+      grid-row: 2;
+      min-width: 0;
+      min-height: 0;
+      container-type: size;
+      isolation: isolate;
+    }
+
+    .hero-title {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      color: var(--color-ink);
+      pointer-events: none;
+      font-weight: 400;
+    }
+
+    .hero-title svg {
+      position: absolute;
+      overflow: visible;
+      fill: currentColor;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 100px;
+    }
+
+    .title-main {
+      top: 1.5%;
+      left: 3%;
+      width: 94%;
+      height: 28%;
+    }
+
+    .title-old,
+    .title-woking,
+    .title-mobile-location {
+      color: var(--color-accent);
+    }
+
+    .title-old {
+      top: 31%;
+      left: 11.5%;
+      width: 24.5%;
+      height: 20%;
+    }
+
+    .title-woking {
+      top: 31%;
+      right: 3%;
+      width: 33%;
+      height: 20%;
+    }
+
+    .hero-title .title-mobile-location {
+      display: none;
+    }
+
+    .speed-mark {
+      position: absolute;
+      top: 32%;
+      left: 3.3%;
+      display: flex;
+      width: 6.5%;
+      height: 18%;
+      justify-content: center;
+      gap: .65vw;
+      transform: skewX(-14deg);
+      color: var(--color-accent);
+    }
+
+    .speed-mark span {
+      width: 22%;
+      height: 100%;
+      background: currentColor;
+    }
+
+    .speed-mark span:first-child {
+      height: 65%;
+      align-self: end;
+    }
+
+    .speed-mark span:nth-child(2) {
+      height: 83%;
+      align-self: end;
+    }
+
+    .portal {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      top: 26.5%;
+      width: min(41.2cqh, 26cqw);
+      aspect-ratio: 9 / 16;
+      transform: translateX(-50%);
+      background: var(--color-paper-2);
+      color: var(--color-ink);
+      box-shadow: var(--shadow-portal);
+    }
+
+    .portal video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .portal::before,
+    .portal::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      width: clamp(14px, 1.6vw, 28px);
+      height: clamp(14px, 1.6vw, 28px);
+      pointer-events: none;
+    }
+
+    .portal::before {
+      top: -6px;
+      left: -6px;
+      border-top: 2px solid var(--color-ink);
+      border-left: 2px solid var(--color-ink);
+    }
+
+    .portal::after {
+      right: -6px;
+      bottom: -6px;
+      border-right: 2px solid var(--color-ink);
+      border-bottom: 2px solid var(--color-ink);
+    }
+
+    .photo-orbit {
+      position: absolute;
+      z-index: 5;
+      inset: var(--mast-height) 0 var(--hud-height);
+      container-type: size;
+      pointer-events: none;
+    }
+
+    .photo-card {
+      --shift-x: 0px;
+      --shift-y: 0px;
+      position: absolute;
+      display: block;
+      width: min(var(--card-width), var(--card-height));
+      aspect-ratio: 3 / 4;
+      padding: 0;
+      background: var(--color-paper-3);
+      color: var(--color-ink);
+      box-shadow: var(--shadow-card);
+      cursor: zoom-in;
+      pointer-events: auto;
+      transform:
+        translate3d(var(--shift-x), var(--shift-y), 0)
+        rotate(var(--angle));
+      transition: transform 540ms var(--ease);
+      will-change: transform;
+    }
+
+    .photo-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--rim-card);
+      pointer-events: none;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    html.js .photo-card .zoom-mark {
+      opacity: 0;
+      transform: translateY(var(--space-1));
+    }
+
+    .photo-card .zoom-mark {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      background: var(--color-ink);
+      color: var(--color-paper);
+      transition: opacity 240ms ease, transform 240ms var(--ease);
+    }
+
+    .photo-card:hover,
+    .photo-card:focus-visible {
+      z-index: 10;
+      outline: 2px solid var(--color-ink);
+      outline-offset: 2px;
+    }
+
+    .photo-card:hover .zoom-mark,
+    .photo-card:focus-visible .zoom-mark {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .photo-card:nth-child(1) {
+      --card-width: 12.7cqw;
+      --card-height: 23cqh;
+      --angle: -10deg;
+      left: 3.6%;
+      top: 56%;
+      z-index: 2;
+    }
+
+    .photo-card:nth-child(2) {
+      --card-width: 13.4cqw;
+      --card-height: 24cqh;
+      --angle: 7deg;
+      left: 14.5%;
+      top: 65%;
+      z-index: 3;
+    }
+
+    .photo-card:nth-child(3) {
+      --card-width: 10.8cqw;
+      --card-height: 20cqh;
+      --angle: -5deg;
+      left: 25.5%;
+      top: 55%;
+      z-index: 1;
+    }
+
+    .photo-card:nth-child(4) {
+      --card-width: 11.5cqw;
+      --card-height: 21cqh;
+      --angle: 6deg;
+      right: 25%;
+      top: 56%;
+      z-index: 2;
+    }
+
+    .photo-card:nth-child(5) {
+      --card-width: 13.5cqw;
+      --card-height: 24cqh;
+      --angle: -7deg;
+      right: 13.5%;
+      top: 64%;
+      z-index: 3;
+    }
+
+    .photo-card:nth-child(6) {
+      --card-width: 12.5cqw;
+      --card-height: 23cqh;
+      --angle: 10deg;
+      right: 3.3%;
+      top: 54%;
+      z-index: 1;
+    }
+
+    .hero-hud {
+      position: relative;
+      z-index: 8;
+      grid-row: 3;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: var(--space-6);
+      align-items: center;
+      padding-inline: var(--gutter);
+      color: var(--color-ink);
+    }
+
+    .hero-lede {
+      max-width: 35ch;
+      color: var(--color-ink-2);
+      font-size: clamp(15px, 1.2vw, 19px);
+      line-height: 1.4;
+      font-weight: 500;
+      text-wrap: balance;
+    }
+
+    .hero-hud .btn {
+      min-height: 56px;
+      padding-inline: 28px;
+    }
+
+    .hero-hud .btn:hover .icon {
+      transform: translate(3px, 3px);
+    }
+
+    .motion-control {
+      display: inline-flex;
+      align-items: center;
+      justify-self: end;
+      gap: var(--space-3);
+      min-height: 48px;
+      color: var(--color-ink);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .motion-symbol {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--color-rule-strong);
+      border-radius: 50%;
+      transition: transform 280ms var(--ease);
+    }
+
+    .motion-control:hover .motion-symbol {
+      transform: scale(1.1);
+      border-color: var(--color-ink);
+    }
+
+    .motion-symbol .icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    .motion-control[aria-pressed="false"] .play-symbol,
+    .motion-control[aria-pressed="true"] .pause-symbol {
+      display: none;
+    }
+
+    dialog {
+      padding: 0;
+      border: 0;
+      color: var(--color-ink);
+    }
+
+    dialog::backdrop {
+      background: var(--scrim-dialog);
+    }
+
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      width: 100%;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--color-paper);
+      color: var(--color-ink);
+    }
+
+    .menu-overlay[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: var(--mast-height);
+      padding-inline: var(--gutter);
+    }
+
+    .menu-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr);
+      gap: var(--space-6);
+      flex: 1;
+      align-items: center;
+      width: min(100%, 1800px);
+      margin-inline: auto;
+      padding: var(--space-6) var(--gutter) var(--space-12);
+    }
+
+    .menu-portrait {
+      position: relative;
+      width: min(34vw, 51svh);
+      aspect-ratio: 3 / 4;
+      margin-inline: auto;
+      background: var(--color-paper-3);
+      color: var(--color-ink);
+    }
+
+    .menu-portrait::before {
+      content: "";
+      position: absolute;
+      inset: 12px -12px -12px 12px;
+      border: 1px solid var(--color-rule-strong);
+      pointer-events: none;
+    }
+
+    .menu-portrait img {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .menu-portrait img.reveal {
+      animation: reveal-photo 340ms var(--ease);
+    }
+
+    @keyframes reveal-photo {
+      from {
+        opacity: .45;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .menu-nav {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+    }
+
+    .menu-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 50px;
+      font-family: var(--font-display);
+      font-size: clamp(50px, min(7.2vw, 11svh), 138px);
+      font-weight: 400;
+      line-height: 1.09;
+            white-space: nowrap;
+      color: var(--color-ink);
+      transition: transform 360ms var(--ease);
+    }
+
+    .menu-link:nth-child(2) {
+      margin-left: 4%;
+    }
+
+    .menu-link:nth-child(3) {
+      margin-left: 8%;
+    }
+
+    .menu-link:nth-child(4) {
+      margin-left: 12%;
+    }
+
+    .menu-link:nth-child(5) {
+      margin-left: 16%;
+    }
+
+    .menu-link:hover,
+    .menu-link:focus-visible {
+      color: var(--color-focus);
+      transform: translateX(12px);
+    }
+
+    .menu-link .icon {
+      position: absolute;
+      left: -38px;
+      width: 28px;
+      height: 28px;
+      opacity: 0;
+      transform: translate(-6px, 6px);
+      transition: transform 280ms var(--ease), opacity 200ms ease;
+    }
+
+    .menu-link:hover .icon,
+    .menu-link:focus-visible .icon {
+      opacity: 1;
+      transform: translate(0);
+    }
+
+    .menu-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-6);
+      margin-top: 36px;
+      margin-left: 16%;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      width: 100%;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: var(--space-5);
+      overflow: hidden;
+      background: var(--scrim-hero-4);
+      color: var(--color-ink);
+    }
+
+    .lightbox[open] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-4);
+    }
+
+    .lightbox > img {
+      width: auto;
+      height: auto;
+      max-width: min(92vw, 1100px);
+      max-height: calc(100dvh - 140px);
+      object-fit: contain;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-6);
+    }
+
+    .lightbox-controls button {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--color-rule-strong);
+      border-radius: 50%;
+    }
+
+    .lightbox-controls button:hover {
+      background: var(--color-ink);
+      color: var(--color-paper);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: var(--gutter);
+      background: var(--color-paper);
+      color: var(--color-ink);
+    }
+
+    .video-wall {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      width: 100%;
+      max-width: 100%;
+      background: var(--color-paper-2);
+      color: var(--color-ink);
+    }
+
+    .wall-film {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      aspect-ratio: 9 / 16;
+      background: var(--color-paper-3);
+      color: var(--color-ink);
+    }
+
+    .wall-film video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .wall-film::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent 43%, var(--scrim-wall-1) 60%, var(--scrim-wall-2));
+      color: var(--color-ink);
+    }
+
+    .wall-film figcaption {
+      position: absolute;
+      left: clamp(20px, 2.6vw, 56px);
+      right: 20px;
+      bottom: clamp(28px, 4vw, 72px);
+      z-index: 2;
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.15vw, 84px);
+      font-weight: 400;
+      line-height: 1.05;
+            text-wrap: balance;
+    }
+
+    .wall-film figcaption::before {
+      content: "";
+      display: block;
+      width: 42px;
+      height: 5px;
+      margin-bottom: var(--space-4);
+      background: var(--color-accent);
+      color: var(--color-accent-ink);
+      transform: skewX(-20deg);
+    }
+
+    .wall-control {
+      position: absolute;
+      top: 24px;
+      right: var(--gutter);
+      z-index: 4;
+      padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+      border-radius: 40px;
+      background: var(--scrim-wall-pill);
+      color: var(--color-ink);
+    }
+
+    .wall-control .motion-symbol {
+      width: 36px;
+      height: 36px;
+    }
+
+    .section {
+      padding-block: var(--section-space);
+      background: var(--color-paper);
+      color: var(--color-ink);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-6);
+      margin-bottom: clamp(36px, 5vw, 80px);
+    }
+
+    .display {
+      font-family: var(--font-display);
+      font-size: clamp(68px, 10.5vw, 190px);
+      font-weight: 400;
+      line-height: 1.02;
+      text-transform: uppercase;
+    }
+
+    .section-index {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex: 0 0 auto;
+      padding-bottom: var(--space-2);
+      color: var(--color-muted);
+    }
+
+    .section-index::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-6);
+    }
+
+    .filter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 var(--space-5);
+      border: 1px solid var(--color-rule-strong);
+      border-radius: 30px;
+      color: var(--color-ink-2);
+      font-size: 15px;
+      font-weight: 600;
+      transition: transform 240ms var(--ease);
+    }
+
+    .filter:hover {
+      border-color: var(--color-ink);
+      transform: translateY(-2px);
+    }
+
+    .filter[aria-pressed="true"] {
+      background: var(--color-ink);
+      color: var(--color-paper);
+      border-color: var(--color-ink);
+    }
+
+    .schedule {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--color-rule-strong);
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .schedule tr {
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .schedule tbody tr:hover {
+      background: var(--color-paper-2);
+      color: var(--color-ink);
+    }
+
+    .schedule th,
+    .schedule td {
+      padding: clamp(var(--space-4), 2vw, var(--space-8)) var(--space-3);
+      vertical-align: middle;
+    }
+
+    .schedule th {
+      width: 15%;
+      padding-left: 0;
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.6vw, 44px);
+      font-weight: 400;
+      line-height: 1;
+          }
+
+    .schedule .time {
+      width: 27%;
+      color: var(--color-ink-2);
+      font-family: var(--font-mono);
+      font-size: clamp(14px, 1.35vw, 21px);
+      white-space: nowrap;
+    }
+
+    .schedule .class-name {
+      padding-right: 0;
+      font-size: clamp(18px, 2.15vw, 36px);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .schedule small {
+      display: inline-block;
+      margin-left: var(--space-3);
+      color: var(--color-muted);
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    .schedule-note {
+      margin-top: var(--space-6);
+      color: var(--color-muted);
+      font-size: 15px;
+    }
+
+    .pricing {
+      background: var(--color-paper-2);
+      color: var(--color-ink);
+    }
+
+    .pricing .display {
+      font-size: clamp(62px, 9.8vw, 175px);
+    }
+
+    .ledger {
+      border-top: 1px solid var(--color-rule-strong);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr auto;
+      gap: var(--space-6);
+      align-items: center;
+      padding-block: clamp(var(--space-6), 2.7vw, 44px);
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .ledger-row dt {
+      font-size: clamp(21px, 2.35vw, 42px);
+      font-weight: 600;
+      line-height: 1.18;
+    }
+
+    .ledger-detail {
+      color: var(--color-muted);
+      font-size: clamp(14px, 1.15vw, 18px);
+      line-height: 1.5;
+    }
+
+    .ledger-price {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4.2vw, 72px);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .ledger-price small {
+      margin-left: var(--space-1);
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--color-muted);
+    }
+
+    .best-value {
+      display: inline-block;
+      margin-right: var(--space-2);
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-sharp);
+      background: var(--color-accent);
+      color: var(--color-accent-ink);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .ledger-featured {
+      position: relative;
+    }
+
+    .ledger-featured::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 25%;
+      width: 4px;
+      height: 50%;
+      background: var(--color-accent);
+      color: var(--color-accent-ink);
+    }
+
+    .pricing-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      margin-top: 40px;
+    }
+
+    #kids-pt {
+      scroll-margin-top: var(--space-8);
+    }
+
+    .coaches {
+      padding-top: var(--section-space);
+      background: var(--color-paper);
+      color: var(--color-ink);
+    }
+
+    .coach-strip {
+      display: flex;
+      width: 100%;
+      max-width: 100%;
+      gap: 0;
+    }
+
+    .coach {
+      position: relative;
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: clamp(530px, 53vw, 940px);
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--color-paper-3);
+      color: var(--color-ink);
+    }
+
+    .coach img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      transition: transform 900ms var(--ease);
+    }
+
+    .coach:hover { border-color: var(--color-ink); }
+
+    .coach::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, transparent 25%, var(--scrim-coach-1) 45%, var(--scrim-coach-2) 95%);
+      color: var(--color-ink);
+      pointer-events: none;
+    }
+
+    .coach-copy {
+      position: absolute;
+      z-index: 2;
+      right: clamp(20px, 2.6vw, 52px);
+      left: clamp(20px, 2.6vw, 52px);
+      bottom: clamp(28px, 3.5vw, 68px);
+    }
+
+    .coach-copy h3 {
+      margin-bottom: var(--space-3);
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(35px, 4.1vw, 80px);
+      line-height: 1.04;
+      text-transform: uppercase;
+    }
+
+    .coach-role {
+      margin-bottom: var(--space-2);
+      color: var(--color-ink);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .coach-bio {
+      max-width: 37ch;
+      color: var(--color-ink-2);
+      font-size: clamp(14px, 1.08vw, 18px);
+      line-height: 1.55;
+    }
+
+    .review {
+      padding-block: var(--section-space);
+      background: var(--color-paper);
+      color: var(--color-ink);
+    }
+
+    .review blockquote {
+      max-width: 16ch;
+      font-family: var(--font-display);
+      font-size: clamp(48px, 7.8vw, 144px);
+      font-weight: 400;
+      line-height: 1.045;
+      text-transform: uppercase;
+    }
+
+    .quote-mark {
+      color: var(--color-accent);
+    }
+
+    .review figcaption {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-6);
+      margin-top: var(--space-8);
+      color: var(--color-ink-2);
+    }
+
+    .review cite {
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .faq {
+      padding-bottom: var(--section-space);
+      background: var(--color-paper);
+      color: var(--color-ink);
+    }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: var(--space-6);
+    }
+
+    .faq .display {
+      font-size: clamp(60px, 8vw, 144px);
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--color-rule-strong);
+    }
+
+    .faq details {
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .faq summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-6);
+      min-height: 80px;
+      padding-block: var(--space-5);
+      cursor: pointer;
+      list-style: none;
+      font-size: clamp(18px, 1.8vw, 30px);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .faq summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq summary .icon {
+      width: 24px;
+      height: 24px;
+      transition: transform 280ms var(--ease);
+    }
+
+    .faq details[open] summary .icon {
+      transform: rotate(45deg);
+      color: var(--color-focus);
+    }
+
+    .faq details p {
+      max-width: 55ch;
+      padding: 0 40px 28px 0;
+      color: var(--color-ink-2);
+      font-size: 17px;
+    }
+
+    .footer {
+      padding: clamp(var(--space-16), 8vw, 144px) 0 36px;
+      border-top: 1px solid var(--color-rule);
+      background: var(--color-paper-2);
+      color: var(--color-ink);
+    }
+
+    .footer .display {
+      font-size: clamp(64px, 11vw, 200px);
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+      align-items: start;
+      margin-block: 56px 76px;
+    }
+
+    .footer address {
+      font-size: clamp(23px, 2.65vw, 46px);
+      line-height: 1.3;
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .footer address .text-link {
+      margin-top: var(--space-4);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .contact-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+    }
+
+    .contact-stack > a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: clamp(18px, 2.1vw, 36px);
+      line-height: 1.35;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-stack > a:hover {
+      color: var(--color-focus);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-6);
+      margin-top: var(--space-4);
+      color: var(--color-ink-2);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-6);
+      border-top: 1px solid var(--color-rule);
+      padding-top: 28px;
+    }
+
+    .footer-bottom .btn {
+      min-height: 46px;
+      padding-inline: var(--space-4);
+      font-size: 14px;
+    }
+
+    #arcadeIntro {
   display: none;
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: 75;
   box-sizing: border-box;
   min-height: 100%;
   padding: var(--space-6);
@@ -691,7 +1551,6 @@ dialog.poster-dialog::backdrop { background: color-mix(in oklab, var(--color-pap
   background: var(--color-paper);
   border: 2px solid var(--color-rule-strong);
   border-radius: var(--radius-sharp);
-  box-shadow: var(--space-2) var(--space-2) 0 var(--color-accent-deep);
 }
 
 #arcadeIntro .arcade-header {
@@ -819,8 +1678,7 @@ dialog.poster-dialog::backdrop { background: color-mix(in oklab, var(--color-pap
 
   #arcadeIntro .arcade-cabinet {
     padding: var(--space-3);
-    box-shadow: var(--space-1) var(--space-1) 0 var(--color-accent-deep);
-  }
+    }
 
   #arcadeIntro .arcade-header {
     gap: var(--space-2);
@@ -889,30 +1747,633 @@ dialog.poster-dialog::backdrop { background: color-mix(in oklab, var(--color-pap
   }
 }
 
-@media (max-width: 1040px) {
-  .plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .coaches-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .payg-ledger { grid-template-columns: minmax(0, 1fr); }
-  .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-}
 
-@media (max-width: 820px) {
-  .hero-grid { grid-template-columns: minmax(0, 1fr); min-height: auto; }
-  .hero-facts, .proof-faq-grid, .plans-grid, .coaches-grid, .footer-grid { grid-template-columns: minmax(0, 1fr); }
-  .nav-links { display: none; }
-}
+    @media (min-width: 900px) and (max-aspect-ratio: 1/1) {
+      .title-main {
+        top: 5%;
+        height: 21%;
+      }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-</style>
+      .title-old,
+      .title-woking {
+        top: 30%;
+        height: 14%;
+      }
+
+      .speed-mark {
+        top: 31%;
+        height: 12%;
+      }
+
+      .portal {
+        top: 25%;
+        width: 29cqw;
+      }
+
+      .photo-card:nth-child(odd) {
+        top: 49%;
+      }
+
+      .photo-card:nth-child(even) {
+        top: 62%;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .menu-link {
+        font-size: clamp(46px, 7vw, 90px);
+      }
+
+      .coach-copy h3 {
+        font-size: clamp(33px, 4.6vw, 55px);
+      }
+
+      .coach-copy {
+        left: 22px;
+        right: 22px;
+      }
+    }
+
+    @media (max-width: 899px) {
+      .exhibition {
+        --mast-height: 88px;
+        --hud-height: 134px;
+      }
+
+      .masthead {
+        height: 88px;
+      }
+
+      .title-main {
+        top: 1%;
+        left: 4%;
+        width: 92%;
+        height: min(15cqw, 19cqh);
+      }
+
+      .hero-title .title-old,
+      .hero-title .title-woking,
+      .speed-mark {
+        display: none;
+      }
+
+      .hero-title .title-mobile-location {
+        display: block;
+        top: calc(2% + min(15cqw, 19cqh));
+        left: 17%;
+        width: 66%;
+        height: min(12cqw, 15cqh);
+      }
+
+      .portal {
+        top: calc(4% + min(15cqw, 19cqh) + min(12cqw, 15cqh));
+        width: min(
+          74cqw,
+          calc((98cqh - min(15cqw, 19cqh) - min(12cqw, 15cqh)) * .5625)
+        );
+      }
+
+      .photo-orbit {
+        position: relative;
+        inset: auto;
+        display: flex;
+        align-items: stretch;
+        gap: var(--space-4);
+        width: 100%;
+        padding: var(--space-6) var(--gutter) var(--space-8);
+        overflow-x: auto;
+        overflow-y: hidden;
+        container-type: normal;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: var(--gutter);
+        overscroll-behavior-inline: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-rule-strong) var(--color-paper);
+        pointer-events: auto;
+        background: var(--color-paper);
+        color: var(--color-ink);
+      }
+
+      .photo-orbit .photo-card:nth-child(n) {
+        position: relative;
+        inset: auto;
+        flex: 0 0 clamp(170px, 36vw, 280px);
+        width: auto;
+        aspect-ratio: 3 / 4;
+        scroll-snap-align: start;
+        transform: none;
+        box-shadow: none;
+        will-change: auto;
+      }
+
+      .photo-card .zoom-mark {
+        opacity: 1;
+        transform: none;
+      }
+
+      .hero-hud {
+        grid-template-columns: auto auto;
+        justify-content: center;
+        align-content: center;
+        gap: var(--space-4) 28px;
+      }
+
+      .hero-lede {
+        grid-column: 1 / -1;
+        justify-self: center;
+        max-width: 48ch;
+        text-align: center;
+      }
+
+      .hero-hud .btn {
+        min-height: 48px;
+        padding-inline: var(--space-5);
+      }
+
+      .menu-layout {
+        grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      }
+
+      .menu-portrait {
+        width: min(33vw, 42svh);
+      }
+
+      .menu-link {
+        font-size: clamp(38px, 6.6vw, 60px);
+      }
+
+      .menu-link .icon {
+        display: none;
+      }
+
+      .menu-contact {
+        margin-left: 8%;
+        gap: var(--space-2) var(--space-5);
+      }
+
+      .schedule small {
+        display: block;
+        margin: var(--space-2) 0 0;
+        font-size: 14px;
+      }
+
+      .ledger-row {
+        grid-template-columns: 1fr auto;
+        row-gap: var(--space-2);
+      }
+
+      .ledger-detail {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      .ledger-detail:empty {
+        display: none;
+      }
+
+      .ledger-price {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+      }
+
+      .coach {
+        min-height: 500px;
+      }
+
+      .coach-copy {
+        left: 16px;
+        right: 16px;
+      }
+
+      .faq-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .faq-list {
+        margin-top: var(--space-4);
+      }
+
+      .footer-main {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 36px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .masthead,
+      .menu-top {
+        padding-inline: var(--space-4);
+      }
+
+      .mast-actions {
+        gap: var(--space-2);
+      }
+
+      .mast-actions .btn {
+        min-height: 44px;
+        padding-inline: var(--space-3);
+        font-size: 13px;
+      }
+
+      .mast-actions .btn .icon {
+        display: none;
+      }
+
+      .circle-button {
+        width: 54px;
+        height: 54px;
+        font-size: 12px;
+      }
+
+      .menu-top {
+        min-height: 82px;
+      }
+
+      .menu-layout {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: stretch;
+        gap: var(--space-6);
+        padding: var(--space-3) var(--gutter) 36px;
+      }
+
+      .menu-portrait {
+        width: min(34vw, 21svh);
+        margin: 0 8% 0 auto;
+      }
+
+      .menu-portrait::before {
+        inset: 6px -6px -6px 6px;
+      }
+
+      .menu-link {
+        min-height: 44px;
+        font-size: clamp(38px, min(11.6vw, 7.4svh), 78px);
+      }
+
+      .menu-link:hover,
+      .menu-link:focus-visible {
+        transform: translateX(5px);
+      }
+
+      .menu-contact {
+        margin-top: var(--space-5);
+        margin-left: 0;
+      }
+
+      .hero-hud {
+        padding-inline: var(--space-4);
+        gap: var(--space-4) var(--space-5);
+      }
+
+      .hero-lede {
+        max-width: 36ch;
+        font-size: 15px;
+      }
+
+      .hero-hud .btn {
+        padding-inline: var(--space-4);
+        font-size: 14px;
+      }
+
+      .motion-control {
+        gap: var(--space-2);
+        font-size: 13px;
+      }
+
+      .motion-symbol {
+        width: 38px;
+        height: 38px;
+      }
+
+      .photo-orbit .photo-card:nth-child(n) {
+        flex-basis: min(54vw, 240px);
+      }
+
+      .video-wall {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .wall-film figcaption {
+        left: var(--gutter);
+        bottom: 36px;
+        font-size: clamp(44px, 10vw, 76px);
+      }
+
+      .wall-control {
+        top: 20px;
+      }
+
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column-reverse;
+        gap: var(--space-3);
+        margin-bottom: var(--space-8);
+      }
+
+      .section-index {
+        padding-bottom: 0;
+      }
+
+      .display {
+        font-size: clamp(52px, 13.3vw, 92px);
+      }
+
+      .pricing .display {
+        font-size: clamp(46px, 11.5vw, 82px);
+      }
+
+      .filters {
+        gap: var(--space-2);
+      }
+
+      .filter {
+        min-height: 44px;
+        padding-inline: var(--space-3);
+        font-size: 13px;
+      }
+
+      .schedule th,
+      .schedule td {
+        padding: var(--space-5) var(--space-2);
+      }
+
+      .schedule th {
+        width: 16%;
+        padding-left: 0;
+        font-size: 22px;
+      }
+
+      .schedule .time {
+        width: 32%;
+        font-size: 12px;
+      }
+
+      .schedule .class-name {
+        font-size: 16px;
+      }
+
+      .schedule small {
+        font-size: 13px;
+      }
+
+      .ledger-row {
+        column-gap: var(--space-6);
+      }
+
+      .ledger-row dt {
+        font-size: 21px;
+      }
+
+      .ledger-detail {
+        font-size: 14px;
+      }
+
+      .ledger-price {
+        font-size: 36px;
+      }
+
+      .ledger-price small {
+        display: block;
+        margin: var(--space-1) 0 0;
+        text-align: right;
+        font-size: 14px;
+      }
+
+      .best-value {
+        margin-bottom: var(--space-2);
+      }
+
+      .ledger-featured::before {
+        left: -12px;
+      }
+
+      .pricing-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .coach-strip {
+        flex-direction: column;
+      }
+
+      .coach {
+        flex: none;
+        width: 100%;
+        min-height: 0;
+        aspect-ratio: 3 / 4;
+      }
+
+      .coach-copy {
+        left: var(--gutter);
+        right: var(--gutter);
+        bottom: 32px;
+      }
+
+      .coach-copy h3 {
+        font-size: clamp(42px, 10vw, 72px);
+      }
+
+      .coach-bio {
+        font-size: 15px;
+      }
+
+      .review blockquote {
+        font-size: clamp(42px, 10vw, 76px);
+      }
+
+      .review figcaption {
+        gap: var(--space-2) var(--space-5);
+      }
+
+      .faq summary {
+        min-height: 72px;
+      }
+
+      .footer .display {
+        font-size: clamp(56px, 13vw, 90px);
+      }
+
+      .footer-main {
+        margin-block: 36px 52px;
+      }
+
+      .footer-bottom {
+        gap: var(--space-4);
+      }
+
+      .footer-bottom .btn {
+        padding-inline: var(--space-3);
+        font-size: 13px;
+      }
+
+      .lightbox-close {
+        top: 12px;
+        right: 16px;
+      }
+
+      .lightbox > img {
+        max-height: calc(100dvh - 170px);
+      }
+    }
+
+    @media (max-width: 379px) {
+      .wordmark img {
+        width: 146px;
+      }
+
+      .masthead {
+        padding-inline: var(--space-3);
+      }
+
+      .mast-actions {
+        gap: var(--space-2);
+      }
+
+      .mast-actions .btn {
+        padding-inline: var(--space-2);
+        font-size: 12px;
+      }
+
+      .mast-actions .circle-button {
+        width: 48px;
+        height: 48px;
+      }
+
+      .hero-hud {
+        gap: var(--space-3);
+        padding-inline: var(--space-2);
+      }
+
+      .hero-hud .btn {
+        padding-inline: var(--space-3);
+        gap: var(--space-2);
+        font-size: 13px;
+      }
+
+      .motion-control {
+        font-size: 12px;
+      }
+
+      .schedule .time {
+        font-size: 11px;
+      }
+
+      .schedule .class-name {
+        font-size: 15px;
+      }
+
+      .schedule th,
+      .schedule td {
+        padding-inline: var(--space-1);
+      }
+
+      .schedule th {
+        padding-left: 0;
+        font-size: 19px;
+      }
+    }
+
+    @media (max-height: 600px) and (orientation: landscape) {
+      .exhibition {
+        --mast-height: 64px;
+        --hud-height: 72px;
+      }
+
+      .masthead {
+        height: 64px;
+      }
+
+      .mast-actions .circle-button {
+        width: 48px;
+        height: 48px;
+      }
+
+      .mast-actions .btn {
+        min-height: 44px;
+      }
+
+      .hero-hud {
+        grid-template-columns: 1fr auto 1fr;
+        gap: var(--space-4);
+        align-content: center;
+      }
+
+      .hero-lede {
+        grid-column: auto;
+        font-size: 13px;
+        text-align: left;
+      }
+
+      .hero-hud .btn {
+        min-height: 44px;
+        padding-inline: var(--space-4);
+        font-size: 13px;
+      }
+
+      .motion-symbol {
+        width: 34px;
+        height: 34px;
+      }
+
+      .menu-layout {
+        padding-top: var(--space-3);
+      }
+
+      .menu-top {
+        min-height: 68px;
+      }
+
+      .menu-link {
+        min-height: 44px;
+        font-size: 40px;
+      }
+
+      .menu-contact {
+        margin-top: var(--space-3);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .photo-card {
+        will-change: auto;
+      }
+
+      .photo-card:hover,
+    .photo-card:focus-visible {
+      z-index: 10;
+      outline: 2px solid var(--color-ink);
+      outline-offset: 2px;
+    }
+
+      .btn:hover,
+      .btn:hover .icon,
+      .coach:hover img,
+      .circle-button:hover,
+      .filter:hover,
+      .menu-link:hover,
+      .menu-link:focus-visible,
+      .motion-control:hover .motion-symbol {
+        transform: none;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div
+  <div
   id="arcadeIntro"
   role="dialog"
   aria-modal="true"
@@ -940,7 +2401,7 @@ dialog.poster-dialog::backdrop { background: color-mix(in oklab, var(--color-pap
     </div>
 
     <div class="arcade-controls">
-      <button type="button" id="enterGymBtn" class="btn btn-primary">
+      <button type="button" id="enterGymBtn" class="btn btn-red">
         Enter the gym
       </button>
       <button type="button" id="comboBtn" class="btn btn-ghost">
@@ -954,387 +2415,1106 @@ dialog.poster-dialog::backdrop { background: color-mix(in oklab, var(--color-pap
   </div>
 </div>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand-link" href="#top" aria-label="Conflict Fitness home">
-      <img src="../assets/logo-light-ink.png" alt="Conflict Fitness">
+
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+    <defs>
+      <symbol id="icon-external" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M5 5h14v14"/>
+      </symbol>
+      <symbol id="icon-down" viewBox="0 0 24 24">
+        <path d="m5 5 14 14M19 5v14H5"/>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="m5 5 14 14M19 5 5 19"/>
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 4v16M4 12h16"/>
+      </symbol>
+      <symbol id="icon-pause" viewBox="0 0 24 24">
+        <path d="M8 5v14M16 5v14" stroke-width="3.5"/>
+      </symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24">
+        <path d="m7 4 13 8-13 8Z" fill="currentColor" stroke="none"/>
+      </symbol>
+      <symbol id="icon-prev" viewBox="0 0 24 24">
+        <path d="m14 5-7 7 7 7"/>
+      </symbol>
+      <symbol id="icon-next" viewBox="0 0 24 24">
+        <path d="m10 5 7 7-7 7"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#timetable">Skip to timetable</a>
+
+  <header class="masthead">
+    <a href="#home" class="wordmark" aria-label="Conflict Fitness home">
+      <img src="../assets/logo-light-ink.png" alt="Team Conflict Muay Thai and Kickboxing" width="960" height="161">
     </a>
-    <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#training-room">Gallery</a>
-      <a href="#timetable">Timetable</a>
-      <a href="#memberships">Memberships</a>
-      <a href="#coaches">Coaches</a>
-      <a href="#visit">Visit</a>
-    </nav>
-    <a class="btn btn-primary" href="https://wa.me/447867770122?text=Hi%20Team%20Conflict%2C%20I%27d%20like%20to%20find%20out%20more%20about%20your%20classes." target="_blank" rel="noopener noreferrer">Message Josh</a>
-  </div>
-</header>
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <h1 class="hero-title">Muay Thai and K1 in Old Woking</h1>
-        <p class="hero-lede">Adult Thai and K1, Kids 7 to 12, and PT. Beginners welcome.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#timetable">View timetable</a>
-          <a class="btn btn-ghost" href="https://www.conflictfitness.co.uk/memberships" target="_blank" rel="noopener noreferrer">Memberships</a>
-        </div>
-        <dl class="hero-facts">
-          <div class="fact-cell">
-            <dt>Adult drop-in</dt>
-            <dd>£12 by card</dd>
-          </div>
-          <div class="fact-cell">
-            <dt>Unlimited plan</dt>
-            <dd>£90 monthly</dd>
-          </div>
-          <div class="fact-cell">
-            <dt>Old Woking</dt>
-            <dd>GU22 9JX</dd>
-          </div>
-        </dl>
-      </div>
-      <figure class="hero-poster">
-        <video id="heroReel" autoplay muted loop playsinline preload="metadata" poster="../assets/poster-instagram.jpg" aria-label="Team Conflict fight night and training footage">
-          <source src="../assets/video-instagram.mp4" type="video/mp4">
-        </video>
-        <figcaption>
-          <span>Team Conflict, 11 Manor Way</span>
-          <button type="button" class="reel-toggle" id="heroReelBtn" aria-pressed="false">Pause reel</button>
-        </figcaption>
+    <div class="mast-actions">
+      <a class="btn btn-light" href="#memberships">
+        Book or drop in
+        <svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg>
+      </a>
+
+      <button
+        type="button"
+        class="circle-button"
+        id="menuButton"
+        aria-expanded="false"
+        aria-controls="siteMenu"
+        aria-haspopup="dialog"
+      >
+        <span class="menu-lines" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <dialog class="menu-overlay" id="siteMenu" aria-label="Site navigation">
+    <div class="menu-top">
+      <a href="#home" class="wordmark" aria-label="Conflict Fitness home">
+        <img src="../assets/logo-light-ink.png" alt="Team Conflict Muay Thai and Kickboxing" width="960" height="161">
+      </a>
+
+      <button type="button" class="circle-button" id="closeMenu" autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        <span>Close</span>
+      </button>
+    </div>
+
+    <div class="menu-layout">
+      <figure class="menu-portrait" aria-hidden="true">
+        <img
+          id="menuPreview"
+          src="../assets/col-smile-spar.jpg"
+          alt=""
+          width="600"
+          height="800"
+        >
       </figure>
-    </div>
-  </section>
 
-  <section class="section-compact" id="training-room">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Inside the Training Room</h2>
-          <p class="section-sub">Padwork, coaching, and group classes at 11 Manor Way. Click any photo.</p>
-        </div>
-        <div class="deck-controls">
-          <button type="button" class="btn btn-ghost" id="deckPrev" aria-label="Scroll gallery left">Prev</button>
-          <button type="button" class="btn btn-ghost" id="deckNext" aria-label="Scroll gallery right">Next</button>
-        </div>
-      </div>
+      <div>
+        <nav class="menu-nav" aria-label="Main navigation">
+          <a class="menu-link" href="#timetable" data-preview="../assets/col-josh-coaching.jpg">
+            <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+            Timetable
+          </a>
+          <a class="menu-link" href="#memberships" data-preview="../assets/col-pt-pads.jpg">
+            <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+            Memberships
+          </a>
+          <a class="menu-link" href="#kids-pt" data-preview="../assets/col-woman-ring.jpg">
+            <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+            Kids &amp; PT
+          </a>
+          <a class="menu-link" href="#coaches" data-preview="../assets/coach-josh.jpg">
+            <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+            Coaches
+          </a>
+          <a class="menu-link" href="#visit" data-preview="../assets/sc-rower-smile.jpg">
+            <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+            Visit
+          </a>
+        </nav>
 
-      <div class="poster-deck" id="posterDeck">
-        <figure class="poster-card">
-          <button type="button" class="poster-trigger" data-src="../assets/col-smile-spar.jpg" data-title="Partner boxing drills">
-            <img src="../assets/col-smile-spar.jpg" alt="Two women smiling while drilling boxing guard at Conflict Fitness" loading="lazy">
-            <div class="poster-meta"><span>Partner drills</span><span>01</span></div>
-          </button>
-        </figure>
-        <figure class="poster-card">
-          <button type="button" class="poster-trigger" data-src="../assets/bw-pt-pads.jpg" data-title="1-on-1 Thai padwork">
-            <img src="../assets/bw-pt-pads.jpg" alt="Coach holding Fairtex Thai pads for a female student kicking" loading="lazy">
-            <div class="poster-meta"><span>1-on-1 padwork</span><span>02</span></div>
-          </button>
-        </figure>
-        <figure class="poster-card">
-          <button type="button" class="poster-trigger" data-src="../assets/bw-woman-gloves.jpg" data-title="Ready for rounds">
-            <img src="../assets/bw-woman-gloves.jpg" alt="Woman lacing white Fairtex gloves inside the Conflict Fitness ring" loading="lazy">
-            <div class="poster-meta"><span>Gloves ready</span><span>03</span></div>
-          </button>
-        </figure>
-        <figure class="poster-card">
-          <button type="button" class="poster-trigger" data-src="../assets/col-josh-coaching.jpg" data-title="Joshua Lappin coaching class">
-            <img src="../assets/col-josh-coaching.jpg" alt="Joshua Lappin in a black Conflict t-shirt coaching on pink mats" loading="lazy">
-            <div class="poster-meta"><span>Coached rounds</span><span>04</span></div>
-          </button>
-        </figure>
-        <figure class="poster-card">
-          <button type="button" class="poster-trigger" data-src="../assets/sc-athlete-bw.jpg" data-title="Outdoor conditioning">
-            <img src="../assets/sc-athlete-bw.jpg" alt="Athlete resting between Tuesday outdoor strength and conditioning intervals" loading="lazy">
-            <div class="poster-meta"><span>Conditioning</span><span>05</span></div>
-          </button>
-        </figure>
-        <figure class="poster-card">
-          <button type="button" class="poster-trigger" data-src="../assets/bw-gloves.jpg" data-title="Gloves provided for beginners">
-            <img src="../assets/bw-gloves.jpg" alt="Hanging boxing gloves inside the Conflict Fitness gym" loading="lazy">
-            <div class="poster-meta"><span>Kit provided</span><span>06</span></div>
-          </button>
-        </figure>
+        <div class="menu-contact">
+          <a class="text-link" href="tel:+447867770122">07867 770122</a>
+          <a
+            class="text-link"
+            href="https://wa.me/447867770122?text=Hi%20Team%20Conflict%2C%20I%27d%20like%20to%20find%20out%20more%20about%20your%20classes."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp
+            <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+          </a>
+        </div>
       </div>
     </div>
-  </section>
+  </dialog>
 
-  <section class="section" id="timetable">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Weekly timetable</h2>
-          <p class="section-sub">Gloves and pads provided for newcomers.</p>
+  <main id="home">
+    <div class="exhibition">
+      <section class="hero" aria-labelledby="heroHeading">
+        <video
+          class="ambient motion-video"
+          src="../assets/video-ig-stencil.mp4"
+          poster="../assets/poster-ig-stencil.jpg"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-hidden="true"
+        ></video>
+
+        <div class="hero-vignette" aria-hidden="true"></div>
+
+        <div class="hero-field">
+          <h1 class="sr-only" id="heroHeading">The Training Room, Old Woking</h1>
+          <div class="hero-title" aria-hidden="true">
+
+            <svg
+              class="title-main"
+              viewBox="0 0 1000 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <text x="0" y="93" textLength="1000" lengthAdjust="spacingAndGlyphs">THE TRAINING ROOM</text>
+            </svg>
+
+            <span class="speed-mark">
+              <span></span><span></span><span></span>
+            </span>
+
+            <svg
+              class="title-old"
+              viewBox="0 0 300 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <text x="0" y="93" textLength="300" lengthAdjust="spacingAndGlyphs">OLD</text>
+            </svg>
+
+            <svg
+              class="title-woking"
+              viewBox="0 0 450 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <text x="0" y="93" textLength="450" lengthAdjust="spacingAndGlyphs">WOKING</text>
+            </svg>
+
+            <svg
+              class="title-mobile-location"
+              viewBox="0 0 650 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <text x="0" y="93" textLength="650" lengthAdjust="spacingAndGlyphs">OLD WOKING</text>
+            </svg>
+          </div>
+
+          <figure class="portal">
+            <video
+              class="motion-video"
+              src="../assets/video-raw-pads.mp4"
+              poster="../assets/poster-raw-pads.jpg"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="Pad training at Conflict Fitness"
+            ></video>
+          </figure>
         </div>
-      </div>
 
-      <div class="filter-bar" role="group" aria-label="Filter timetable by track">
-        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="filter-btn" data-filter="beginner" aria-pressed="false">Adults</button>
-        <button type="button" class="filter-btn" data-filter="advanced" aria-pressed="false">Clinch &amp; Spar</button>
-        <button type="button" class="filter-btn" data-filter="kids" aria-pressed="false">Kids &amp; S&amp;C</button>
-      </div>
+        <div class="hero-hud">
+          <p class="hero-lede">Beginners welcome for adult Thai and K1, kids’ classes and PT.</p>
 
-      <div class="schedule-table-wrap">
-        <table class="schedule-table">
-          <thead>
+          <a class="btn btn-red" href="#timetable">
+            View timetable
+            <svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg>
+          </a>
+
+          <button type="button" class="motion-control" aria-pressed="false">
+            <span class="motion-symbol" aria-hidden="true">
+              <svg class="icon pause-symbol"><use href="#icon-pause"/></svg>
+              <svg class="icon play-symbol"><use href="#icon-play"/></svg>
+            </span>
+            <span class="motion-label">Pause motion</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="photo-orbit" role="group" aria-label="Training room photographs">
+        <button
+          type="button"
+          class="photo-card"
+          data-depth="12"
+          aria-label="Enlarge sparring photograph"
+          aria-haspopup="dialog"
+        >
+          <img src="../assets/col-smile-spar.jpg" alt="Smiles during sparring practice" decoding="async">
+          <span class="zoom-mark" aria-hidden="true">
+            <svg class="icon"><use href="#icon-plus"/></svg>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="photo-card"
+          data-depth="-17"
+          aria-label="Enlarge personal training photograph"
+          aria-haspopup="dialog"
+        >
+          <img src="../assets/col-pt-pads.jpg" alt="One-to-one pad training" decoding="async">
+          <span class="zoom-mark" aria-hidden="true">
+            <svg class="icon"><use href="#icon-plus"/></svg>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="photo-card"
+          data-depth="9"
+          aria-label="Enlarge gloves photograph"
+          aria-haspopup="dialog"
+        >
+          <img src="../assets/bw-woman-gloves.jpg" alt="Black and white portrait of a woman wearing boxing gloves" decoding="async">
+          <span class="zoom-mark" aria-hidden="true">
+            <svg class="icon"><use href="#icon-plus"/></svg>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="photo-card"
+          data-depth="-10"
+          aria-label="Enlarge coaching photograph"
+          aria-haspopup="dialog"
+        >
+          <img src="../assets/col-josh-coaching.jpg" alt="Joshua coaching in the gym" decoding="async">
+          <span class="zoom-mark" aria-hidden="true">
+            <svg class="icon"><use href="#icon-plus"/></svg>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="photo-card"
+          data-depth="16"
+          aria-label="Enlarge conditioning photograph"
+          aria-haspopup="dialog"
+        >
+          <img src="../assets/sc-rower-smile.jpg" alt="Smiling during a rowing workout" decoding="async">
+          <span class="zoom-mark" aria-hidden="true">
+            <svg class="icon"><use href="#icon-plus"/></svg>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="photo-card"
+          data-depth="-13"
+          aria-label="Enlarge ring photograph"
+          aria-haspopup="dialog"
+        >
+          <img src="../assets/col-woman-ring.jpg" alt="A woman training in the ring" decoding="async">
+          <span class="zoom-mark" aria-hidden="true">
+            <svg class="icon"><use href="#icon-plus"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <section class="video-wall" aria-label="Inside Conflict Fitness">
+      <figure class="wall-film">
+        <video
+          class="motion-video"
+          src="../assets/video-raw-pads.mp4"
+          poster="../assets/poster-raw-pads.jpg"
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-label="Thai and K1 pad work"
+        ></video>
+        <figcaption>All-Levels<br>Thai &amp; K1</figcaption>
+      </figure>
+
+      <figure class="wall-film">
+        <video
+          class="motion-video"
+          src="../assets/video-skipping.mp4"
+          poster="../assets/poster-skipping.jpg"
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-label="Skipping and conditioning exercises"
+        ></video>
+        <figcaption>Women &amp;<br>Conditioning</figcaption>
+      </figure>
+
+      <figure class="wall-film">
+        <video
+          class="motion-video"
+          src="../assets/video-promo-welcome.mp4"
+          poster="../assets/poster-promo-welcome.jpg"
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-label="Group training at Conflict Fitness"
+        ></video>
+        <figcaption>Beginners &amp;<br>Community</figcaption>
+      </figure>
+
+      <button type="button" class="motion-control wall-control" aria-pressed="false">
+        <span class="motion-symbol" aria-hidden="true">
+          <svg class="icon pause-symbol"><use href="#icon-pause"/></svg>
+          <svg class="icon play-symbol"><use href="#icon-play"/></svg>
+        </span>
+        <span class="motion-label">Pause motion</span>
+      </button>
+    </section>
+
+    <section class="section" id="timetable" aria-labelledby="timetableHeading" tabindex="-1">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="display" id="timetableHeading">Timetable.</h2>
+          <span class="section-index mono" aria-hidden="true">01 / 04</span>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter timetable">
+          <button type="button" class="filter" data-filter="all" aria-pressed="true" aria-controls="scheduleBody">All</button>
+          <button type="button" class="filter" data-filter="adults" aria-pressed="false" aria-controls="scheduleBody">Adults</button>
+          <button type="button" class="filter" data-filter="clinch" aria-pressed="false" aria-controls="scheduleBody">Clinch &amp; Spar</button>
+          <button type="button" class="filter" data-filter="kids" aria-pressed="false" aria-controls="scheduleBody">Kids &amp; S&amp;C</button>
+        </div>
+
+        <span class="sr-only" id="filterStatus" role="status" aria-live="polite"></span>
+
+        <table class="schedule">
+          <caption class="sr-only">Weekly class timetable</caption>
+          <thead class="sr-only">
             <tr>
-              <th>Day</th>
-              <th>Time</th>
-              <th>Class</th>
-              <th>Level</th>
+              <th scope="col">Day</th>
+              <th scope="col">Time</th>
+              <th scope="col">Class</th>
             </tr>
           </thead>
+
           <tbody id="scheduleBody">
-            <tr data-cat="kids"><td>Mon</td><td class="mono">17:30-18:30</td><td>Kids K1 &amp; Thai</td><td>Ages 7 to 12</td></tr>
-            <tr data-cat="beginner"><td>Mon</td><td class="mono">19:00-20:00</td><td>K1 &amp; Thai</td><td>All levels</td></tr>
-            <tr data-cat="kids"><td>Tue</td><td class="mono">19:00-20:00</td><td>Strength &amp; Conditioning</td><td>All abilities</td></tr>
-            <tr data-cat="beginner"><td>Wed</td><td class="mono">18:30-20:00</td><td>K1 &amp; Thai</td><td>All levels</td></tr>
-            <tr data-cat="advanced"><td>Thu</td><td class="mono">18:00-19:00</td><td>Clinch</td><td>Technical</td></tr>
-            <tr data-cat="beginner"><td>Thu</td><td class="mono">19:00-20:30</td><td>K1 &amp; Thai</td><td>All levels</td></tr>
-            <tr data-cat="beginner"><td>Fri</td><td class="mono">18:30-19:30</td><td>K1 &amp; Thai</td><td>All levels</td></tr>
-            <tr data-cat="beginner"><td>Sat</td><td class="mono">10:00-11:00</td><td>K1 &amp; Thai</td><td>All levels</td></tr>
-            <tr data-cat="advanced"><td>Sun</td><td class="mono">11:30-12:30</td><td>Sparring</td><td>Call first</td></tr>
+            <tr data-category="kids">
+              <th scope="row">Mon</th>
+              <td class="time">17:30-18:30</td>
+              <td class="class-name">Kids K1 &amp; Thai <small>Ages 7 to 12</small></td>
+            </tr>
+            <tr data-category="adults">
+              <th scope="row">Mon</th>
+              <td class="time">19:00-20:00</td>
+              <td class="class-name">K1 &amp; Thai <small>All levels</small></td>
+            </tr>
+            <tr data-category="kids">
+              <th scope="row">Tue</th>
+              <td class="time">19:00-20:00</td>
+              <td class="class-name">Strength &amp; Conditioning</td>
+            </tr>
+            <tr data-category="adults">
+              <th scope="row">Wed</th>
+              <td class="time">18:30-20:00</td>
+              <td class="class-name">K1 &amp; Thai</td>
+            </tr>
+            <tr data-category="clinch">
+              <th scope="row">Thu</th>
+              <td class="time">18:00-19:00</td>
+              <td class="class-name">Clinch</td>
+            </tr>
+            <tr data-category="adults">
+              <th scope="row">Thu</th>
+              <td class="time">19:00-20:30</td>
+              <td class="class-name">K1 &amp; Thai</td>
+            </tr>
+            <tr data-category="adults">
+              <th scope="row">Fri</th>
+              <td class="time">18:30-19:30</td>
+              <td class="class-name">K1 &amp; Thai</td>
+            </tr>
+            <tr data-category="adults">
+              <th scope="row">Sat</th>
+              <td class="time">10:00-11:00</td>
+              <td class="class-name">K1 &amp; Thai</td>
+            </tr>
+            <tr data-category="clinch">
+              <th scope="row">Sun</th>
+              <td class="time">11:30-12:30</td>
+              <td class="class-name">Sparring <small>Call first if new</small></td>
+            </tr>
           </tbody>
         </table>
-      </div>
-      <p class="schedule-note">Ladies’ kickboxing coming soon. Boxing and Karate are separate.</p>
-    </div>
-  </section>
 
-  <section class="section" id="memberships">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Memberships and Pay As You Go</h2>
-          <p class="section-sub">Monthly Wix plans or card on arrival.</p>
+        <p class="schedule-note">Ladies kickboxing coming soon. Boxing and Karate are separate.</p>
+      </div>
+    </section>
+
+    <section class="section pricing" id="memberships" aria-labelledby="membershipHeading" tabindex="-1">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="display" id="membershipHeading">Memberships<br>&amp; PAYG.</h2>
+          <span class="section-index mono" aria-hidden="true">02 / 04</span>
         </div>
-        <a class="btn btn-primary" href="https://www.conflictfitness.co.uk/memberships" target="_blank" rel="noopener noreferrer">Join online</a>
+
+        <dl class="ledger">
+          <div class="ledger-row ledger-featured">
+            <dt>Adults Unlimited</dt>
+            <dd class="ledger-detail">
+              <span class="best-value">Best value</span>
+              Open Gym. Extra 1-on-1 PT £20, normally £30.
+            </dd>
+            <dd class="ledger-price">£90<small>/mo</small></dd>
+          </div>
+
+          <div class="ledger-row">
+            <dt>Adults Moderate</dt>
+            <dd class="ledger-detail">3 classes per week</dd>
+            <dd class="ledger-price">£80<small>/mo</small></dd>
+          </div>
+
+          <div class="ledger-row">
+            <dt>Adults Basic</dt>
+            <dd class="ledger-detail">2 classes per week. Extra 1-on-1 PT £20, normally £30.</dd>
+            <dd class="ledger-price">£60<small>/mo</small></dd>
+          </div>
+
+          <div class="ledger-row" id="kids-pt" tabindex="-1">
+            <dt>Kids Monthly</dt>
+            <dd class="ledger-detail">Ages 7 to 12</dd>
+            <dd class="ledger-price">£60<small>/mo</small></dd>
+          </div>
+
+          <div class="ledger-row">
+            <dt>Adults PAYG</dt>
+            <dd class="ledger-detail">Card drop-in, 7 days</dd>
+            <dd class="ledger-price">£12</dd>
+          </div>
+
+          <div class="ledger-row">
+            <dt>Kids PAYG</dt>
+            <dd class="ledger-detail"></dd>
+            <dd class="ledger-price">£10</dd>
+          </div>
+
+          <div class="ledger-row">
+            <dt>1-Hour PT</dt>
+            <dd class="ledger-detail"></dd>
+            <dd class="ledger-price">£45</dd>
+          </div>
+        </dl>
+
+        <div class="pricing-actions">
+          <a
+            class="btn btn-red"
+            href="https://www.conflictfitness.co.uk/memberships"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Choose membership
+            <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+          </a>
+          <a
+            class="btn btn-ghost"
+            href="https://www.conflictfitness.co.uk/booking-calendar/open-gym-pt"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Book PT
+            <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="coaches" id="coaches" aria-labelledby="coachesHeading" tabindex="-1">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="display" id="coachesHeading">Coaches.</h2>
+          <span class="section-index mono" aria-hidden="true">03 / 04</span>
+        </div>
       </div>
 
-      <div class="plans-grid">
-        <article class="plan-card plan-featured">
-          <div>
-            <h3 class="plan-name">Adults Unlimited</h3>
-            <p class="plan-price">£90</p>
-            <p class="plan-cycle">Monthly (best value)</p>
-            <p class="plan-desc">Unlimited classes and Open Gym.</p>
-            <p class="plan-perk">1-on-1 PT £20 (normally £30).</p>
+      <div class="coach-strip">
+        <article class="coach">
+          <img
+            src="../assets/coach-josh.jpg"
+            alt="Joshua Lappin"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="coach-copy">
+            <h3>Joshua<br>Lappin</h3>
+            <p class="coach-role">Founder &amp; Head Coach</p>
+            <p class="coach-bio">15+ years coaching. Judo at six, then K1, Muay Thai, MMA and Bare Knuckle.</p>
           </div>
-          <a class="btn btn-primary" href="https://www.conflictfitness.co.uk/memberships" target="_blank" rel="noopener noreferrer">Select</a>
         </article>
-        <article class="plan-card">
-          <div>
-            <h3 class="plan-name">Adults Moderate</h3>
-            <p class="plan-price">£80</p>
-            <p class="plan-cycle">Monthly</p>
-            <p class="plan-desc">Three classes per week.</p>
-          </div>
-          <a class="btn btn-ghost" href="https://www.conflictfitness.co.uk/memberships" target="_blank" rel="noopener noreferrer">Select</a>
-        </article>
-        <article class="plan-card">
-          <div>
-            <h3 class="plan-name">Adults Basic</h3>
-            <p class="plan-price">£60</p>
-            <p class="plan-cycle">Monthly</p>
-            <p class="plan-desc">Two classes per week.</p>
-            <p class="plan-perk">1-on-1 PT £20 (normally £30).</p>
-          </div>
-          <a class="btn btn-ghost" href="https://www.conflictfitness.co.uk/memberships" target="_blank" rel="noopener noreferrer">Select</a>
-        </article>
-        <article class="plan-card">
-          <div>
-            <h3 class="plan-name">Kids Plan</h3>
-            <p class="plan-price">£60</p>
-            <p class="plan-cycle">Monthly</p>
-            <p class="plan-desc">Ages 7 to 12 unlimited classes.</p>
-          </div>
-          <a class="btn btn-ghost" href="https://www.conflictfitness.co.uk/memberships" target="_blank" rel="noopener noreferrer">Select</a>
-        </article>
-      </div>
 
-      <div class="payg-ledger">
-        <div class="payg-item">
-          <h3>Adults PAYG</h3>
-          <p class="payg-price">£12</p>
-          <p class="plan-desc">7-day card pass on arrival.</p>
-        </div>
-        <div class="payg-item">
-          <h3>Kids PAYG</h3>
-          <p class="payg-price">£10</p>
-          <p class="plan-desc">Junior card drop-in.</p>
-        </div>
-        <div class="payg-item">
-          <h3>1-on-1 PT (1 hr)</h3>
-          <p class="payg-price">£45</p>
-          <p class="plan-desc"><a href="https://www.conflictfitness.co.uk/booking-calendar/open-gym-pt" target="_blank" rel="noopener noreferrer">Wix Calendar</a> or call.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="coaches">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">The coaches</h2>
-          <p class="section-sub">Supportive coaching for newcomers, kids, PT clients, and fighters.</p>
-        </div>
-      </div>
-      <div class="coaches-grid">
-        <article class="coach-card">
-          <img src="../assets/coach-josh.jpg" alt="Joshua Lappin holding Thai pads inside the ring" loading="lazy">
-          <div class="coach-body">
-            <h3>Joshua Lappin</h3>
-            <p class="coach-role">Founder and Head Coach</p>
-            <p class="coach-bio">15+ years coaching after Judo at 6 and competing in K1, Muay Thai, MMA, and Bare Knuckle.</p>
-          </div>
-        </article>
-        <article class="coach-card">
-          <img src="../assets/coach-scott.jpg" alt="Scott Saunders wearing Fairtex gloves at Conflict Fitness" loading="lazy">
-          <div class="coach-body">
-            <h3>Scott Saunders</h3>
+        <article class="coach">
+          <img
+            src="../assets/coach-scott.jpg"
+            alt="Scott Saunders"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="coach-copy">
+            <h3>Scott<br>Saunders</h3>
             <p class="coach-role">Coach</p>
-            <p class="coach-bio">30+ years in Muay Thai under Mick Murphy and cornering K1 fighters with Matt Powell.</p>
+            <p class="coach-bio">30+ years of Muay Thai under Mick Murphy and Jesse Saunders. K1 with Matt Powell.</p>
           </div>
         </article>
-        <article class="coach-card">
-          <img src="../assets/coach-luca.jpg" alt="Luca Cipollone standing in the ring in Team Conflict shorts" loading="lazy">
-          <div class="coach-body">
-            <h3>Luca Cipollone</h3>
-            <p class="coach-role">Fighter and Coach</p>
-            <p class="coach-bio">Started here at age 12 with 10+ years of ring and coaching experience.</p>
+
+        <article class="coach">
+          <img
+            src="../assets/coach-luca.jpg"
+            alt="Luca Cipollone"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="coach-copy">
+            <h3>Luca<br>Cipollone</h3>
+            <p class="coach-role">Fighter &amp; Coach</p>
+            <p class="coach-bio">Started at Conflict aged 12. Over 10 years in the ring and coaching.</p>
           </div>
         </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="visit">
-    <div class="wrap proof-faq-grid">
-      <div class="quote-box">
-        <blockquote>“Since joining conflict, my confidence has improved dramatically.”</blockquote>
-        <p>Local Gym UK</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://www.conflictfitness.co.uk/reviews" target="_blank" rel="noopener noreferrer">Reviews</a>
-          <a class="btn btn-ghost" href="https://app.revu.cloud/f-157544" target="_blank" rel="noopener noreferrer">Feedback</a>
+    <section class="review" aria-label="Member review">
+      <div class="wrap">
+        <figure>
+          <blockquote>
+            <span class="quote-mark">“</span>Since joining conflict, my confidence has improved dramatically.<span class="quote-mark">”</span>
+          </blockquote>
+          <figcaption>
+            <cite>Local Gym UK</cite>
+            <a
+              class="text-link"
+              href="https://www.conflictfitness.co.uk/reviews"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Read reviews
+              <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+            </a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="faqHeading">
+      <div class="wrap faq-layout">
+        <h2 class="display" id="faqHeading">FAQs.</h2>
+
+        <div class="faq-list">
+          <details>
+            <summary>
+              Do I need to book?
+              <svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>
+            </summary>
+            <p>No pre-booking needed. New to Sunday sparring? Call first.</p>
+          </details>
+
+          <details>
+            <summary>
+              Do I need equipment?
+              <svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>
+            </summary>
+            <p>We provide gloves and pads.</p>
+          </details>
+
+          <details>
+            <summary>
+              Is there a free trial?
+              <svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>
+            </summary>
+            <p>No free trials. Try a PAYG class before joining.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="visit" tabindex="-1">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display">Visit us.</h2>
+        <span class="section-index mono" aria-hidden="true">04 / 04</span>
+      </div>
+
+      <div class="footer-main">
+        <address>
+          11 Manor Way<br>
+          Old Woking, GU22 9JX<br>
+          <a
+            class="text-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=Team%20Conflict%2C%20Woking&amp;query_place_id=ChIJFeCK0MrZdUgRpTGxEyhvZmk"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get directions
+            <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+          </a>
+        </address>
+
+        <div class="contact-stack">
+          <a href="tel:+447867770122">07867 770122</a>
+          <a href="mailto:joshua@conflictfitness.com">joshua@conflictfitness.com</a>
+
+          <div class="footer-links">
+            <a
+              class="text-link"
+              href="https://wa.me/447867770122?text=Hi%20Team%20Conflict%2C%20I%27d%20like%20to%20find%20out%20more%20about%20your%20classes."
+              target="_blank"
+              rel="noopener noreferrer"
+            >WhatsApp</a>
+            <a
+              class="text-link"
+              href="https://www.instagram.com/teamconflictt/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Instagram</a>
+            <a
+              class="text-link"
+              href="http://www.facebook.com/teamconflict1"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Facebook</a>
+            <a
+              class="text-link"
+              href="https://app.revu.cloud/f-157544"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Leave a review</a>
+          </div>
         </div>
       </div>
 
-      <div class="faq-list">
-        <h2 class="section-title">Quick answers</h2>
-        <details open>
-          <summary>Do I need to book first?<span>+</span></summary>
-          <p>No booking needed for regular classes. Turn up 10 minutes early with water and sportswear.</p>
-        </details>
-        <details>
-          <summary>Can I try before joining monthly?<span>+</span></summary>
-          <p>Try before you buy on Pay As You Go (£12 adults, £10 kids). No free trials.</p>
-        </details>
-        <details>
-          <summary>Ages and location?<span>+</span></summary>
-          <p>Kids 7 to 12; teens join adults. Old Woking, 10 mins from Guildford and West Byfleet, 20 to 25 mins from Walton.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-brand">
-      <img src="../assets/logo-light-ink.png" alt="Conflict Fitness">
-      <p class="plan-desc">11 Manor Way, Old Woking, GU22 9JX.</p>
-      <div class="footer-replay">
+      <div class="footer-bottom">
+        <a class="wordmark" href="#home" aria-label="Back to top">
+          <img src="../assets/logo-light-ink.png" alt="Team Conflict Muay Thai and Kickboxing" width="960" height="161">
+        </a>
         <button type="button" class="btn btn-ghost" id="replayIntroBtn">Replay arcade intro</button>
       </div>
     </div>
-    <div>
-      <h3 class="footer-heading">Contact</h3>
-      <ul class="footer-links">
-        <li><a href="tel:+447867770122">07867 770122</a></li>
-        <li><a href="https://wa.me/447867770122?text=Hi%20Team%20Conflict%2C%20I%27d%20like%20to%20find%20out%20more%20about%20your%20classes." target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-        <li><a href="mailto:joshua@conflictfitness.com">joshua@conflictfitness.com</a></li>
-        <li><a href="https://www.google.com/maps/search/?api=1&query=Team%20Conflict%2C%20Woking&query_place_id=ChIJFeCK0MrZdUgRpTGxEyhvZmk" target="_blank" rel="noopener noreferrer">Directions</a></li>
-      </ul>
+  </footer>
+
+  <dialog class="lightbox" id="photoDialog" aria-label="Training room photograph">
+    <button type="button" class="circle-button lightbox-close" id="closePhoto" autofocus>
+      <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+      Close
+    </button>
+
+    <img id="zoomImage" src="../assets/col-smile-spar.jpg" alt="">
+
+    <div class="lightbox-controls">
+      <button type="button" id="previousPhoto" aria-label="Previous photograph">
+        <svg class="icon" aria-hidden="true"><use href="#icon-prev"/></svg>
+      </button>
+
+      <span class="mono" id="photoCount" aria-live="polite">01 / 06</span>
+
+      <button type="button" id="nextPhoto" aria-label="Next photograph">
+        <svg class="icon" aria-hidden="true"><use href="#icon-next"/></svg>
+      </button>
     </div>
-    <div>
-      <h3 class="footer-heading">Portal</h3>
-      <ul class="footer-links">
-        <li><a href="https://www.conflictfitness.co.uk/memberships" target="_blank" rel="noopener noreferrer">Memberships</a></li>
-        <li><a href="https://www.conflictfitness.co.uk/booking-calendar/open-gym-pt" target="_blank" rel="noopener noreferrer">Open Gym &amp; PT</a></li>
-        <li><a href="https://www.instagram.com/teamconflictt/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-        <li><a href="http://www.facebook.com/teamconflict1" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-      </ul>
-    </div>
-  </div>
-</footer>
+  </dialog>
 
-<dialog class="poster-dialog" id="posterDialog" aria-labelledby="dialogTitle">
-  <div class="dialog-head">
-    <strong id="dialogTitle">Training Room</strong>
-    <button type="button" class="btn btn-ghost" id="dialogClose">Close</button>
-  </div>
-  <img class="dialog-img" id="dialogImg" src="../assets/col-smile-spar.jpg" alt="">
-</dialog>
+  <script>
+    document.documentElement.classList.add("js");
+    (() => {
+      "use strict";
 
-<script>
-const heroReel = document.getElementById('heroReel');
-const heroReelBtn = document.getElementById('heroReelBtn');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (reducedMotion && heroReel) {
-  heroReel.pause();
-  heroReel.removeAttribute('autoplay');
-  heroReelBtn.textContent = 'Play reel';
-  heroReelBtn.setAttribute('aria-pressed', 'true');
-}
-heroReelBtn.addEventListener('click', () => {
-  if (heroReel.paused) {
-    heroReel.play().catch(() => {});
-    heroReelBtn.textContent = 'Pause reel';
-    heroReelBtn.setAttribute('aria-pressed', 'false');
-  } else {
-    heroReel.pause();
-    heroReelBtn.textContent = 'Play reel';
-    heroReelBtn.setAttribute('aria-pressed', 'true');
-  }
-});
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const desktopPointer = window.matchMedia("(min-width: 900px) and (pointer: fine)");
+      const videos = Array.from(document.querySelectorAll(".motion-video"));
+      const motionButtons = Array.from(document.querySelectorAll(".motion-control"));
+      const menu = document.getElementById("siteMenu");
+      const menuButton = document.getElementById("menuButton");
+      const closeMenu = document.getElementById("closeMenu");
+      const menuPreview = document.getElementById("menuPreview");
+      const menuLinks = Array.from(menu.querySelectorAll("[data-preview]"));
+      const photoDialog = document.getElementById("photoDialog");
+      const photoCards = Array.from(document.querySelectorAll(".photo-card"));
+      const zoomImage = document.getElementById("zoomImage");
+      const photoCount = document.getElementById("photoCount");
+      const exhibition = document.querySelector(".exhibition");
+      const visibleVideos = new Set();
 
-const btns = document.querySelectorAll('.filter-btn');
-const rows = document.querySelectorAll('#scheduleBody tr');
-btns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    const f = btn.dataset.filter;
-    btns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    rows.forEach(r => { r.style.display = (f === 'all' || r.dataset.cat === f) ? '' : 'none'; });
-  });
-});
+      let motionPaused = reducedMotion.matches;
+      let motionPreferenceChanged = false;
+      let activePhoto = 0;
+      let lastPhotoTrigger = null;
+      let previewRequest = 0;
+      let parallaxFrame = 0;
+      let pointerX = 0;
+      let pointerY = 0;
 
-const deck = document.getElementById('posterDeck');
-document.getElementById('deckPrev').addEventListener('click', () => deck.scrollBy({ left: -340, behavior: 'smooth' }));
-document.getElementById('deckNext').addEventListener('click', () => deck.scrollBy({ left: 340, behavior: 'smooth' }));
+      function fitDisplayText() {
+        document.querySelectorAll(".hero-title svg").forEach((svg) => {
+          const text = svg.querySelector("text");
 
-const dialog = document.getElementById('posterDialog');
-const dImg = document.getElementById('dialogImg');
-const dTitle = document.getElementById('dialogTitle');
-document.querySelectorAll('.poster-trigger').forEach(btn => {
-  btn.addEventListener('click', () => {
-    dImg.src = btn.dataset.src;
-    dImg.alt = btn.querySelector('img').alt;
-    dTitle.textContent = btn.dataset.title;
-    if (dialog.showModal) dialog.showModal();
-  });
-});
-document.getElementById('dialogClose').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+          if (!text || !svg.getClientRects().length) return;
 
-document.getElementById('replayIntroBtn').addEventListener('click', () => {
-  if (typeof window.replayArcadeIntro === 'function') window.replayArcadeIntro();
-});
-</script>
-<script>
+          try {
+            const bounds = text.getBBox();
+
+            if (bounds.width > 0 && bounds.height > 0) {
+              svg.setAttribute(
+                "viewBox",
+                [
+                  bounds.x - 2,
+                  bounds.y - 1,
+                  bounds.width + 4,
+                  bounds.height + 2
+                ].join(" ")
+              );
+            }
+          } catch (error) {
+            return;
+          }
+        });
+      }
+
+      if (document.fonts) {
+        document.fonts.ready.then(fitDisplayText);
+      } else {
+        window.addEventListener("load", fitDisplayText, { once: true });
+      }
+
+      const layoutBreakpoint = window.matchMedia("(max-width: 899px)");
+      layoutBreakpoint.addEventListener("change", fitDisplayText);
+
+      function playbackAllowed() {
+        return !motionPaused &&
+          !document.hidden &&
+          !menu.open &&
+          !photoDialog.open;
+      }
+
+      function syncPlayback() {
+        const allowed = playbackAllowed();
+
+        videos.forEach((video) => {
+          if (!allowed || !visibleVideos.has(video)) {
+            video.pause();
+            return;
+          }
+
+          video.muted = true;
+
+          if (video.paused) {
+            const playback = video.play();
+
+            if (playback && typeof playback.catch === "function") {
+              playback.catch(() => {});
+            }
+          }
+        });
+      }
+
+      function updateMotionControls() {
+        motionButtons.forEach((button) => {
+          button.setAttribute("aria-pressed", String(motionPaused));
+          button.querySelector(".motion-label").textContent =
+            motionPaused ? "Play motion" : "Pause motion";
+        });
+      }
+
+      function resetParallax() {
+        if (parallaxFrame) {
+          cancelAnimationFrame(parallaxFrame);
+          parallaxFrame = 0;
+        }
+
+        photoCards.forEach((card) => {
+          card.style.removeProperty("--shift-x");
+          card.style.removeProperty("--shift-y");
+        });
+      }
+
+      function setMotionPaused(value) {
+        motionPaused = value;
+        updateMotionControls();
+        syncPlayback();
+
+        if (motionPaused) resetParallax();
+      }
+
+      motionButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          motionPreferenceChanged = true;
+          setMotionPaused(!motionPaused);
+        });
+      });
+
+      reducedMotion.addEventListener("change", (event) => {
+        if (event.matches || !motionPreferenceChanged) {
+          setMotionPaused(event.matches);
+        }
+
+        if (event.matches) resetParallax();
+      });
+
+      desktopPointer.addEventListener("change", resetParallax);
+
+      if ("IntersectionObserver" in window) {
+        const videoObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              visibleVideos.add(entry.target);
+            } else {
+              visibleVideos.delete(entry.target);
+            }
+          });
+
+          syncPlayback();
+        }, {
+          threshold: 0.01
+        });
+
+        videos.forEach((video) => videoObserver.observe(video));
+      } else {
+        videos.forEach((video) => visibleVideos.add(video));
+        syncPlayback();
+      }
+
+      document.addEventListener("visibilitychange", syncPlayback);
+      window.addEventListener("pageshow", syncPlayback);
+      updateMotionControls();
+
+      function renderParallax() {
+        parallaxFrame = 0;
+
+        photoCards.forEach((card) => {
+          const depth = Number(card.dataset.depth);
+          card.style.setProperty("--shift-x", `${pointerX * depth}px`);
+          card.style.setProperty("--shift-y", `${pointerY * depth * .72}px`);
+        });
+      }
+
+      exhibition.addEventListener("pointermove", (event) => {
+        if (
+          !desktopPointer.matches ||
+          reducedMotion.matches ||
+          motionPaused ||
+          menu.open ||
+          photoDialog.open
+        ) return;
+
+        const bounds = exhibition.getBoundingClientRect();
+
+        pointerX = ((event.clientX - bounds.left) / bounds.width - .5) * 2;
+        pointerY = ((event.clientY - bounds.top) / bounds.height - .5) * 2;
+
+        if (!parallaxFrame) {
+          parallaxFrame = requestAnimationFrame(renderParallax);
+        }
+      }, { passive: true });
+
+      exhibition.addEventListener("pointerleave", resetParallax);
+
+      const previewCache = new Map();
+
+      function preloadPreview(source) {
+        if (previewCache.has(source)) return previewCache.get(source);
+
+        const image = new Image();
+        image.src = source;
+        previewCache.set(source, image);
+
+        return image;
+      }
+
+      function showPreview(source) {
+        const request = ++previewRequest;
+
+        if (menuPreview.getAttribute("src") === source) return;
+
+        const image = preloadPreview(source);
+
+        const swap = () => {
+          if (request !== previewRequest || !menu.open) return;
+
+          menuPreview.classList.remove("reveal");
+          menuPreview.src = source;
+
+          if (!reducedMotion.matches) {
+            void menuPreview.offsetWidth;
+            menuPreview.classList.add("reveal");
+          }
+        };
+
+        if (image.complete && image.naturalWidth) {
+          swap();
+        } else {
+          image.addEventListener("load", swap, { once: true });
+        }
+      }
+
+      menuLinks.forEach((link) => {
+        const preview = () => showPreview(link.dataset.preview);
+
+        link.addEventListener("pointerenter", preview);
+        link.addEventListener("focus", preview);
+      });
+
+      menuButton.addEventListener("click", () => {
+        if (menu.open) return;
+
+        previewRequest++;
+        menuPreview.src = "../assets/col-smile-spar.jpg";
+        menuPreview.classList.remove("reveal");
+
+        menu.showModal();
+        menu.scrollTop = 0;
+        menuButton.setAttribute("aria-expanded", "true");
+        closeMenu.focus({ preventScroll: true });
+
+        menuLinks.forEach((link) => preloadPreview(link.dataset.preview));
+
+        resetParallax();
+        syncPlayback();
+      });
+
+      closeMenu.addEventListener("click", () => menu.close());
+
+      menu.addEventListener("close", () => {
+        previewRequest++;
+        menuButton.setAttribute("aria-expanded", "false");
+        syncPlayback();
+      });
+
+      menu.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (event) => {
+          const hash = link.getAttribute("href");
+          const target = document.getElementById(hash.slice(1));
+
+          if (!target) return;
+
+          event.preventDefault();
+          menu.close();
+
+          if (location.hash !== hash) {
+            history.pushState(null, "", hash);
+          }
+
+          requestAnimationFrame(() => {
+            if (target.hasAttribute("tabindex")) {
+              target.focus({ preventScroll: true });
+            }
+
+            target.scrollIntoView({
+              behavior: reducedMotion.matches ? "instant" : "smooth",
+              block: "start"
+            });
+          });
+        });
+      });
+
+      function showPhoto(index) {
+        activePhoto = (index + photoCards.length) % photoCards.length;
+
+        const source = photoCards[activePhoto].querySelector("img");
+
+        zoomImage.src = source.currentSrc || source.src;
+        zoomImage.alt = source.alt;
+
+        photoCount.textContent =
+          `${String(activePhoto + 1).padStart(2, "0")} / ${String(photoCards.length).padStart(2, "0")}`;
+      }
+
+      photoCards.forEach((card, index) => {
+        card.addEventListener("click", () => {
+          lastPhotoTrigger = card;
+          showPhoto(index);
+          photoDialog.showModal();
+          resetParallax();
+          syncPlayback();
+        });
+      });
+
+      document.getElementById("closePhoto").addEventListener("click", () => {
+        photoDialog.close();
+      });
+
+      document.getElementById("previousPhoto").addEventListener("click", () => {
+        showPhoto(activePhoto - 1);
+      });
+
+      document.getElementById("nextPhoto").addEventListener("click", () => {
+        showPhoto(activePhoto + 1);
+      });
+
+      photoDialog.addEventListener("click", (event) => {
+        if (event.target === photoDialog) photoDialog.close();
+      });
+
+      photoDialog.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          showPhoto(activePhoto - 1);
+        }
+
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          showPhoto(activePhoto + 1);
+        }
+      });
+
+      photoDialog.addEventListener("close", () => {
+        zoomImage.removeAttribute("src");
+
+        if (lastPhotoTrigger) {
+          lastPhotoTrigger.focus({ preventScroll: true });
+        }
+
+        syncPlayback();
+      });
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      zoomImage.addEventListener("touchstart", (event) => {
+        if (event.touches.length !== 1) return;
+
+        touchStartX = event.touches[0].clientX;
+        touchStartY = event.touches[0].clientY;
+      }, { passive: true });
+
+      zoomImage.addEventListener("touchend", (event) => {
+        if (event.changedTouches.length !== 1) return;
+
+        const deltaX = event.changedTouches[0].clientX - touchStartX;
+        const deltaY = event.changedTouches[0].clientY - touchStartY;
+
+        if (Math.abs(deltaX) > 55 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+          showPhoto(activePhoto + (deltaX < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+
+      const filters = Array.from(document.querySelectorAll(".filter"));
+      const scheduleRows = Array.from(document.querySelectorAll("#scheduleBody tr"));
+      const filterStatus = document.getElementById("filterStatus");
+
+      filters.forEach((button) => {
+        button.addEventListener("click", () => {
+          const category = button.dataset.filter;
+          let count = 0;
+
+          filters.forEach((filter) => {
+            filter.setAttribute("aria-pressed", String(filter === button));
+          });
+
+          scheduleRows.forEach((row) => {
+            const visible = category === "all" || row.dataset.category === category;
+            row.hidden = !visible;
+
+            if (visible) count++;
+          });
+
+          filterStatus.textContent =
+            `${count} ${count === 1 ? "class" : "classes"} shown for ${button.textContent.trim()}.`;
+        });
+      });
+
+      document.getElementById("replayIntroBtn").addEventListener("click", () => {
+        if (typeof window.replayArcadeIntro === 'function') window.replayArcadeIntro();
+      });
+    })();
+  </script>
+
+  <script>
 (() => {
   "use strict";
 
@@ -2765,6 +4945,7 @@ document.getElementById('replayIntroBtn').addEventListener('click', () => {
     initArcade();
   }
 })();
+
 </script>
 </body>
 </html>

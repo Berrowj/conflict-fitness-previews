@@ -1,804 +1,3444 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Conflict Reel | Conflict Fitness: Muay Thai and K1 Woking</title>
-<meta name="description" content="Conflict Fitness in Old Woking: explore K1, Muay Thai, Clinch, Sparring, Strength and Conditioning, and Kids classes. £12 adult drop-in, no booking required.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Saira+Condensed:wght@700;800&display=swap">
-<style>
-/* Hallmark · shape: reel-index · genre: editorial · theme: sport (by request)
- * hero: Stage · nav: inline-split · footer: minimal-bar · enrichment: interactive-video-reel · signature: numbered-reel-switcher
- * axes: dark/display-condensed/crimson · posture: committed · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, assigned dedicated field surface token to crimson band and trimmed copy to 360 words */
-:root {
-  --color-paper: oklch(13% 0.014 255);
-  --color-paper-2: oklch(17.5% 0.015 255);
-  --color-paper-3: oklch(22.5% 0.016 255);
-  --color-field: oklch(40% 0.165 18);
-  --color-ink: oklch(96.5% 0.008 245);
-  --color-ink-2: oklch(84% 0.012 245);
-  --color-muted: oklch(67% 0.015 250);
-  --color-rule: oklch(30% 0.016 255);
-  --color-accent: oklch(54% 0.230 16);
-  --color-accent-deep: oklch(46% 0.210 16);
-  --color-accent-ink: oklch(98% 0.005 90);
-  --color-focus: oklch(76% 0.160 22);
-  --font-display: "Saira Condensed", ui-sans-serif, sans-serif;
-  --font-body: "Albert Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --space-24: 96px;
-  --radius-sm: 4px;
-  --measure: 1400px;
-  --header-h: 72px;
-}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090a0d">
+  <meta name="description" content="K1, Muay Thai, personal training and conditioning at Conflict Fitness in Old Woking. Explore classes, memberships and the weekly timetable.">
+  <title>Conflict Reel | Conflict Fitness, Old Woking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Saira+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="../assets/poster-class.jpg">
+  <link rel="preload" as="image" href="../assets/poster-promo-welcome.jpg">
+  <style>
+/* Hallmark · shape: full-bleed-cinema · genre: editorial-reel · theme: conflict-reel (by request)
+ * hero: CinemaReel · nav: push-down-crimson-drawer · footer: cinema-credits · enrichment: live-track-switcher · signature: six-track-cinema-hud
+ * axes: obsidian-crimson/condensed/crimson · posture: editorial · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, lifted cinema scrims into tokens and aligned 4px grid */
+    :root {
+      --color-paper: oklch(10% 0.010 255);
+      --color-paper-2: oklch(15% 0.012 255);
+      --color-paper-3: oklch(21% 0.014 255);
+      --color-field: oklch(42% 0.195 16);
+      --color-accent: oklch(54% 0.230 16);
+      --color-accent-deep: oklch(46% 0.210 16);
+      --color-accent-ink: oklch(98% 0.004 90);
+      --color-ink: oklch(96.5% 0.008 245);
+      --color-ink-2: oklch(84% 0.012 245);
+      --color-muted: oklch(68% 0.014 250);
+      --color-rule: oklch(30% 0.015 255);
+      --color-focus: oklch(76% 0.160 22);
+      --font-display: "Saira Condensed", "Arial Narrow", sans-serif;
+      --font-body: "Albert Sans", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --gutter: clamp(24px, 4.2vw, 88px);
+      --section-space: clamp(72px, 9vw, 156px);
+      --drawer-h: 0px;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --drawer-ease: cubic-bezier(.76, 0, .24, 1);
+      --rule-drawer-head: oklch(98% 0.004 90 / .35);
+      --rule-drawer-col: oklch(98% 0.004 90 / .28);
+      --rule-drawer-mobile: oklch(98% 0.004 90 / .34);
+      --scrim-drawer: oklch(5% 0.008 255 / .62);
+      --panel-divider: oklch(98% 0.004 90 / .12);
+      --rule-hud: oklch(98% 0.004 90 / .22);
+      --shadow-track: 0 2px 14px oklch(5% 0.008 255 / .44);
+      --scrim-coach-low: oklch(5% 0.008 255 / .34);
+      --scrim-top-1: oklch(4% 0.008 255 / .84);
+      --scrim-top-2: oklch(4% 0.008 255 / .58);
+      --scrim-bot-1: oklch(4% 0.008 255 / .79);
+      --scrim-bot-2: oklch(4% 0.008 255 / .68);
+      --scrim-bot-3: oklch(4% 0.008 255 / .55);
+      --scrim-bot-4: oklch(4% 0.008 255 / .13);
+      --scrim-left-1: oklch(4% 0.008 255 / .80);
+      --scrim-left-2: oklch(4% 0.008 255 / .55);
+      --scrim-left-3: oklch(4% 0.008 255 / .38);
+      --scrim-left-4: oklch(4% 0.008 255 / .15);
+      --hairline: 1px solid var(--color-rule);
+      color-scheme: dark;
+    }
 
-*, *::before, *::after { box-sizing: border-box; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
-html, body {
-  overflow-x: clip;
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  background: var(--color-paper);
-  color: var(--color-ink);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-  scrollbar-color: var(--color-rule) var(--color-paper);
-}
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-block-start: var(--space-6);
+      scrollbar-color: var(--color-accent-deep) var(--color-paper-2);
+      scrollbar-gutter: stable;
+      caret-color: var(--color-accent);
+      overflow-x: clip;
+    }
 
-::selection { background: var(--color-accent); color: var(--color-accent-ink); }
-img, video { display: block; max-width: 100%; height: auto; }
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-button:active, a.btn:active { transform: translateY(1px); }
-button:disabled { opacity: 0.5; cursor: not-allowed; }
+    body {
+      margin: 0;
+      background: var(--color-paper);
+      color: var(--color-ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
 
-.wrap {
-  width: 100%;
-  max-width: var(--measure);
-  margin-inline: auto;
-  padding-inline: var(--space-6);
-}
+    html.menu-open,
+    html.menu-open body {
+      overflow-y: hidden;
+    }
 
-/* Header */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  background: color-mix(in oklab, var(--color-paper) 94%, transparent);
-  color: var(--color-ink);
-  border-bottom: 1px solid var(--color-rule);
-  backdrop-filter: blur(6px);
-}
+    ::selection {
+      background: var(--color-field);
+      color: var(--color-accent-ink);
+    }
 
-.topbar-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-6);
-  min-height: var(--header-h);
-}
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
 
-.brand-mark img { width: 132px; }
+    h1,
+    h2,
+    h3,
+    p,
+    figure,
+    blockquote,
+    ul,
+    ol,
+    dl,
+    dd {
+      margin: 0;
+    }
 
-.top-nav { display: flex; gap: var(--space-6); align-items: center; }
-.top-nav a {
-  text-decoration: none;
-  font-size: 15px;
-  color: var(--color-ink-2);
-  padding-block: var(--space-2);
-  transition: color 140ms ease;
-}
-.top-nav a:hover { color: var(--color-ink); }
+    ul,
+    ol {
+      padding: 0;
+      list-style: none;
+    }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: var(--space-3) var(--space-6);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 600;
-  white-space: nowrap;
-  text-decoration: none;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
-}
+    button,
+    a {
+      color: inherit;
+      font: inherit;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
 
-.btn-accent { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
-.btn-accent:hover { background: var(--color-accent-deep); border-color: var(--color-accent-deep); }
-.btn-dark { background: var(--color-paper); color: var(--color-ink); border-color: var(--color-paper); }
-.btn-dark:hover { background: var(--color-paper-2); }
-.btn-outline { background: transparent; color: var(--color-ink); border-color: var(--color-rule); }
-.btn-outline:hover { background: var(--color-paper-2); border-color: var(--color-ink-2); }
+    a {
+      text-decoration: none;
+    }
 
-/* Interactive Reel Hero */
-.reel-hero {
-  padding-block: var(--space-6) var(--space-8);
-  border-bottom: 1px solid var(--color-rule);
-}
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
 
-.reel-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: var(--space-8);
-  align-items: center;
-  min-height: calc(84svh - var(--header-h));
-}
+    img,
+    video,
+    svg {
+      display: block;
+    }
 
-.reel-left { display: flex; flex-direction: column; gap: var(--space-4); }
+    img,
+    video {
+      max-width: 100%;
+    }
 
-.reel-h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2.8rem, 5.4vw, 4.75rem);
-  font-weight: 800;
-  line-height: 1.02;
-  text-transform: uppercase;
-  margin: 0;
-  overflow-wrap: break-word;
-  min-width: 0;
-  text-wrap: balance;
-}
+    svg {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.65;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+    }
 
-.reel-sub { margin: 0; max-width: 48ch; color: var(--color-ink-2); font-size: 17px; }
+    :focus-visible {
+      outline: 3px solid var(--color-focus);
+      outline-offset: var(--space-1);
+    }
 
-.reel-list { display: flex; flex-direction: column; border-top: 1px solid var(--color-rule); margin-top: var(--space-2); }
+    button:active, .button:active, .bracket:active, .track:active {
+      transform: translateY(1px);
+    }
 
-.reel-item {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--space-4);
-  width: 100%;
-  min-height: 48px;
-  padding: var(--space-2) var(--space-3);
-  background: transparent;
-  color: var(--color-ink-2);
-  border: 0;
-  border-bottom: 1px solid var(--color-rule);
-  text-align: left;
-  font-family: var(--font-body);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
-}
+    button:disabled, [aria-disabled="true"] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
 
-.reel-item:hover { background: var(--color-paper-2); color: var(--color-ink); }
-.reel-item[aria-selected="true"] {
-  background: var(--color-paper-3);
-  color: var(--color-ink);
-  border-bottom: 2px solid var(--color-accent);
-}
+    [hidden] {
+      display: none !important;
+    }
 
-.reel-num { font-family: var(--font-mono); font-size: 14px; color: var(--color-muted); }
-.reel-item[aria-selected="true"] .reel-num { color: var(--color-ink); }
-.reel-title { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; text-transform: uppercase; line-height: 1.1; }
-.reel-time { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 13px; color: var(--color-muted); }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -var(--space-1);
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
 
-.reel-cta-row { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-2); }
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 12px;
+      left: 12px;
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-ink);
+      color: var(--color-paper);
+      transform: translateY(-160%);
+    }
 
-/* Right Video / Photo Stage */
-.reel-stage {
-  margin: 0;
-  background: var(--color-paper-2);
-  color: var(--color-ink);
-  border: 1px solid var(--color-rule);
-  overflow: hidden;
-}
+    .skip-link:focus {
+      transform: translateY(0);
+    }
 
-.stage-media { position: relative; overflow: hidden; background: var(--color-paper); }
+    .display {
+      font-family: var(--font-display);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.02;
+      letter-spacing: -.035em;
+    }
 
-.stage-media video, .stage-media img {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  max-height: 66svh;
-  object-fit: cover;
-  object-position: center 20%;
-}
+    .mono {
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 13px;
+      line-height: 1.4;
+    }
 
-.stage-media .hidden-media { display: none; }
+    .wrap {
+      width: min(100%, 1920px);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
 
-.stage-caption {
-  padding: var(--space-4) var(--space-6);
-  border-top: 1px solid var(--color-rule);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-4);
-}
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-6);
+      min-height: 50px;
+      padding: var(--space-3) var(--space-5);
+      background: var(--color-field);
+      color: var(--color-accent-ink);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
 
-.stage-caption strong { display: block; font-size: 16px; margin-bottom: var(--space-1); }
-.stage-caption span { font-size: 14px; color: var(--color-muted); }
+    .button:hover {
+      background: var(--color-accent-deep);
+      color: var(--color-accent-ink);
+    }
 
-.stage-toggle {
-  min-height: 36px;
-  padding: var(--space-1) var(--space-3);
-  background: var(--color-paper-3);
-  color: var(--color-ink);
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-}
+    .button svg,
+    .text-link svg,
+    .drawer-link svg {
+      transition: transform .3s var(--ease);
+    }
 
-/* Solid Field Statement Band */
-.field-band {
-  background: var(--color-field);
-  color: var(--color-accent-ink);
-  padding-block: var(--space-16);
-}
+    .button:hover svg,
+    .text-link:hover svg,
+    .drawer-link:hover svg {
+      transform: translate(3px, -3px);
+    }
 
-.field-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-  gap: var(--space-8);
-  align-items: center;
-}
+    .button-dark {
+      background: var(--color-paper);
+      color: var(--color-ink);
+    }
 
-.field-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5vw, 4.25rem);
-  font-weight: 800;
-  line-height: 1.02;
-  text-transform: uppercase;
-  margin: 0;
-  overflow-wrap: break-word;
-  min-width: 0;
-  text-wrap: balance;
-}
+    .button-dark:hover {
+      background: var(--color-paper-3);
+      color: var(--color-ink);
+    }
 
-.field-right p { margin: 0 0 var(--space-6) 0; font-size: 17px; max-width: 52ch; }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: 44px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
 
-/* Sections */
-.band { padding-block: var(--space-24); border-bottom: 1px solid var(--color-rule); }
+    .text-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
 
-.band-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: var(--space-6);
-  margin-bottom: var(--space-8);
-  flex-wrap: wrap;
-}
+    .text-link svg {
+      width: 17px;
+      height: 17px;
+    }
 
-.band-head h2 {
-  font-family: var(--font-display);
-  font-size: clamp(2.25rem, 4vw, 3.5rem);
-  font-weight: 800;
-  line-height: 1.04;
-  text-transform: uppercase;
-  margin: 0;
-  overflow-wrap: break-word;
-  min-width: 0;
-  text-wrap: balance;
-}
+    .wordmark {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+    }
 
-.band-head p { margin: 0; color: var(--color-ink-2); max-width: 52ch; }
+    .wordmark img {
+      width: clamp(168px, 18vw, 232px);
+      height: auto;
+    }
 
-/* Ruled 7-day columns (open rules, distinct from cards) */
-.days-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: var(--space-4);
-  border-top: 2px solid var(--color-ink-2);
-  padding-top: var(--space-4);
-}
+    .bracket {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: 44px;
+      white-space: nowrap;
+      font: 500 16px/1 var(--font-mono);
+    }
 
-.day-col {
-  color: var(--color-ink);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
+    .bracket::before,
+    .bracket::after {
+      display: inline-block;
+      opacity: .78;
+      transition: transform .3s var(--ease), opacity .3s var(--ease);
+    }
 
-.day-col h3 {
-  margin: 0;
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--color-rule);
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 800;
-  text-transform: uppercase;
-}
+    .bracket::before {
+      content: "[";
+    }
 
-.slot-block { padding-top: var(--space-2); }
-.slot-time { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 13px; color: var(--color-ink-2); }
-.slot-name { font-weight: 600; font-size: 15px; margin: var(--space-1) 0; }
-.slot-meta { font-size: 13px; color: var(--color-muted); }
+    .bracket::after {
+      content: "]";
+    }
 
-/* Pricing Matrix */
-.pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+    .bracket:hover::before,
+    .bracket:focus-visible::before {
+      opacity: 1;
+      transform: translateX(-4px);
+    }
 
-.tier-box {
-  background: var(--color-paper-2);
-  color: var(--color-ink);
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius-sm);
-  padding: var(--space-6);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
+    .bracket:hover::after,
+    .bracket:focus-visible::after {
+      opacity: 1;
+      transform: translateX(4px);
+    }
 
-.tier-box.tier-top { border-color: var(--color-accent); background: var(--color-paper-3); color: var(--color-ink); }
+    /* Push-down navigation */
 
-.tier-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
-.tier-head h3 { font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; text-transform: uppercase; margin: 0; line-height: 1.06; }
-.tier-price { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 1.75rem; font-weight: 500; }
-.tier-copy { margin: 0; font-size: 15px; color: var(--color-ink-2); }
+    #pageContent {
+      position: relative;
+      z-index: 1;
+      background: var(--color-paper);
+      color: var(--color-ink);
+      transform: translateY(0);
+      transition: transform .72s var(--drawer-ease);
+    }
 
-.secondary-strip {
-  margin-top: var(--space-8);
-  border-top: 1px solid var(--color-rule);
-  padding-top: var(--space-6);
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-6);
-}
+    .menu-open #pageContent {
+      transform: translateY(var(--drawer-h));
+    }
 
-.mini-plan h3 { margin: 0 0 var(--space-1) 0; font-size: 16px; }
-.mini-plan .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 1.25rem; color: var(--color-ink); margin: 0 0 var(--space-1) 0; }
-.mini-plan p { margin: 0; font-size: 14px; color: var(--color-muted); }
+    .drawer {
+      position: fixed;
+      z-index: 20;
+      inset: 0 0 auto;
+      isolation: isolate;
+      transform: translateY(-103%);
+      transition: transform .72s var(--drawer-ease);
+      pointer-events: none;
+      background: var(--color-paper);
+      color: var(--color-ink);
+    }
 
-/* Coaches */
-.roster-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+    .menu-open .drawer {
+      transform: translateY(0);
+      pointer-events: auto;
+    }
 
-.roster-card {
-  background: var(--color-paper-2);
-  color: var(--color-ink);
-  border: 1px solid var(--color-rule);
-}
+    .drawer-sheet {
+      position: relative;
+      max-height: 86svh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-color: var(--color-focus) var(--color-field);
+      background: var(--color-field);
+      color: var(--color-accent-ink);
+    }
 
-.roster-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; }
-.roster-copy { padding: var(--space-6); }
-.roster-copy h3 { font-family: var(--font-display); font-size: 1.75rem; font-weight: 800; text-transform: uppercase; margin: 0 0 var(--space-1) 0; }
-.roster-role { margin: 0 0 var(--space-2) 0; font-size: 14px; color: var(--color-ink-2); }
-.roster-bio { margin: 0; font-size: 15px; color: var(--color-muted); }
+    .drawer-lip {
+      position: relative;
+      height: 14px;
+      background: var(--color-paper-2);
+      color: var(--color-ink);
+    }
 
-/* Directions + FAQ */
-.bottom-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); }
+    .drawer-lip::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 7px;
+      background: var(--color-accent-deep);
+      color: var(--color-accent-ink);
+      transform: scaleX(.1);
+      transform-origin: left;
+      transition: transform .65s var(--ease) .08s;
+    }
 
-.visit-panel {
-  background: var(--color-paper-2);
-  color: var(--color-ink);
-  border: 1px solid var(--color-rule);
-  padding: var(--space-8);
-}
+    .menu-open .drawer-lip::before {
+      transform: scaleX(1);
+    }
 
-.visit-panel h2 { font-family: var(--font-display); font-size: 2.25rem; font-weight: 800; text-transform: uppercase; margin: 0 0 var(--space-3) 0; }
-.visit-panel p { margin: 0 0 var(--space-6) 0; color: var(--color-ink-2); max-width: 55ch; }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: var(--space-5);
+      border-bottom: 1px solid var(--rule-drawer-head);
+    }
 
-.faq-item { border-top: 1px solid var(--color-rule); padding-block: var(--space-3); }
-.faq-item:last-child { border-bottom: 1px solid var(--color-rule); }
-.faq-item summary {
-  font-weight: 600;
-  cursor: pointer;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  list-style: none;
-}
-.faq-item summary::-webkit-details-marker { display: none; }
-.faq-item p { margin: var(--space-2) 0 0 0; color: var(--color-ink-2); font-size: 15px; }
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, .95fr);
+      gap: var(--space-6);
+      padding-block: clamp(var(--space-8), 5vw, 84px);
+    }
 
-/* Footer */
-.reel-footer {
-  padding-block: var(--space-12);
-  background: var(--color-paper-2);
-  color: var(--color-ink);
-}
-.reel-footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-6); }
-.footer-nav { display: flex; flex-wrap: wrap; gap: var(--space-6); }
-.footer-nav a { text-decoration: none; font-size: 15px; color: var(--color-ink-2); }
-.footer-nav a:hover { color: var(--color-ink); text-decoration: underline; }
+    .drawer-column {
+      min-width: 0;
+      padding-right: var(--space-6);
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: transform .38s var(--ease), opacity .28s var(--ease);
+    }
 
-@media (max-width: 1120px) {
-  .days-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .secondary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+    .drawer-column:not(:last-child) {
+      border-right: 1px solid var(--rule-drawer-col);
+    }
 
-@media (max-width: 860px) {
-  .reel-grid, .field-inner, .pricing-grid, .roster-grid, .bottom-split, .days-grid, .secondary-strip {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .reel-grid { min-height: auto; }
-  .top-nav { display: none; }
-}
+    .menu-open .drawer-column {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: .32s;
+    }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}
-</style>
+    .menu-open .drawer-column:nth-child(2) {
+      transition-delay: .39s;
+    }
+
+    .menu-open .drawer-column:nth-child(3) {
+      transition-delay: .46s;
+    }
+
+    .drawer-column h2 {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .drawer-column h2 span {
+      opacity: .85;
+    }
+
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      padding-block: var(--space-1);
+      font: 700 clamp(26px, 3.1vw, 54px)/1.08 var(--font-display);
+          }
+
+    .drawer-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      text-decoration-thickness: 2px;
+    }
+
+    .drawer-column address {
+      margin-block: var(--space-2) var(--space-4);
+      font-style: normal;
+    }
+
+    .drawer-shade {
+      position: fixed;
+      z-index: 15;
+      inset: 0;
+      background: var(--scrim-drawer);
+      color: var(--color-ink);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .55s var(--ease);
+    }
+
+    .menu-open .drawer-shade {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Full-screen cinema */
+
+    .cinema {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      height: 100svh;
+      overflow: hidden;
+      background: var(--color-paper);
+      color: var(--color-ink);
+    }
+
+    .cinema-wall {
+      position: absolute;
+      z-index: -4;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      width: 100%;
+      height: 100svh;
+      overflow: hidden;
+      background: var(--color-paper-2);
+      color: var(--color-ink);
+    }
+
+    .panel {
+      position: relative;
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--color-paper-2);
+      color: var(--color-ink);
+    }
+
+    .panel + .panel::after {
+      content: "";
+      position: absolute;
+      z-index: 4;
+      inset: 0 auto 0 0;
+      width: 1px;
+      background: var(--panel-divider);
+    }
+
+    .media-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      transition: opacity .65s var(--ease), transform 1.05s var(--ease);
+    }
+
+    html.js .media-layer {
+      opacity: 0;
+      transform: scale(1.035);
+    }
+
+    html.js .media-layer.is-visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .media-layer img,
+    .media-layer video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      object-position: var(--position, 50% 50%);
+      filter: saturate(.8) contrast(1.08);
+    }
+
+    .media-layer img {
+      animation: photographic-drift 16s linear infinite alternate;
+      animation-play-state: paused;
+    }
+
+    .media-layer.is-visible img {
+      animation-play-state: running;
+    }
+
+    .cinema.is-paused .media-layer img {
+      animation-play-state: paused;
+    }
+
+    @keyframes photographic-drift {
+      from { transform: scale(1); }
+      to { transform: scale(1.065); }
+    }
+
+    .cinema-scrim {
+      position: absolute;
+      z-index: -3;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, var(--scrim-top-1) 0%, var(--scrim-top-2) 13%, transparent 38%),
+        linear-gradient(90deg, var(--scrim-bot-1) 0%, var(--scrim-bot-2) 31%, var(--scrim-bot-3) 54%, var(--scrim-bot-4) 78%),
+        linear-gradient(0deg, var(--scrim-left-1) 0%, var(--scrim-left-3) 41%, var(--scrim-left-4) 100%);
+    }
+
+    .cinema-grain {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      pointer-events: none;
+      opacity: .035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.9' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    .cinema-header {
+      position: absolute;
+      z-index: 4;
+      inset: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-5);
+      padding: max(var(--space-6), env(safe-area-inset-top)) var(--gutter) 0;
+      color: var(--color-accent-ink);
+    }
+
+    .cinema-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(var(--space-5), 2.8vw, 56px);
+    }
+
+    .menu-trigger {
+      position: relative;
+    }
+
+    .menu-trigger i {
+      position: absolute;
+      top: 6px;
+      right: -9px;
+      width: 6px;
+      height: 6px;
+      background: var(--color-accent);
+      color: var(--color-accent-ink);
+    }
+
+    .cinema-stage {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(300px, 29vw, 450px);
+      grid-template-rows: auto minmax(0, 1fr);
+      column-gap: clamp(var(--space-5), 3vw, 64px);
+      row-gap: var(--space-4);
+      padding: clamp(112px, 15svh, 180px) var(--gutter) max(var(--space-8), 5.5svh);
+    }
+
+    .cinema-intro {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: start;
+    }
+
+    .cinema-intro h1 {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-size: clamp(29px, 2.65vw, 48px);
+      line-height: 1;
+      color: var(--color-accent-ink);
+    }
+
+    .reel-mark {
+      display: inline-flex;
+      gap: var(--space-1);
+      transform: skew(-15deg);
+    }
+
+    .reel-mark span {
+      display: block;
+      width: clamp(4px, .42vw, 7px);
+      height: .72em;
+      background: var(--color-accent);
+      color: var(--color-accent-ink);
+    }
+
+    .cinema-intro p {
+      margin-top: var(--space-2);
+      max-width: 36ch;
+      color: var(--color-accent-ink);
+      font-size: clamp(15px, 1.14vw, 19px);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .track-index {
+      grid-column: 1;
+      grid-row: 2;
+      min-width: 0;
+      align-self: end;
+    }
+
+    .track-index ol {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: clamp(var(--space-1), .48svh, var(--space-2));
+    }
+
+    .track-index li {
+      max-width: 100%;
+    }
+
+    .track {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: clamp(var(--space-3), 1.3vw, var(--space-6));
+      min-height: 44px;
+      max-width: 100%;
+      text-align: left;
+      color: var(--color-ink);
+    }
+
+    .track-number {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      width: clamp(51px, 4.1vw, 70px);
+      height: clamp(30px, 3.7svh, 42px);
+      font: 500 clamp(14px, 1.04vw, 18px)/1 var(--font-mono);
+      color: var(--color-accent-ink);
+      isolation: isolate;
+    }
+
+    .track-number::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: var(--color-field);
+      color: var(--color-accent-ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .38s var(--ease);
+    }
+
+    .track[aria-pressed="true"] .track-number::before {
+      transform: scaleX(1);
+    }
+
+    .track-title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(32px, min(4.4vw, 7.35svh), 95px);
+      font-weight: 800;
+      letter-spacing: -.027em;
+      line-height: 1.02;
+      white-space: nowrap;
+      text-transform: uppercase;
+      text-shadow: var(--shadow-track);
+      transform-origin: left center;
+      transition: transform .4s var(--ease);
+    }
+
+    .track[aria-pressed="true"] .track-title,
+    .track:hover .track-title {
+      transform: translateX(7px);
+      color: var(--color-accent-ink);
+    }
+
+    .track[aria-pressed="true"] .track-title::after {
+      content: "";
+      display: inline-block;
+      vertical-align: .1em;
+      width: .12em;
+      height: .12em;
+      margin-left: .17em;
+      background: var(--color-accent);
+      color: var(--color-accent-ink);
+    }
+
+    .track:focus-visible {
+      outline-offset: 4px;
+    }
+
+    /* Editorial control deck */
+
+    .hud {
+      position: relative;
+      grid-column: 2;
+      grid-row: 2;
+      align-self: end;
+      width: 100%;
+      padding: clamp(var(--space-4), 1.75vw, 28px);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      border: 1px solid var(--rule-hud);
+    }
+
+    .hud::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      width: 38px;
+      height: 4px;
+      background: var(--color-accent);
+      color: var(--color-accent-ink);
+    }
+
+    .hud-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+      color: var(--color-ink-2);
+    }
+
+    .hud-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .record-light {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      color: var(--color-accent-ink);
+    }
+
+    .is-paused .record-light {
+      background: transparent;
+      border: 1px solid var(--color-ink-2);
+    }
+
+    .hud-count {
+      display: inline-flex;
+      align-items: baseline;
+      gap: var(--space-2);
+    }
+
+    .hud-count strong {
+      color: var(--color-ink);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .hud-copy {
+      padding-block: clamp(var(--space-4), 2.4svh, var(--space-6)) var(--space-4);
+    }
+
+    .hud-copy h2 {
+      margin-bottom: var(--space-2);
+      font-size: clamp(30px, 2.65vw, 46px);
+      line-height: 1;
+      letter-spacing: -.024em;
+    }
+
+    .hud-copy p {
+      min-height: 3em;
+      max-width: 37ch;
+      color: var(--color-ink-2);
+      font-size: clamp(15px, 1.1vw, 18px);
+      line-height: 1.45;
+    }
+
+    .hud-copy.is-changing {
+      animation: copy-enter .38s var(--ease) both;
+    }
+
+    @keyframes copy-enter {
+      from {
+        opacity: 0;
+        transform: translateY(7px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .hud-actions .button {
+      flex-grow: 1;
+      gap: var(--space-3);
+      padding-inline: var(--space-4);
+      white-space: nowrap;
+    }
+
+    .hud-actions .text-link {
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .reel-progress {
+      display: flex;
+      gap: var(--space-1);
+      margin-block: var(--space-6) var(--space-2);
+      height: 3px;
+    }
+
+    .progress-segment {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      background: var(--color-rule);
+      color: var(--color-ink);
+    }
+
+    .progress-segment::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--color-ink-2);
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    .progress-segment.is-complete::before {
+      transform: scaleX(1);
+    }
+
+    .progress-segment.is-current::before {
+      background: var(--color-accent);
+      color: var(--color-accent-ink);
+      transform: scaleX(var(--progress, 0));
+    }
+
+    .reel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .reel-controls button {
+      gap: var(--space-2);
+      min-height: 44px;
+      color: var(--color-ink);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .reel-controls button:hover {
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+
+    .reel-controls svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .reel-controls .pause-icon,
+    .reel-controls .play-icon {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      stroke: none;
+    }
+
+    .reel-controls .play-icon {
+      display: none;
+    }
+
+    .is-paused .reel-controls .play-icon {
+      display: block;
+    }
+
+    .is-paused .reel-controls .pause-icon {
+      display: none;
+    }
+
+    /* Statement */
+
+    .statement {
+      background: var(--color-field);
+      color: var(--color-accent-ink);
+    }
+
+    .statement-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-6);
+      align-items: end;
+      padding-block: clamp(52px, 7.4vw, 136px);
+    }
+
+    .statement h2 {
+      font-size: clamp(50px, 7.1vw, 140px);
+      line-height: .91;
+    }
+
+    .statement h2 span {
+      display: block;
+    }
+
+    .statement .button {
+      min-width: 190px;
+      margin-bottom: var(--space-2);
+    }
+
+    .statement :focus-visible,
+    .drawer :focus-visible {
+      outline-color: var(--color-accent-ink);
+    }
+
+    /* Schedule and plans */
+
+    .editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: var(--space-6);
+      padding-block: var(--section-space);
+    }
+
+    .section-heading {
+      align-self: start;
+    }
+
+    .section-number {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+      color: var(--color-ink-2);
+    }
+
+    .section-number::before {
+      content: "";
+      width: 24px;
+      height: 3px;
+      background: var(--color-accent);
+      color: var(--color-accent-ink);
+    }
+
+    .section-heading h2,
+    .coaches-head h2,
+    .visit h2,
+    .faq h2 {
+      font-size: clamp(56px, 6.3vw, 118px);
+      line-height: 1.02;
+    }
+
+    .section-heading > p:not(.section-number) {
+      margin-top: var(--space-6);
+      max-width: 30ch;
+      color: var(--color-ink-2);
+    }
+
+    .section-heading > .button {
+      margin-top: var(--space-6);
+    }
+
+    .timetable {
+      border-top: 1px solid var(--color-ink-2);
+    }
+
+    .day {
+      display: grid;
+      grid-template-columns: minmax(104px, 1fr) minmax(0, 2.2fr);
+      gap: var(--space-6);
+      padding-block: clamp(var(--space-4), 1.7vw, var(--space-8));
+      border-bottom: var(--hairline);
+    }
+
+    .day h3 {
+      font: 700 clamp(25px, 2.3vw, 42px)/1.08 var(--font-display);
+      text-transform: uppercase;
+    }
+
+    .day ul {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .session {
+      display: grid;
+      grid-template-columns: minmax(124px, .96fr) minmax(0, 1.15fr);
+      gap: var(--space-6);
+      align-items: center;
+      min-height: 30px;
+    }
+
+    .session time {
+      color: var(--color-ink-2);
+      font: 400 clamp(13px, 1.07vw, 17px)/1.4 var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .session span {
+      font-size: clamp(16px, 1.35vw, 23px);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .day.is-today h3 {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .day.is-today h3::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      flex-shrink: 0;
+      background: var(--color-accent);
+      color: var(--color-accent-ink);
+    }
+
+    .schedule-note {
+      margin-top: var(--space-5);
+      color: var(--color-ink-2);
+      font-size: 15px;
+    }
+
+    .plans {
+      background: var(--color-paper-2);
+      color: var(--color-ink);
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      border-top: 1px solid var(--color-ink-2);
+    }
+
+    .price-table th,
+    .price-table td {
+      border-bottom: var(--hairline);
+      padding: clamp(var(--space-4), 1.55vw, 28px) var(--space-3);
+      vertical-align: middle;
+    }
+
+    .price-table th {
+      width: 35%;
+      padding-left: 0;
+      font: 700 clamp(22px, 2vw, 35px)/1.1 var(--font-display);
+          }
+
+    .price-table td {
+      color: var(--color-ink-2);
+      font-size: clamp(14px, 1.12vw, 18px);
+      line-height: 1.35;
+    }
+
+    .price-table td:last-child {
+      width: 19%;
+      padding-right: 0;
+      text-align: right;
+      white-space: nowrap;
+      color: var(--color-ink);
+      font: 700 clamp(24px, 2.1vw, 38px)/1 var(--font-display);
+    }
+
+    .price-table small {
+      font: 400 13px/1 var(--font-mono);
+      color: var(--color-ink-2);
+    }
+
+    .price-footnote {
+      margin-top: var(--space-4);
+      color: var(--color-ink-2);
+      font-size: 14px;
+    }
+
+    /* Coaches */
+
+    .coaches {
+      padding-block: var(--section-space);
+    }
+
+    .coaches-head {
+      margin-bottom: clamp(var(--space-8), 4vw, 72px);
+    }
+
+    .coach-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+
+    .coach-photo {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: var(--color-paper-3);
+      color: var(--color-ink);
+    }
+
+    .coach-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 35%;
+      filter: grayscale(100%) contrast(1.08);
+      transition: transform .8s var(--ease);
+    }
+
+    .coach:hover .coach-photo { outline: 1px solid var(--color-ink-2); outline-offset: -1px; }
+
+    .coach-photo::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 18%;
+      background: linear-gradient(transparent, var(--scrim-coach-low));
+    }
+
+    .coach figcaption {
+      padding-top: var(--space-5);
+    }
+
+    .coach h3 {
+      font-size: clamp(30px, 3.25vw, 60px);
+      line-height: 1;
+    }
+
+    .coach .role {
+      display: block;
+      margin-top: var(--space-2);
+      font-weight: 600;
+    }
+
+    .coach figcaption p {
+      max-width: 39ch;
+      margin-top: var(--space-3);
+      color: var(--color-ink-2);
+      line-height: 1.5;
+    }
+
+    /* Visit, reviews and questions */
+
+    .visit {
+      background: var(--color-paper-2);
+      color: var(--color-ink);
+    }
+
+    .visit-inner {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6);
+      padding-block: var(--section-space);
+    }
+
+    .visit-info address {
+      margin-top: var(--space-6);
+      font-style: normal;
+      font-size: clamp(19px, 1.55vw, 26px);
+      line-height: 1.4;
+      font-weight: 600;
+    }
+
+    .travel {
+      max-width: 43ch;
+      margin-block: var(--space-4) var(--space-5);
+      color: var(--color-ink-2);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-block: var(--space-4) var(--space-6);
+    }
+
+    .contact-links a {
+      min-height: 44px;
+      overflow-wrap: anywhere;
+    }
+
+    .quote {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-8);
+      padding: clamp(28px, 4.6vw, 88px);
+      background: var(--color-field);
+      color: var(--color-accent-ink);
+    }
+
+    .quote blockquote {
+      max-width: 18ch;
+      font: 700 clamp(38px, 4.3vw, 80px)/1.01 var(--font-display);
+      letter-spacing: -.02em;
+    }
+
+    .quote figcaption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    .quote cite {
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .quote :focus-visible {
+      outline-color: var(--color-accent-ink);
+    }
+
+    .faq {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: var(--space-6);
+      padding-block: var(--section-space);
+    }
+
+    .questions {
+      border-top: 1px solid var(--color-ink-2);
+    }
+
+    details {
+      border-bottom: var(--hairline);
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-5);
+      min-height: 76px;
+      padding-block: var(--space-5);
+      cursor: pointer;
+      font-size: clamp(19px, 1.65vw, 29px);
+      font-weight: 600;
+      line-height: 1.25;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary svg {
+      width: 23px;
+      height: 23px;
+      transition: transform .32s var(--ease);
+    }
+
+    details[open] summary svg {
+      transform: rotate(45deg);
+    }
+
+    details p {
+      max-width: 58ch;
+      padding-bottom: var(--space-6);
+      color: var(--color-ink-2);
+      font-size: 17px;
+    }
+
+    /* Cinema footer */
+
+    .footer {
+      border-top: var(--hairline);
+      background: var(--color-paper);
+      color: var(--color-ink);
+    }
+
+    .footer-inner {
+      padding-block: clamp(36px, 5vw, 84px);
+    }
+
+    .footer-top,
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-6);
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3) 28px;
+    }
+
+    .footer-title {
+      overflow: hidden;
+      margin-block: clamp(28px, 4vw, 64px);
+      font-size: min(15.25vw, 288px);
+      line-height: .9;
+      white-space: nowrap;
+      letter-spacing: -.045em;
+    }
+
+    .footer-title span {
+      color: var(--color-accent);
+    }
+
+    .footer-bottom {
+      padding-top: var(--space-6);
+      border-top: var(--hairline);
+      color: var(--color-ink-2);
+    }
+
+    .back-top svg {
+      transform: rotate(-45deg);
+    }
+
+    .back-top:hover svg {
+      transform: translateY(-3px) rotate(-45deg);
+    }
+
+    @media (min-width: 1600px) {
+      .cinema-stage {
+        grid-template-columns: minmax(0, 1fr) min(28vw, 520px);
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .cinema-stage {
+        grid-template-columns: minmax(0, 1fr) 304px;
+        column-gap: var(--space-4);
+      }
+
+      .track-title {
+        font-size: clamp(29px, min(4.05vw, 7svh), 54px);
+      }
+
+      .track {
+        gap: var(--space-2);
+      }
+
+      .track-number {
+        width: 47px;
+      }
+
+      .hud {
+        padding: var(--space-4);
+      }
+
+      .hud-actions {
+        gap: var(--space-3);
+      }
+
+      .hud-actions .button {
+        font-size: 15px;
+        padding-inline: var(--space-3);
+      }
+
+      .hud-actions .text-link {
+        gap: var(--space-1);
+        font-size: 14px;
+      }
+
+      .hud-actions .text-link svg {
+        width: 14px;
+      }
+
+      .editorial,
+      .faq {
+        grid-template-columns: minmax(0, 3.5fr) minmax(0, 8.5fr);
+      }
+
+      .day {
+        grid-template-columns: 105px minmax(0, 1fr);
+      }
+
+      .session {
+        grid-template-columns: 116px minmax(0, 1fr);
+      }
+    }
+
+    @media (min-width: 820px) and (max-height: 690px) {
+      .cinema-header {
+        padding-top: var(--space-4);
+      }
+
+      .cinema-stage {
+        padding-top: 92px;
+        padding-bottom: var(--space-6);
+        row-gap: var(--space-2);
+      }
+
+      .cinema-intro h1 {
+        font-size: 29px;
+      }
+
+      .cinema-intro p {
+        margin-top: var(--space-1);
+        font-size: 14px;
+      }
+
+      .track-index ol {
+        gap: var(--space-1);
+      }
+
+      .track {
+        min-height: 44px;
+      }
+
+      .track-title {
+        font-size: min(4.1vw, 7.5svh);
+      }
+
+      .hud {
+        padding: var(--space-4) var(--space-4);
+      }
+
+      .hud-copy {
+        padding-block: var(--space-3);
+      }
+
+      .hud-copy h2 {
+        font-size: 30px;
+      }
+
+      .hud-copy p {
+        font-size: 14px;
+      }
+
+      .reel-progress {
+        margin-block: var(--space-4) var(--space-1);
+      }
+    }
+
+    @media (max-width: 819px) {
+      .cinema-wall {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .panel:not(:first-child) {
+        display: none;
+      }
+
+      .cinema-scrim {
+        background:
+          linear-gradient(180deg, var(--scrim-top-1), var(--scrim-top-2) 18%, var(--scrim-left-3) 50%, var(--scrim-bot-1) 100%),
+          linear-gradient(90deg, var(--scrim-left-1), var(--scrim-left-2) 65%, var(--scrim-left-3));
+      }
+
+      .cinema-header {
+        padding-top: max(var(--space-4), env(safe-area-inset-top));
+      }
+
+      .cinema-nav {
+        gap: var(--space-4);
+      }
+
+      .bracket {
+        font-size: 14px;
+        gap: var(--space-1);
+      }
+
+      .cinema-stage {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: var(--space-3);
+        padding-top: 104px;
+        padding-bottom: max(var(--space-6), env(safe-area-inset-bottom));
+      }
+
+      .cinema-intro {
+        flex-shrink: 0;
+      }
+
+      .cinema-intro p {
+        max-width: none;
+        margin-top: var(--space-2);
+      }
+
+      .track-index {
+        align-self: flex-start;
+        margin-block: auto;
+      }
+
+      .track-index ol {
+        gap: var(--space-1);
+      }
+
+      .track {
+        min-height: 38px;
+        gap: var(--space-3);
+      }
+
+      .track-title {
+        font-size: clamp(29px, min(7.35vw, 5.65svh), 52px);
+        line-height: 1.04;
+      }
+
+      .track-number {
+        width: 47px;
+        height: 28px;
+        font-size: 13px;
+      }
+
+      .hud {
+        flex-shrink: 0;
+        align-self: flex-end;
+        width: min(100%, 460px);
+        padding: var(--space-4) var(--space-5) var(--space-3);
+      }
+
+      .hud-copy {
+        padding-block: var(--space-3) var(--space-4);
+      }
+
+      .hud-copy h2 {
+        margin-bottom: var(--space-1);
+        font-size: 30px;
+      }
+
+      .hud-copy p {
+        min-height: 2.8em;
+        max-width: none;
+        font-size: 15px;
+        line-height: 1.4;
+      }
+
+      .hud-actions {
+        justify-content: flex-start;
+        gap: var(--space-6);
+      }
+
+      .hud-actions .button {
+        flex-grow: 0;
+        min-height: 44px;
+        padding: var(--space-3) var(--space-4);
+        gap: var(--space-6);
+      }
+
+      .hud-actions .text-link {
+        gap: var(--space-2);
+        font-size: 15px;
+      }
+
+      .reel-progress {
+        margin-block: var(--space-4) var(--space-1);
+      }
+
+      .reel-controls button {
+        min-height: 44px;
+      }
+
+      .drawer-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding-block: 28px;
+      }
+
+      .drawer-column {
+        padding: 0 0 var(--space-6);
+      }
+
+      .drawer-column:not(:last-child) {
+        border-right: 0;
+        border-bottom: 1px solid var(--rule-drawer-mobile);
+      }
+
+      .drawer-column h2 {
+        margin-bottom: var(--space-3);
+      }
+
+      .drawer-link {
+        min-height: 44px;
+        font-size: 32px;
+      }
+
+      .statement-inner {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: start;
+      }
+
+      .statement h2 {
+        font-size: clamp(44px, 9.4vw, 82px);
+      }
+
+      .statement .button {
+        margin-bottom: 0;
+      }
+
+      .editorial,
+      .faq,
+      .visit-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .section-heading {
+        margin-bottom: var(--space-4);
+      }
+
+      .section-heading h2,
+      .coaches-head h2,
+      .visit h2,
+      .faq h2 {
+        font-size: clamp(52px, 10vw, 84px);
+      }
+
+      .section-number {
+        margin-bottom: var(--space-4);
+      }
+
+      .day {
+        grid-template-columns: minmax(95px, 1fr) minmax(0, 2.4fr);
+      }
+
+      .session {
+        grid-template-columns: minmax(110px, 1fr) minmax(0, 1.35fr);
+      }
+
+      .coach-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .coach {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+        gap: var(--space-6);
+        align-items: center;
+      }
+
+      .coach figcaption {
+        padding-top: 0;
+      }
+
+      .coach h3 {
+        font-size: clamp(28px, 5vw, 42px);
+      }
+
+      .coach figcaption p {
+        margin-top: var(--space-2);
+        font-size: 15px;
+      }
+
+      .quote {
+        margin-top: var(--space-5);
+        min-height: 300px;
+      }
+
+      .quote blockquote {
+        font-size: clamp(43px, 7.3vw, 67px);
+      }
+
+      .footer-title {
+        font-size: 15vw;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        padding-inline: var(--space-5);
+      }
+
+      .cinema-header {
+        padding-inline: var(--space-4);
+        gap: var(--space-3);
+      }
+
+      .cinema-nav {
+        display: grid;
+        grid-template-columns: auto auto;
+        justify-items: end;
+        gap: 0 var(--space-4);
+      }
+
+      .cinema-nav .bracket {
+        min-height: 44px;
+        font-size: 12px;
+        gap: var(--space-1);
+      }
+
+      .menu-trigger i {
+        top: 3px;
+        right: -6px;
+        width: 4px;
+        height: 4px;
+      }
+
+      .cinema-stage {
+        padding-inline: var(--space-4);
+        padding-top: max(96px, 12.5svh);
+        padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+        gap: var(--space-2);
+      }
+
+      .cinema-intro h1 {
+        font-size: clamp(25px, 6.8vw, 32px);
+        gap: var(--space-2);
+      }
+
+      .cinema-intro p {
+        font-size: 14px;
+      }
+
+      .track-index {
+        width: 100%;
+      }
+
+      .track-index ol {
+        gap: clamp(var(--space-1), .4svh, var(--space-1));
+      }
+
+      .track {
+        min-height: clamp(35px, 5.05svh, 47px);
+        gap: var(--space-2);
+      }
+
+      .track-number {
+        width: 41px;
+        height: 25px;
+        font-size: 12px;
+      }
+
+      .track-title {
+        font-size: clamp(25px, min(7.3vw, 5.2svh), 40px);
+      }
+
+      .track[aria-pressed="true"] .track-title,
+      .track:hover .track-title {
+        transform: translateX(3px);
+      }
+
+      .hud {
+        width: 100%;
+        max-width: none;
+        padding: var(--space-4) var(--space-4) var(--space-2);
+      }
+
+      .hud-meta {
+        font-size: 12px;
+      }
+
+      .hud-count strong {
+        font-size: 14px;
+      }
+
+      .hud-copy {
+        padding-block: var(--space-2) var(--space-3);
+      }
+
+      .hud-copy h2 {
+        font-size: 27px;
+      }
+
+      .hud-copy p {
+        font-size: 14px;
+      }
+
+      .hud-actions {
+        gap: var(--space-4);
+      }
+
+      .hud-actions .button {
+        gap: var(--space-4);
+        min-height: 44px;
+        padding-inline: var(--space-3);
+        font-size: 14px;
+      }
+
+      .hud-actions .text-link {
+        font-size: 14px;
+      }
+
+      .reel-progress {
+        margin-block: var(--space-3) var(--space-1);
+      }
+
+      .reel-controls button {
+        min-height: 44px;
+        font-size: 13px;
+      }
+
+      .reel-controls svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .statement h2 {
+        font-size: clamp(42px, 10.4vw, 62px);
+      }
+
+      .statement h2 span {
+        max-width: 15ch;
+      }
+
+      .day {
+        grid-template-columns: 82px minmax(0, 1fr);
+      }
+
+      .day h3 {
+        font-size: 23px;
+      }
+
+      .session {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-1);
+      }
+
+      .session time {
+        font-size: 13px;
+      }
+
+      .session span {
+        font-size: 17px;
+      }
+
+      .price-table th,
+      .price-table td {
+        padding-inline: var(--space-2);
+      }
+
+      .price-table th {
+        padding-left: 0;
+        font-size: 21px;
+      }
+
+      .price-table td {
+        font-size: 14px;
+      }
+
+      .price-table td:last-child {
+        padding-right: 0;
+        font-size: 24px;
+      }
+
+      .price-table small {
+        display: block;
+        margin-top: var(--space-1);
+        font-size: 12px;
+      }
+
+      .coach {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .coach + .coach {
+        margin-top: var(--space-4);
+      }
+
+      .coach-photo {
+        aspect-ratio: 5 / 4;
+      }
+
+      .coach h3 {
+        font-size: 37px;
+      }
+
+      .coach figcaption p {
+        font-size: 16px;
+      }
+
+      .quote {
+        padding: var(--space-6);
+      }
+
+      .footer-nav {
+        gap: var(--space-1) var(--space-5);
+      }
+
+      .footer-title {
+        font-size: 14.6vw;
+      }
+    }
+
+    @media (max-width: 600px) and (max-height: 740px) {
+      .cinema-header {
+        padding-top: var(--space-2);
+      }
+
+      .cinema-stage {
+        padding-top: 80px;
+        padding-bottom: var(--space-3);
+        gap: var(--space-2);
+      }
+
+      .cinema-intro h1 {
+        font-size: 23px;
+      }
+
+      .cinema-intro p {
+        margin-top: var(--space-1);
+        font-size: 13px;
+      }
+
+      .track-index ol {
+        gap: 0;
+      }
+
+      .track {
+        min-height: clamp(32px, 5.4svh, 39px);
+      }
+
+      .track-title {
+        font-size: min(7.1vw, 4.75svh);
+      }
+
+      .hud {
+        padding: var(--space-3) var(--space-4) var(--space-2);
+      }
+
+      .hud-copy {
+        padding-block: var(--space-2) var(--space-2);
+      }
+
+      .hud-copy h2 {
+        font-size: 24px;
+        margin-bottom: var(--space-1);
+      }
+
+      .hud-copy p {
+        font-size: 13px;
+        line-height: 1.35;
+      }
+
+      .hud-actions .button {
+        min-height: 44px;
+        padding-block: var(--space-2);
+      }
+
+      .hud-actions .text-link {
+        min-height: 44px;
+      }
+
+      .reel-progress {
+        margin-block: var(--space-2) var(--space-1);
+      }
+
+      .reel-controls button {
+        min-height: 34px;
+      }
+    }
+
+    @media (max-width: 365px) {
+      .cinema-header,
+      .cinema-stage {
+        padding-inline: var(--space-3);
+      }
+
+      .wordmark img {
+        width: 146px;
+      }
+
+      .cinema-nav {
+        gap: 0 var(--space-2);
+      }
+
+      .cinema-nav .bracket {
+        font-size: 11px;
+      }
+
+      .track {
+        gap: var(--space-1);
+      }
+
+      .track-number {
+        width: 36px;
+        font-size: 11px;
+      }
+
+      .track-title {
+        font-size: 7vw;
+      }
+
+      .hud-actions {
+        gap: var(--space-3);
+      }
+
+      .hud-actions .button {
+        gap: var(--space-2);
+        padding-inline: var(--space-2);
+        font-size: 13px;
+      }
+
+      .hud-actions .text-link {
+        font-size: 13px;
+      }
+    }
+
+    @media (max-height: 600px) and (min-width: 601px) {
+      .cinema-header {
+        padding-top: var(--space-2);
+      }
+
+      .cinema-header .wordmark img {
+        width: 132px;
+        height: auto;
+      }
+
+      .cinema-stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(245px, 35vw);
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: var(--space-2) var(--space-4);
+        padding-top: 80px;
+        padding-bottom: var(--space-4);
+      }
+
+      .cinema-intro h1 {
+        font-size: 25px;
+      }
+
+      .cinema-intro p {
+        font-size: 13px;
+        margin-top: var(--space-1);
+      }
+
+      .track-index {
+        align-self: end;
+        margin: 0;
+      }
+
+      .track-index ol {
+        gap: 0;
+      }
+
+      .track {
+        min-height: 30px;
+        gap: var(--space-1);
+      }
+
+      .track-number {
+        width: 37px;
+        height: 23px;
+        font-size: 11px;
+      }
+
+      .track-title {
+        font-size: min(3.85vw, 7.15svh);
+      }
+
+      .hud {
+        padding: var(--space-3);
+      }
+
+      .hud-copy {
+        padding-block: var(--space-2);
+      }
+
+      .hud-copy h2 {
+        font-size: 24px;
+      }
+
+      .hud-copy p {
+        font-size: 13px;
+      }
+
+      .hud-actions {
+        gap: var(--space-2);
+      }
+
+      .hud-actions .button,
+      .hud-actions .text-link {
+        min-height: 44px;
+        gap: var(--space-1);
+        padding-inline: var(--space-2);
+        font-size: 13px;
+      }
+
+      .hud-actions .text-link svg {
+        display: none;
+      }
+
+      .reel-progress {
+        margin-block: var(--space-2) var(--space-1);
+      }
+
+      .reel-controls button {
+        font-size: 12px;
+        min-height: 30px;
+      }
+    }
+
+    @media (max-height: 460px) and (min-width: 601px) {
+      .cinema-stage {
+        overflow-y: auto;
+        grid-template-rows: auto auto;
+        align-content: start;
+      }
+
+      .cinema-intro {
+        grid-column: 1;
+      }
+
+      .track-title {
+        font-size: min(3.65vw, 6.8svh);
+      }
+
+      .track {
+        min-height: 27px;
+      }
+
+      .hud {
+        grid-row: 1 / 3;
+      }
+    }
+
+    @media (max-height: 610px) and (max-width: 600px) {
+      .cinema-stage {
+        justify-content: flex-start;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+
+      .track-index {
+        margin-block: var(--space-2);
+      }
+
+      .track-title {
+        font-size: min(7vw, 4.75svh);
+      }
+
+      .track {
+        min-height: 30px;
+      }
+
+      .hud {
+        margin-top: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="icon-up-right" viewBox="0 0 24 24">
+      <path d="M5 19 19 5M6 5h13v13"/>
+    </symbol>
+    <symbol id="icon-prev" viewBox="0 0 24 24">
+      <path d="M20 12H4m7-7-7 7 7 7"/>
+    </symbol>
+    <symbol id="icon-next" viewBox="0 0 24 24">
+      <path d="M4 12h16m-7-7 7 7-7 7"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M4 12h16M12 4v16"/>
+    </symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24">
+      <path d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path d="M6 3v18l15-9z"/>
+    </symbol>
+  </svg>
 
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <a class="brand-mark" href="#top" aria-label="Conflict Fitness home">
-      <img src="../assets/logo-light-ink.png" alt="Conflict Fitness">
-    </a>
-    <nav class="top-nav" aria-label="Primary navigation">
-      <a href="#schedule">Schedule</a>
-      <a href="#plans">Plans</a>
-      <a href="#coaches">Coaches</a>
-      <a href="#visit">Visit</a>
-    </nav>
-    <a class="btn btn-accent" href="https://www.conflictfitness.co.uk/memberships" target="_blank" rel="noopener noreferrer">Join Conflict</a>
+  <a class="skip-link" href="#schedule">Skip to timetable</a>
+
+  <nav class="drawer" id="drawer" aria-label="Main navigation" aria-hidden="true" inert>
+    <div class="drawer-sheet">
+      <div class="wrap">
+        <div class="drawer-head">
+          <a href="#reel" class="wordmark" aria-label="Conflict Fitness home">
+            <img src="../assets/logo-light-ink.png" alt="Team Conflict Muay Thai and Kickboxing" width="960" height="161">
+          </a>
+          <button class="bracket" id="closeMenu" type="button">CLOSE</button>
+        </div>
+
+        <div class="drawer-grid">
+          <section class="drawer-column">
+            <h2><span>[01]</span> Sessions</h2>
+            <a class="drawer-link" href="#reel" data-select-track="0">
+              K1 &amp; Thai
+              <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
+            </a>
+            <a class="drawer-link" href="#reel" data-select-track="2">
+              Kids
+              <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
+            </a>
+            <a class="drawer-link" href="#reel" data-select-track="3">
+              Conditioning
+              <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
+            </a>
+            <a class="drawer-link" href="#schedule">
+              Timetable
+              <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
+            </a>
+          </section>
+
+          <section class="drawer-column">
+            <h2><span>[02]</span> Plans &amp; booking</h2>
+            <a class="drawer-link" href="#plans">
+              Memberships
+              <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
+            </a>
+            <a class="drawer-link" href="https://www.conflictfitness.co.uk/booking-calendar/open-gym-pt" target="_blank" rel="noopener noreferrer">
+              Book PT
+              <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
+            </a>
+            <a class="drawer-link" href="#coaches">
+              Coaches
+              <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
+            </a>
+          </section>
+
+          <section class="drawer-column">
+            <h2><span>[03]</span> Old Woking</h2>
+            <address>11 Manor Way<br>GU22 9JX</address>
+            <a class="drawer-link" href="#visit">
+              Visit
+              <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
+            </a>
+            <a class="drawer-link" href="https://wa.me/447867770122?text=Hi%20Team%20Conflict%2C%20I%27d%20like%20to%20find%20out%20more%20about%20your%20classes." target="_blank" rel="noopener noreferrer">
+              WhatsApp
+              <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
+            </a>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div class="drawer-lip" aria-hidden="true"></div>
+  </nav>
+
+  <div class="drawer-shade" id="drawerShade" aria-hidden="true"></div>
+
+  <div id="pageContent">
+    <main>
+      <section class="cinema" id="reel" aria-labelledby="reelTitle" aria-roledescription="carousel">
+        <div class="cinema-wall" aria-hidden="true">
+          <div class="panel" data-panel="0">
+            <div class="media-layer is-visible">
+              <video muted loop playsinline preload="metadata" poster="../assets/poster-class.jpg" src="../assets/video-class.mp4" tabindex="-1"></video>
+            </div>
+          </div>
+          <div class="panel" data-panel="1">
+            <div class="media-layer is-visible">
+              <video muted loop playsinline preload="metadata" poster="../assets/poster-promo-welcome.jpg" src="../assets/video-promo-welcome.mp4" tabindex="-1"></video>
+            </div>
+          </div>
+          <div class="panel" data-panel="2">
+            <div class="media-layer is-visible">
+              <video muted loop playsinline preload="metadata" poster="../assets/poster-raw-pads.jpg" src="../assets/video-raw-pads.mp4" tabindex="-1"></video>
+            </div>
+          </div>
+        </div>
+
+        <div class="cinema-scrim" aria-hidden="true"></div>
+        <div class="cinema-grain" aria-hidden="true"></div>
+
+        <header class="cinema-header">
+          <a class="wordmark" href="#reel" aria-label="Conflict Fitness home">
+            <img src="../assets/logo-light-ink.png" alt="Team Conflict Muay Thai and Kickboxing" width="960" height="161">
+          </a>
+
+          <nav class="cinema-nav" aria-label="Quick navigation">
+            <button class="bracket menu-trigger" type="button" id="openMenu" aria-controls="drawer" aria-expanded="false">
+              MENU<i aria-hidden="true"></i>
+            </button>
+            <a class="bracket" href="#schedule">TIMETABLE</a>
+            <a class="bracket" href="#plans">PLANS</a>
+            <a class="bracket" href="https://www.conflictfitness.co.uk/booking-calendar/open-gym-pt" target="_blank" rel="noopener noreferrer">BOOK PT</a>
+          </nav>
+        </header>
+
+        <div class="cinema-stage">
+          <div class="cinema-intro">
+            <h1 class="display" id="reelTitle">
+              <span class="reel-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+              Conflict Reel
+            </h1>
+            <p>Train K1 and Muay Thai in Old Woking with us.</p>
+          </div>
+
+          <nav class="track-index" id="trackIndex" aria-label="Training tracks">
+            <ol>
+              <li>
+                <button class="track" type="button" data-track="0" aria-pressed="true" aria-controls="trackDetails">
+                  <span class="track-number">[01]</span>
+                  <span class="track-title">All-levels K1 &amp; Thai</span>
+                </button>
+              </li>
+              <li>
+                <button class="track" type="button" data-track="1" aria-pressed="false" aria-controls="trackDetails">
+                  <span class="track-number">[02]</span>
+                  <span class="track-title">1-on-1 Personal Training</span>
+                </button>
+              </li>
+              <li>
+                <button class="track" type="button" data-track="2" aria-pressed="false" aria-controls="trackDetails">
+                  <span class="track-number">[03]</span>
+                  <span class="track-title">Kids Ages 7 to 12</span>
+                </button>
+              </li>
+              <li>
+                <button class="track" type="button" data-track="3" aria-pressed="false" aria-controls="trackDetails">
+                  <span class="track-number">[04]</span>
+                  <span class="track-title">Conditioning &amp; S&amp;C</span>
+                </button>
+              </li>
+              <li>
+                <button class="track" type="button" data-track="4" aria-pressed="false" aria-controls="trackDetails">
+                  <span class="track-number">[05]</span>
+                  <span class="track-title">Women &amp; Padwork</span>
+                </button>
+              </li>
+              <li>
+                <button class="track" type="button" data-track="5" aria-pressed="false" aria-controls="trackDetails">
+                  <span class="track-number">[06]</span>
+                  <span class="track-title">Clinch &amp; Fight Prep</span>
+                </button>
+              </li>
+            </ol>
+          </nav>
+
+          <aside class="hud" id="hud" aria-label="Reel controls">
+            <div class="hud-meta mono">
+              <span class="hud-label"><span class="record-light" aria-hidden="true"></span>Active Track</span>
+              <span class="hud-count"><strong id="activeNumber">01</strong> / 06</span>
+            </div>
+
+            <div class="hud-copy" id="trackDetails" aria-live="off" aria-atomic="true">
+              <h2 class="display" id="activeTitle">All-levels K1 &amp; Thai</h2>
+              <p id="activeDetail">Mon, Wed, Thu, Fri, Sat. Beginners and women welcome, £12 card drop-in.</p>
+            </div>
+
+            <div class="hud-actions">
+              <a class="button" id="activeCta" href="#schedule">
+                <span>View timetable</span>
+                <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
+              </a>
+              <a class="text-link" href="https://wa.me/447867770122?text=Hi%20Team%20Conflict%2C%20I%27d%20like%20to%20find%20out%20more%20about%20your%20classes." target="_blank" rel="noopener noreferrer">
+                WhatsApp
+                <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
+              </a>
+            </div>
+
+            <div class="reel-progress" aria-hidden="true">
+              <span class="progress-segment is-current"></span>
+              <span class="progress-segment"></span>
+              <span class="progress-segment"></span>
+              <span class="progress-segment"></span>
+              <span class="progress-segment"></span>
+              <span class="progress-segment"></span>
+            </div>
+
+            <div class="reel-controls">
+              <button type="button" id="previousTrack" aria-label="Previous track">
+                <svg aria-hidden="true"><use href="#icon-prev"/></svg>
+                Prev
+              </button>
+              <button type="button" id="pauseReel" aria-pressed="false">
+                <svg class="pause-icon" aria-hidden="true"><use href="#icon-pause"/></svg>
+                <svg class="play-icon" aria-hidden="true"><use href="#icon-play"/></svg>
+                <span>Pause reel</span>
+              </button>
+              <button type="button" id="nextTrack" aria-label="Next track">
+                Next
+                <svg aria-hidden="true"><use href="#icon-next"/></svg>
+              </button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="sr-only" id="trackAnnouncement" role="status" aria-live="polite" aria-atomic="true"></div>
+      </section>
+
+      <section class="statement" aria-labelledby="statementTitle">
+        <div class="wrap statement-inner">
+          <h2 class="display" id="statementTitle">
+            <span>Serious about training.</span>
+            <span>Welcoming from day one.</span>
+          </h2>
+          <a class="button button-dark" href="https://wa.me/447867770122?text=Hi%20Team%20Conflict%2C%20I%27d%20like%20to%20find%20out%20more%20about%20your%20classes." target="_blank" rel="noopener noreferrer">
+            Message Josh
+            <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="wrap editorial" id="schedule" aria-labelledby="scheduleTitle">
+        <div class="section-heading">
+          <p class="section-number mono">[01] Weekly sessions</p>
+          <h2 class="display" id="scheduleTitle">Timetable</h2>
+          <p>Beginners and women welcome.</p>
+        </div>
+
+        <div>
+          <div class="timetable">
+            <article class="day" data-day="Monday">
+              <h3>Monday</h3>
+              <ul>
+                <li class="session">
+                  <time datetime="17:30">17:30-18:30</time>
+                  <span>Kids K1 &amp; Thai</span>
+                </li>
+                <li class="session">
+                  <time datetime="19:00">19:00-20:00</time>
+                  <span>K1 &amp; Thai</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="day" data-day="Tuesday">
+              <h3>Tuesday</h3>
+              <ul>
+                <li class="session">
+                  <time datetime="19:00">19:00-20:00</time>
+                  <span>S&amp;C</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="day" data-day="Wednesday">
+              <h3>Wednesday</h3>
+              <ul>
+                <li class="session">
+                  <time datetime="18:30">18:30-20:00</time>
+                  <span>K1 &amp; Thai</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="day" data-day="Thursday">
+              <h3>Thursday</h3>
+              <ul>
+                <li class="session">
+                  <time datetime="18:00">18:00-19:00</time>
+                  <span>Clinch</span>
+                </li>
+                <li class="session">
+                  <time datetime="19:00">19:00-20:30</time>
+                  <span>K1 &amp; Thai</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="day" data-day="Friday">
+              <h3>Friday</h3>
+              <ul>
+                <li class="session">
+                  <time datetime="18:30">18:30-19:30</time>
+                  <span>K1 &amp; Thai</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="day" data-day="Saturday">
+              <h3>Saturday</h3>
+              <ul>
+                <li class="session">
+                  <time datetime="10:00">10:00-11:00</time>
+                  <span>K1 &amp; Thai</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="day" data-day="Sunday">
+              <h3>Sunday</h3>
+              <ul>
+                <li class="session">
+                  <time datetime="11:30">11:30-12:30</time>
+                  <span>Sparring</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <p class="schedule-note">Ladies kickboxing coming soon. Boxing and Karate separate.</p>
+        </div>
+      </section>
+
+      <section class="plans" id="plans" aria-labelledby="plansTitle">
+        <div class="wrap editorial">
+          <div class="section-heading">
+            <p class="section-number mono">[02] Memberships</p>
+            <h2 class="display" id="plansTitle">Plans<br>&amp; PAYG</h2>
+            <a class="button" href="https://www.conflictfitness.co.uk/memberships" target="_blank" rel="noopener noreferrer">
+              Join on Wix
+              <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
+            </a>
+          </div>
+
+          <div>
+            <table class="price-table">
+              <caption class="sr-only">Memberships, pay as you go and personal training prices</caption>
+              <thead class="sr-only">
+                <tr>
+                  <th scope="col">Plan</th>
+                  <th scope="col">Includes</th>
+                  <th scope="col">Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Unlimited</th>
+                  <td>Adults, Open Gym, £20 extra 1-on-1s</td>
+                  <td>£90<small>/mo</small></td>
+                </tr>
+                <tr>
+                  <th scope="row">Moderate</th>
+                  <td>Adults, 3 sessions weekly</td>
+                  <td>£80<small>/mo</small></td>
+                </tr>
+                <tr>
+                  <th scope="row">Basic</th>
+                  <td>Adults, 2 weekly, £20 extra 1-on-1s</td>
+                  <td>£60<small>/mo</small></td>
+                </tr>
+                <tr>
+                  <th scope="row">Kids Monthly</th>
+                  <td>Ages 7 to 12</td>
+                  <td>£60<small>/mo</small></td>
+                </tr>
+                <tr>
+                  <th scope="row">Adults PAYG</th>
+                  <td>Card drop-in</td>
+                  <td>£12</td>
+                </tr>
+                <tr>
+                  <th scope="row">Kids PAYG</th>
+                  <td>Single session</td>
+                  <td>£10</td>
+                </tr>
+                <tr>
+                  <th scope="row">Personal training</th>
+                  <td>1 hour</td>
+                  <td>£45</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="price-footnote">Extra 1-on-1s normally £30.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap coaches" id="coaches" aria-labelledby="coachesTitle">
+        <div class="coaches-head">
+          <p class="section-number mono">[03] Team Conflict</p>
+          <h2 class="display" id="coachesTitle">Your coaches</h2>
+        </div>
+
+        <div class="coach-strip">
+          <figure class="coach">
+            <div class="coach-photo">
+              <img src="../assets/coach-josh.jpg" alt="Joshua Lappin" loading="lazy" decoding="async">
+            </div>
+            <figcaption>
+              <h3 class="display">Joshua Lappin</h3>
+              <span class="role">Founder &amp; Head Coach</span>
+              <p>15+ years. Judo from six, K1, Muay Thai, MMA and Bare Knuckle.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="coach">
+            <div class="coach-photo">
+              <img src="../assets/coach-scott.jpg" alt="Scott Saunders" loading="lazy" decoding="async">
+            </div>
+            <figcaption>
+              <h3 class="display">Scott Saunders</h3>
+              <span class="role">Coach</span>
+              <p>30+ years of Muay Thai under Mick Murphy and Jesse Saunders. K1 with Matt Powell.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="coach">
+            <div class="coach-photo">
+              <img src="../assets/coach-luca.jpg" alt="Luca Cipollone" loading="lazy" decoding="async">
+            </div>
+            <figcaption>
+              <h3 class="display">Luca Cipollone</h3>
+              <span class="role">Fighter &amp; Coach</span>
+              <p>Started at Conflict aged 12. 10+ years of experience.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="visit" id="visit" aria-labelledby="visitTitle">
+        <div class="wrap visit-inner">
+          <div class="visit-info">
+            <p class="section-number mono">[04] Visit</p>
+            <h2 class="display" id="visitTitle">Old Woking</h2>
+            <address>11 Manor Way<br>Old Woking, GU22 9JX</address>
+            <p class="travel">10 minutes from Guildford, West Byfleet and Knaphill. 20 to 25 minutes from Walton-on-Thames.</p>
+            <div class="contact-links">
+              <a class="text-link" href="tel:+447867770122">07867 770122</a>
+              <a class="text-link" href="mailto:joshua@conflictfitness.com">joshua@conflictfitness.com</a>
+            </div>
+            <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Team%20Conflict%2C%20Woking&amp;query_place_id=ChIJFeCK0MrZdUgRpTGxEyhvZmk" target="_blank" rel="noopener noreferrer">
+              Get directions
+              <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
+            </a>
+          </div>
+
+          <figure class="quote">
+            <blockquote cite="https://www.conflictfitness.co.uk/reviews">
+              “Since joining conflict, my confidence has improved dramatically.”
+            </blockquote>
+            <figcaption>
+              <cite>Local Gym UK</cite>
+              <a class="text-link" href="https://www.conflictfitness.co.uk/reviews" target="_blank" rel="noopener noreferrer">
+                Read reviews
+                <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
+              </a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap faq" id="faq" aria-labelledby="faqTitle">
+        <div class="section-heading">
+          <p class="section-number mono">[05] First visit</p>
+          <h2 class="display" id="faqTitle">FAQs</h2>
+        </div>
+        <div class="questions">
+          <details>
+            <summary>
+              Can beginners join?
+              <svg aria-hidden="true"><use href="#icon-plus"/></svg>
+            </summary>
+            <p>Yes. All-levels K1 and Thai welcomes beginners and women.</p>
+          </details>
+          <details>
+            <summary>
+              Can I pay per class?
+              <svg aria-hidden="true"><use href="#icon-plus"/></svg>
+            </summary>
+            <p>Adults £12 by card. Kids £10.</p>
+          </details>
+          <details>
+            <summary>
+              Can I try sparring?
+              <svg aria-hidden="true"><use href="#icon-plus"/></svg>
+            </summary>
+            <p>Call Josh first if you’re new. Sundays at 11:30.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <div class="footer-top">
+          <a class="wordmark" href="#reel" aria-label="Conflict Fitness home">
+            <img src="../assets/logo-light-ink.png" alt="Team Conflict Muay Thai and Kickboxing" width="960" height="161" loading="lazy">
+          </a>
+          <nav class="footer-nav" aria-label="Social and reviews">
+            <a class="text-link" href="https://www.instagram.com/teamconflictt/" target="_blank" rel="noopener noreferrer">
+              Instagram
+              <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
+            </a>
+            <a class="text-link" href="http://www.facebook.com/teamconflict1" target="_blank" rel="noopener noreferrer">
+              Facebook
+              <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
+            </a>
+            <a class="text-link" href="https://app.revu.cloud/f-157544" target="_blank" rel="noopener noreferrer">
+              Leave a review
+              <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
+            </a>
+          </nav>
+        </div>
+
+        <div class="footer-title display" aria-hidden="true">Conflict<span>.</span> Fitness</div>
+
+        <div class="footer-bottom">
+          <span class="mono">© Conflict Fitness</span>
+          <a class="text-link back-top" href="#reel">
+            Back to reel
+            <svg aria-hidden="true"><use href="#icon-up-right"/></svg>
+          </a>
+        </div>
+      </div>
+    </footer>
   </div>
-</header>
 
-<main id="top">
-  <section class="reel-hero">
-    <div class="wrap reel-grid">
-      <div class="reel-left">
-        <h1 class="reel-h1">Conflict Fitness, Old Woking</h1>
-        <p class="reel-sub">Select any track below to preview gym footage and times.</p>
+  <script>
+    document.documentElement.classList.add("js");
+    (() => {
+      "use strict";
 
-        <div class="reel-list" role="tablist" aria-label="Training tracks">
-          <button type="button" class="reel-item" role="tab" aria-selected="true"
-            data-mode="video"
-            data-src="../assets/video-class.mp4"
-            data-poster="../assets/poster-class.jpg"
-            data-name="All-levels K1 and Muay Thai"
-            data-detail="Mon, Wed, Thu, Fri, Sat. Beginners and women welcome, gloves provided, £12 card drop-in."
-            data-cta-text="View timetable"
-            data-cta-href="#schedule">
-            <span class="reel-num">01</span>
-            <span class="reel-title">All-Levels K1 &amp; Thai</span>
-            <span class="reel-time">5 days</span>
-          </button>
+      const asset = name => `../assets/${name}`;
+      const photo = (name, position = "50% 50%") => ({
+        type: "image",
+        src: asset(name),
+        position
+      });
+      const film = (name, poster, position = "50% 50%") => ({
+        type: "video",
+        src: asset(name),
+        poster: asset(poster),
+        position
+      });
 
-          <button type="button" class="reel-item" role="tab" aria-selected="false"
-            data-mode="image"
-            data-src="../assets/col-pt-pads.jpg"
-            data-alt="Woman kicking Fairtex Thai pads held by a coach during 1-on-1 personal training"
-            data-name="1-on-1 Personal Training"
-            data-detail="Tailored padwork and fitness with Joshua. £45 per hour or £20 add-on for members."
-            data-cta-text="Book on Wix"
-            data-cta-href="https://www.conflictfitness.co.uk/booking-calendar/open-gym-pt">
-            <span class="reel-num">02</span>
-            <span class="reel-title">1-on-1 PT</span>
-            <span class="reel-time">£45/hr</span>
-          </button>
+      const tracks = [
+        {
+          title: "All-levels K1 & Thai",
+          detail: "Mon, Wed, Thu, Fri, Sat. Beginners and women welcome, £12 card drop-in.",
+          cta: "View timetable",
+          href: "#schedule",
+          media: [
+            film("video-class.mp4", "poster-class.jpg"),
+            film("video-promo-welcome.mp4", "poster-promo-welcome.jpg"),
+            film("video-raw-pads.mp4", "poster-raw-pads.jpg")
+          ]
+        },
+        {
+          title: "1-on-1 Personal Training",
+          detail: "1-hour bespoke sessions. £45 standard or £20 add-on for members.",
+          cta: "Book on Wix",
+          href: "https://www.conflictfitness.co.uk/booking-calendar/open-gym-pt",
+          media: [
+            photo("col-pt-pads.jpg"),
+            photo("bw-pt-pads.jpg"),
+            photo("col-josh-coaching.jpg", "50% 40%")
+          ]
+        },
+        {
+          title: "Kids Ages 7 to 12",
+          detail: "Mondays 17:30-18:30. £10 PAYG or £60 monthly via Wix.",
+          cta: "See Kids plan",
+          href: "#plans",
+          media: [
+            photo("col-josh-coaching.jpg", "50% 42%"),
+            photo("bw-gloves.jpg"),
+            photo("col-smile-spar.jpg", "50% 42%")
+          ]
+        },
+        {
+          title: "Conditioning & S&C",
+          detail: "Tuesdays 19:00-20:00. All abilities welcome outdoors and indoors.",
+          cta: "Tuesday slot",
+          href: "#schedule",
+          media: [
+            photo("sc-rower-smile.jpg"),
+            film("video-skipping.mp4", "poster-skipping.jpg"),
+            photo("sc-assault-bike.jpg")
+          ]
+        },
+        {
+          title: "Women & Padwork",
+          detail: "Supportive coached padwork and drills. Ladies kickboxing coming soon.",
+          cta: "Join classes",
+          href: "#plans",
+          media: [
+            photo("col-women-pads.jpg"),
+            film("video-raw-pads.mp4", "poster-raw-pads.jpg"),
+            photo("col-woman-ring.jpg", "50% 40%")
+          ]
+        },
+        {
+          title: "Clinch & Fight Prep",
+          detail: "Thu 18:00 Clinch and Sun 11:30 Sparring. Call first if new.",
+          cta: "Call Josh",
+          href: "tel:+447867770122",
+          media: [
+            film("video-ig-stencil.mp4", "poster-ig-stencil.jpg"),
+            film("video-fight-prep.mp4", "poster-fight-prep.jpg"),
+            photo("bw-josh-ring.jpg", "50% 40%")
+          ]
+        }
+      ];
 
-          <button type="button" class="reel-item" role="tab" aria-selected="false"
-            data-mode="image"
-            data-src="../assets/col-josh-coaching.jpg"
-            data-alt="Joshua Lappin coaching fundamentals on the gym mats at Conflict Fitness"
-            data-name="Kids K1 and Muay Thai"
-            data-detail="Mondays 17:30-18:30 for ages 7 to 12. Structured fundamentals, £10 PAYG or £60 monthly."
-            data-cta-text="See Kids plan"
-            data-cta-href="#plans">
-            <span class="reel-num">03</span>
-            <span class="reel-title">Kids 7 to 12</span>
-            <span class="reel-time">Mon 17:30</span>
-          </button>
+      const root = document.documentElement;
+      const cinema = document.getElementById("reel");
+      const panels = [...document.querySelectorAll(".panel")];
+      const trackIndex = document.getElementById("trackIndex");
+      const trackButtons = [...document.querySelectorAll(".track")];
+      const hud = document.getElementById("hud");
+      const title = document.getElementById("activeTitle");
+      const detail = document.getElementById("activeDetail");
+      const copy = document.getElementById("trackDetails");
+      const number = document.getElementById("activeNumber");
+      const cta = document.getElementById("activeCta");
+      const pauseButton = document.getElementById("pauseReel");
+      const announcement = document.getElementById("trackAnnouncement");
+      const progress = [...document.querySelectorAll(".progress-segment")];
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const mobile = window.matchMedia("(max-width: 819px)");
+      const hoverCapable = window.matchMedia("(hover: hover) and (pointer: fine)");
 
-          <button type="button" class="reel-item" role="tab" aria-selected="false"
-            data-mode="image"
-            data-src="../assets/sc-rower-smile.jpg"
-            data-alt="Athlete training on a Concept2 rower during outdoor Tuesday strength and conditioning"
-            data-name="Strength and Conditioning"
-            data-detail="Tuesdays 19:00-20:00. All abilities on Assault Bikes, rowers, and yard sessions."
-            data-cta-text="See Tuesday slot"
-            data-cta-href="#schedule">
-            <span class="reel-num">04</span>
-            <span class="reel-title">Conditioning</span>
-            <span class="reel-time">Tue 19:00</span>
-          </button>
+      const drawer = document.getElementById("drawer");
+      const page = document.getElementById("pageContent");
+      const openMenu = document.getElementById("openMenu");
+      const closeMenu = document.getElementById("closeMenu");
+      const drawerShade = document.getElementById("drawerShade");
 
-          <button type="button" class="reel-item" role="tab" aria-selected="false"
-            data-mode="video"
-            data-src="../assets/video-promo.mp4"
-            data-poster="../assets/poster-promo.jpg"
-            data-name="Inside Conflict Fitness"
-            data-detail="Supportive Old Woking gym. Ladies’ kickboxing coming soon."
-            data-cta-text="Check plans"
-            data-cta-href="#plans">
-            <span class="reel-num">05</span>
-            <span class="reel-title">Gym Family Reel</span>
-            <span class="reel-time">All levels</span>
-          </button>
+      const duration = 10000;
+      let active = 0;
+      let elapsed = 0;
+      let lastTime = performance.now();
+      let paused = reducedMotion.matches;
+      let inView = true;
+      let menuOpen = false;
+      let hoveringTracks = false;
+      let hoveringHud = false;
+      let keyboardFocus = false;
+      let keyboardMode = false;
+      let renderVersion = 0;
+      let currentFrame = 0;
+      let closingTimer = 0;
 
-          <button type="button" class="reel-item" role="tab" aria-selected="false"
-            data-mode="video"
-            data-src="../assets/video-fight-prep.mp4"
-            data-poster="../assets/poster-fight-prep.jpg"
-            data-name="Clinch and Sparring"
-            data-detail="Thu 18:00 Clinch and Sun 11:30 Sparring. Call ahead before your first sparring session."
-            data-cta-text="Call Josh"
-            data-cta-href="tel:+447867770122">
-            <span class="reel-num">06</span>
-            <span class="reel-title">Clinch &amp; Spar</span>
-            <span class="reel-time">Thu, Sun</span>
-          </button>
-        </div>
+      const imageCache = new Map();
 
-        <div class="reel-cta-row">
-          <a class="btn btn-accent" id="reelPrimaryBtn" href="#schedule">View timetable</a>
-          <a class="btn btn-outline" href="https://wa.me/447867770122?text=Hi%20Team%20Conflict%2C%20I%27d%20like%20to%20find%20out%20more%20about%20your%20classes." target="_blank" rel="noopener noreferrer">WhatsApp Josh</a>
-        </div>
-      </div>
+      function twoDigits(value) {
+        return String(value).padStart(2, "0");
+      }
 
-      <figure class="reel-stage">
-        <div class="stage-media">
-          <video id="stageVideo" autoplay muted loop playsinline preload="metadata" poster="../assets/poster-class.jpg" aria-label="Conflict Fitness class atmosphere reel">
-            <source src="../assets/video-class.mp4" type="video/mp4">
-          </video>
-          <img id="stageImg" class="hidden-media" src="../assets/col-pt-pads.jpg" alt="1-on-1 Personal Training at Conflict Fitness">
-        </div>
-        <figcaption class="stage-caption">
-          <div>
-            <strong id="stageTitle">All-levels K1 and Muay Thai</strong>
-            <span id="stageDetail">Mon, Wed, Thu, Fri, Sat. Beginners and women welcome, gloves provided, £12 card drop-in.</span>
-          </div>
-          <button type="button" class="stage-toggle" id="stageToggle" aria-pressed="false">Pause video</button>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
+      function preloadImage(src) {
+        if (!imageCache.has(src)) {
+          const image = new Image();
+          image.decoding = "async";
 
-  <section class="field-band">
-    <div class="wrap field-inner">
-      <h2 class="field-title">Serious about training. Welcoming from day one.</h2>
-      <div class="field-right">
-        <p>Wear comfortable sportswear and bring water. Gloves and pads are provided, and regular sessions never need booking.</p>
-        <a class="btn btn-dark" href="https://wa.me/447867770122?text=Hi%20Team%20Conflict%2C%20I%27d%20like%20to%20find%20out%20more%20about%20your%20classes." target="_blank" rel="noopener noreferrer">Message Josh</a>
-      </div>
-    </div>
-  </section>
+          const ready = new Promise(resolve => {
+            image.onload = () => resolve(true);
+            image.onerror = () => resolve(false);
+          });
 
-  <section class="band" id="schedule">
-    <div class="wrap">
-      <div class="band-head">
-        <h2>Seven-day timetable</h2>
-        <p>11 Manor Way, Old Woking, GU22 9JX. Ladies’ kickboxing coming soon.</p>
-      </div>
-      <div class="days-grid">
-        <article class="day-col">
-          <h3>Mon</h3>
-          <div class="slot-block"><div class="slot-time">17:30-18:30</div><div class="slot-name">Kids K1 and Thai</div><div class="slot-meta">Ages 7 to 12</div></div>
-          <div class="slot-block"><div class="slot-time">19:00-20:00</div><div class="slot-name">K1 and Thai</div><div class="slot-meta">All levels</div></div>
-        </article>
-        <article class="day-col">
-          <h3>Tue</h3>
-          <div class="slot-block"><div class="slot-time">19:00-20:00</div><div class="slot-name">Strength and Conditioning</div><div class="slot-meta">All abilities</div></div>
-        </article>
-        <article class="day-col">
-          <h3>Wed</h3>
-          <div class="slot-block"><div class="slot-time">18:30-20:00</div><div class="slot-name">K1 and Thai</div><div class="slot-meta">All levels</div></div>
-        </article>
-        <article class="day-col">
-          <h3>Thu</h3>
-          <div class="slot-block"><div class="slot-time">18:00-19:00</div><div class="slot-name">Clinch</div><div class="slot-meta">Muay Thai clinch</div></div>
-          <div class="slot-block"><div class="slot-time">19:00-20:30</div><div class="slot-name">K1 and Thai</div><div class="slot-meta">All levels</div></div>
-        </article>
-        <article class="day-col">
-          <h3>Fri</h3>
-          <div class="slot-block"><div class="slot-time">18:30-19:30</div><div class="slot-name">K1 and Thai</div><div class="slot-meta">All levels</div></div>
-        </article>
-        <article class="day-col">
-          <h3>Sat</h3>
-          <div class="slot-block"><div class="slot-time">10:00-11:00</div><div class="slot-name">K1 and Thai</div><div class="slot-meta">All levels</div></div>
-        </article>
-        <article class="day-col">
-          <h3>Sun</h3>
-          <div class="slot-block"><div class="slot-time">11:30-12:30</div><div class="slot-name">Sparring</div><div class="slot-meta">Call first if new</div></div>
-        </article>
-      </div>
-    </div>
-  </section>
+          image.src = src;
+          imageCache.set(src, { image, ready });
+        }
 
-  <section class="band" id="plans">
-    <div class="wrap">
-      <div class="band-head">
-        <h2>Memberships and Pay As You Go</h2>
-        <p>Wix Pricing Plans and Checkout. Boxing and Karate are separate.</p>
-      </div>
+        return imageCache.get(src).ready;
+      }
 
-      <div class="pricing-grid">
-        <article class="tier-box tier-top">
-          <div>
-            <div class="tier-head"><h3>Adults Unlimited</h3><span class="tier-price">£90/mo</span></div>
-            <p class="tier-copy">Unlimited classes, Open Gym, and £20 additional 1-on-1s (normally £30).</p>
-          </div>
-          <a class="btn btn-accent" href="https://www.conflictfitness.co.uk/memberships" target="_blank" rel="noopener noreferrer">Select Unlimited</a>
-        </article>
-        <article class="tier-box">
-          <div>
-            <div class="tier-head"><h3>Adults Moderate</h3><span class="tier-price">£80/mo</span></div>
-            <p class="tier-copy">Three classes weekly across K1/Thai, Conditioning, Clinch, and Sparring.</p>
-          </div>
-          <a class="btn btn-outline" href="https://www.conflictfitness.co.uk/memberships" target="_blank" rel="noopener noreferrer">Select Moderate</a>
-        </article>
-        <article class="tier-box">
-          <div>
-            <div class="tier-head"><h3>Adults Basic</h3><span class="tier-price">£60/mo</span></div>
-            <p class="tier-copy">Two classes weekly plus £20 additional 1-on-1s (normally £30).</p>
-          </div>
-          <a class="btn btn-outline" href="https://www.conflictfitness.co.uk/memberships" target="_blank" rel="noopener noreferrer">Select Basic</a>
-        </article>
-      </div>
+      function warmTrack(index) {
+        const track = tracks[index];
+        track.media.forEach((item, position) => {
+          if (mobile.matches && position !== 0) return;
+          preloadImage(item.poster || item.src);
+        });
+      }
 
-      <div class="secondary-strip">
-        <div class="mini-plan"><h3>Kids Monthly</h3><p class="mono">£60/mo</p><p>Unlimited junior sessions.</p></div>
-        <div class="mini-plan"><h3>Adults PAYG</h3><p class="mono">£12</p><p>Pay by card on arrival.</p></div>
-        <div class="mini-plan"><h3>Kids PAYG</h3><p class="mono">£10</p><p>Under-18 card pass.</p></div>
-        <div class="mini-plan"><h3>1-Hour PT</h3><p class="mono">£45</p><p><a href="https://www.conflictfitness.co.uk/booking-calendar/open-gym-pt" target="_blank" rel="noopener noreferrer">Wix Calendar</a> or call.</p></div>
-      </div>
-    </div>
-  </section>
+      function mediaAllowed() {
+        return !paused && !menuOpen && inView && !document.hidden;
+      }
 
-  <section class="band" id="coaches">
-    <div class="wrap">
-      <div class="band-head">
-        <h2>The coaches</h2>
-        <p>“Since joining conflict, my confidence has improved dramatically.” Local Gym UK</p>
-      </div>
-      <div class="roster-grid">
-        <article class="roster-card">
-          <img src="../assets/coach-josh.jpg" alt="Joshua Lappin holding pads in the ring" loading="lazy">
-          <div class="roster-copy">
-            <h3>Joshua Lappin</h3>
-            <p class="roster-role">Founder, 15+ years coaching</p>
-            <p class="roster-bio">Competed in K1, Muay Thai, MMA, and Bare Knuckle after Judo at age 6.</p>
-          </div>
-        </article>
-        <article class="roster-card">
-          <img src="../assets/coach-scott.jpg" alt="Scott Saunders wearing Fairtex gloves" loading="lazy">
-          <div class="roster-copy">
-            <h3>Scott Saunders</h3>
-            <p class="roster-role">Coach, 30+ years Muay Thai</p>
-            <p class="roster-bio">Trained under Mick Murphy and Jesse Saunders, plus K1 with Matt Powell.</p>
-          </div>
-        </article>
-        <article class="roster-card">
-          <img src="../assets/coach-luca.jpg" alt="Luca Cipollone in Team Conflict ring shorts" loading="lazy">
-          <div class="roster-copy">
-            <h3>Luca Cipollone</h3>
-            <p class="roster-role">Fighter &amp; Coach, 10+ years</p>
-            <p class="roster-bio">Started at Conflict aged 12; coaches newcomers and active fighters.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
+      function syncPlayback() {
+        cinema.classList.toggle("is-paused", !mediaAllowed());
 
-  <section class="band" id="visit">
-    <div class="wrap bottom-split">
-      <div class="visit-panel">
-        <h2>Old Woking GU22 9JX</h2>
-        <p>11 Manor Way, Old Woking. 10 mins from Guildford, West Byfleet, and Knaphill; 20 to 25 mins from Walton.</p>
-        <div class="reel-cta-row">
-          <a class="btn btn-accent" href="https://www.google.com/maps/search/?api=1&query=Team%20Conflict%2C%20Woking&query_place_id=ChIJFeCK0MrZdUgRpTGxEyhvZmk" target="_blank" rel="noopener noreferrer">Google Maps</a>
-          <a class="btn btn-outline" href="https://app.revu.cloud/f-157544" target="_blank" rel="noopener noreferrer">Feedback</a>
-        </div>
-      </div>
+        panels.forEach((panel, index) => {
+          const isDisplayed = !mobile.matches || index === 0;
 
-      <div>
-        <details class="faq-item" open>
-          <summary>Do I need to book a class?<span>+</span></summary>
-          <p>No booking needed. Bring water and gym wear; we provide gloves and pads.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Do you offer free trials?<span>+</span></summary>
-          <p>No free trials; try before you buy on Pay As You Go.</p>
-        </details>
-        <details class="faq-item">
-          <summary>How do I book PT or Open Gym?<span>+</span></summary>
-          <p>Use the Wix Calendar or call Josh on 07867 770122.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-</main>
+          panel.querySelectorAll("video").forEach(video => {
+            const current = video.parentElement.classList.contains("is-visible");
 
-<footer class="reel-footer">
-  <div class="wrap reel-footer-inner">
-    <a class="brand-mark" href="#top" aria-label="Conflict Fitness back to top">
-      <img src="../assets/logo-light-ink.png" alt="Conflict Fitness">
-    </a>
-    <div class="footer-nav">
-      <a href="tel:+447867770122">07867 770122</a>
-      <a href="mailto:joshua@conflictfitness.com">joshua@conflictfitness.com</a>
-      <a href="https://www.instagram.com/teamconflictt/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a href="http://www.facebook.com/teamconflict1" target="_blank" rel="noopener noreferrer">Facebook</a>
-      <a href="https://www.conflictfitness.co.uk/reviews" target="_blank" rel="noopener noreferrer">Reviews</a>
-    </div>
-  </div>
-</footer>
+            if (current && isDisplayed && mediaAllowed()) {
+              video.muted = true;
+              video.defaultMuted = true;
+              video.playsInline = true;
 
-<script>
-const items = document.querySelectorAll('.reel-item');
-const stageVideo = document.getElementById('stageVideo');
-const stageImg = document.getElementById('stageImg');
-const stageTitle = document.getElementById('stageTitle');
-const stageDetail = document.getElementById('stageDetail');
-const stageToggle = document.getElementById('stageToggle');
-const primaryBtn = document.getElementById('reelPrimaryBtn');
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let userPaused = reduceMotion;
+              const attempt = video.play();
+              if (attempt) attempt.catch(() => {});
+            } else {
+              video.pause();
+            }
+          });
+        });
 
-function syncToggleUI() {
-  if (stageVideo.classList.contains('hidden-media')) {
-    stageToggle.style.display = 'none';
-    return;
-  }
-  stageToggle.style.display = '';
-  const paused = stageVideo.paused || userPaused;
-  stageToggle.textContent = paused ? 'Play video' : 'Pause video';
-  stageToggle.setAttribute('aria-pressed', String(paused));
-}
+        pauseButton.setAttribute("aria-pressed", String(paused));
+        pauseButton.querySelector("span").textContent = paused ? "Play reel" : "Pause reel";
+      }
 
-if (reduceMotion) {
-  stageVideo.pause();
-  stageVideo.removeAttribute('autoplay');
-}
-syncToggleUI();
+      function createLayer(item) {
+        const layer = document.createElement("div");
+        layer.className = "media-layer";
+        layer.style.setProperty("--position", item.position);
+        layer.dataset.source = item.src;
 
-stageToggle.addEventListener('click', () => {
-  if (stageVideo.paused) {
-    userPaused = false;
-    stageVideo.play().catch(() => {});
-  } else {
-    userPaused = true;
-    stageVideo.pause();
-  }
-  syncToggleUI();
-});
+        if (item.type === "video") {
+          const video = document.createElement("video");
+          video.muted = true;
+          video.defaultMuted = true;
+          video.loop = true;
+          video.playsInline = true;
+          video.preload = "metadata";
+          video.poster = item.poster;
+          video.tabIndex = -1;
+          video.setAttribute("muted", "");
+          video.setAttribute("playsinline", "");
+          video.src = item.src;
+          layer.append(video);
+        } else {
+          const image = document.createElement("img");
+          image.alt = "";
+          image.decoding = "async";
+          image.src = item.src;
+          layer.append(image);
+        }
 
-function selectItem(btn) {
-  items.forEach(i => i.setAttribute('aria-selected', String(i === btn)));
-  if (btn.dataset.mode === 'video') {
-    stageImg.classList.add('hidden-media');
-    stageVideo.classList.remove('hidden-media');
-    stageVideo.poster = btn.dataset.poster;
-    stageVideo.querySelector('source').src = btn.dataset.src;
-    stageVideo.load();
-    if (!userPaused) stageVideo.play().catch(() => {});
-  } else {
-    stageVideo.pause();
-    stageVideo.classList.add('hidden-media');
-    stageImg.classList.remove('hidden-media');
-    stageImg.src = btn.dataset.src;
-    stageImg.alt = btn.dataset.alt;
-  }
-  stageTitle.textContent = btn.dataset.name;
-  stageDetail.textContent = btn.dataset.detail;
-  primaryBtn.textContent = btn.dataset.ctaText;
-  primaryBtn.href = btn.dataset.ctaHref;
-  if (btn.dataset.ctaHref.startsWith('http')) {
-    primaryBtn.target = '_blank';
-    primaryBtn.rel = 'noopener noreferrer';
-  } else {
-    primaryBtn.removeAttribute('target');
-    primaryBtn.removeAttribute('rel');
-  }
-  syncToggleUI();
-}
+        return layer;
+      }
 
-items.forEach(btn => btn.addEventListener('click', () => selectItem(btn)));
-</script>
+      function discardLayer(layer) {
+        const video = layer.querySelector("video");
+
+        if (video) {
+          video.pause();
+          video.removeAttribute("src");
+          video.load();
+        }
+
+        layer.remove();
+      }
+
+      async function swapWall(index) {
+        const version = ++renderVersion;
+        const items = tracks[index].media;
+
+        const readiness = items.map((item, panelIndex) => {
+          if (mobile.matches && panelIndex !== 0) return Promise.resolve(true);
+          return preloadImage(item.poster || item.src);
+        });
+
+        await Promise.race([
+          Promise.all(readiness),
+          new Promise(resolve => window.setTimeout(resolve, 850))
+        ]);
+
+        if (version !== renderVersion) return;
+
+        panels.forEach((panel, panelIndex) => {
+          const item = items[panelIndex];
+          const current = panel.querySelector(".media-layer.is-visible");
+
+          if (current && current.dataset.source === item.src) return;
+
+          panel.querySelectorAll(".media-layer:not(.is-visible)").forEach(discardLayer);
+
+          const nextLayer = createLayer(item);
+          panel.append(nextLayer);
+
+          requestAnimationFrame(() => {
+            if (version !== renderVersion || !nextLayer.isConnected) {
+              discardLayer(nextLayer);
+              return;
+            }
+
+            nextLayer.classList.add("is-visible");
+
+            if (current) {
+              current.classList.remove("is-visible");
+
+              const oldVideo = current.querySelector("video");
+              if (oldVideo) oldVideo.pause();
+
+              window.setTimeout(() => {
+                if (!current.classList.contains("is-visible")) {
+                  discardLayer(current);
+                }
+              }, reducedMotion.matches ? 0 : 750);
+            }
+
+            syncPlayback();
+          });
+        });
+
+        warmTrack((index + 1) % tracks.length);
+      }
+
+      function updateProgress() {
+        progress.forEach((segment, index) => {
+          segment.classList.toggle("is-complete", index < active);
+          segment.classList.toggle("is-current", index === active);
+
+          if (index === active) {
+            segment.style.setProperty("--progress", String(Math.min(1, elapsed / duration)));
+          }
+        });
+      }
+
+      function selectTrack(index, options = {}) {
+        const next = (index + tracks.length) % tracks.length;
+        const changed = active !== next;
+        const track = tracks[next];
+
+        active = next;
+        elapsed = 0;
+        lastTime = performance.now();
+
+        trackButtons.forEach((button, position) => {
+          button.setAttribute("aria-pressed", String(position === active));
+        });
+
+        number.textContent = twoDigits(active + 1);
+        title.textContent = track.title;
+        detail.textContent = track.detail;
+        cta.querySelector("span").textContent = track.cta;
+        cta.setAttribute("href", track.href);
+
+        if (track.href.startsWith("https://")) {
+          cta.setAttribute("target", "_blank");
+          cta.setAttribute("rel", "noopener noreferrer");
+        } else {
+          cta.removeAttribute("target");
+          cta.removeAttribute("rel");
+        }
+
+        if (changed) {
+          copy.classList.remove("is-changing");
+          void copy.offsetWidth;
+          copy.classList.add("is-changing");
+          swapWall(active);
+        }
+
+        if (options.announce) {
+          announcement.textContent =
+            `Track ${active + 1} of ${tracks.length}. ${track.title}. ${track.detail}`;
+        }
+
+        updateProgress();
+      }
+
+      function setPaused(value) {
+        paused = value;
+        lastTime = performance.now();
+        syncPlayback();
+      }
+
+      function shouldAdvance() {
+        return mediaAllowed() &&
+          !hoveringTracks &&
+          !hoveringHud &&
+          !keyboardFocus;
+      }
+
+      function tick(time) {
+        const delta = Math.min(100, Math.max(0, time - lastTime));
+        lastTime = time;
+
+        if (shouldAdvance()) {
+          elapsed += delta;
+
+          if (elapsed >= duration) {
+            selectTrack(active + 1);
+          } else {
+            progress[active].style.setProperty("--progress", String(elapsed / duration));
+          }
+        }
+
+        currentFrame = requestAnimationFrame(tick);
+      }
+
+      panels.forEach((panel, index) => {
+        const layer = panel.querySelector(".media-layer");
+        layer.dataset.source = tracks[0].media[index].src;
+      });
+
+      trackButtons.forEach((button, index) => {
+        button.addEventListener("pointerenter", event => {
+          if (hoverCapable.matches && event.pointerType !== "touch") {
+            hoveringTracks = true;
+
+            if (index !== active) selectTrack(index);
+          }
+        });
+
+        button.addEventListener("click", () => {
+          selectTrack(index, { announce: true });
+        });
+
+        button.addEventListener("focus", () => {
+          if (keyboardMode) {
+            keyboardFocus = true;
+            selectTrack(index, { announce: true });
+          }
+        });
+
+        button.addEventListener("keydown", event => {
+          let destination;
+
+          switch (event.key) {
+            case "ArrowDown":
+            case "ArrowRight":
+              destination = (index + 1) % tracks.length;
+              break;
+            case "ArrowUp":
+            case "ArrowLeft":
+              destination = (index - 1 + tracks.length) % tracks.length;
+              break;
+            case "Home":
+              destination = 0;
+              break;
+            case "End":
+              destination = tracks.length - 1;
+              break;
+            default:
+              return;
+          }
+
+          event.preventDefault();
+          keyboardMode = true;
+          trackButtons[destination].focus({ preventScroll: true });
+        });
+      });
+
+      trackIndex.addEventListener("pointerleave", () => {
+        hoveringTracks = false;
+      });
+
+      hud.addEventListener("pointerenter", event => {
+        if (hoverCapable.matches && event.pointerType !== "touch") {
+          hoveringHud = true;
+        }
+      });
+
+      hud.addEventListener("pointerleave", () => {
+        hoveringHud = false;
+      });
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Tab" || event.key.startsWith("Arrow")) {
+          keyboardMode = true;
+        }
+      }, true);
+
+      document.addEventListener("pointerdown", () => {
+        keyboardMode = false;
+        keyboardFocus = false;
+      }, true);
+
+      cinema.addEventListener("focusin", event => {
+        if (keyboardMode && (trackIndex.contains(event.target) || hud.contains(event.target))) {
+          keyboardFocus = true;
+        }
+      });
+
+      cinema.addEventListener("focusout", event => {
+        if (!trackIndex.contains(event.relatedTarget) && !hud.contains(event.relatedTarget)) {
+          keyboardFocus = false;
+        }
+      });
+
+      document.getElementById("previousTrack").addEventListener("click", () => {
+        selectTrack(active - 1, { announce: true });
+      });
+
+      document.getElementById("nextTrack").addEventListener("click", () => {
+        selectTrack(active + 1, { announce: true });
+      });
+
+      pauseButton.addEventListener("click", () => {
+        setPaused(!paused);
+      });
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(entries => {
+          inView = entries[0].isIntersecting;
+          lastTime = performance.now();
+          syncPlayback();
+        }, { threshold: .05 });
+
+        observer.observe(cinema);
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        lastTime = performance.now();
+        syncPlayback();
+
+        if (document.hidden) {
+          cancelAnimationFrame(currentFrame);
+        } else {
+          cancelAnimationFrame(currentFrame);
+          currentFrame = requestAnimationFrame(tick);
+        }
+      });
+
+      reducedMotion.addEventListener("change", event => {
+        if (event.matches) setPaused(true);
+      });
+
+      mobile.addEventListener("change", () => {
+        syncPlayback();
+        warmTrack((active + 1) % tracks.length);
+      });
+
+      function measureDrawer() {
+        const height = Math.ceil(drawer.getBoundingClientRect().height);
+        root.style.setProperty("--drawer-h", `${height}px`);
+      }
+
+      function showDrawer() {
+        if (menuOpen) return;
+
+        window.clearTimeout(closingTimer);
+        menuOpen = true;
+        measureDrawer();
+
+        drawer.inert = false;
+        drawer.setAttribute("aria-hidden", "false");
+        openMenu.setAttribute("aria-expanded", "true");
+        root.classList.add("menu-open");
+
+        closeMenu.focus({ preventScroll: true });
+        page.inert = true;
+        syncPlayback();
+      }
+
+      function hideDrawer(restoreFocus = true) {
+        if (!menuOpen) return;
+
+        menuOpen = false;
+        page.inert = false;
+        openMenu.setAttribute("aria-expanded", "false");
+        root.classList.remove("menu-open");
+
+        if (restoreFocus) {
+          openMenu.focus({ preventScroll: true });
+        } else if (drawer.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
+
+        drawer.inert = true;
+        drawer.setAttribute("aria-hidden", "true");
+        lastTime = performance.now();
+        syncPlayback();
+      }
+
+      openMenu.addEventListener("click", showDrawer);
+      closeMenu.addEventListener("click", () => hideDrawer());
+      drawerShade.addEventListener("click", () => hideDrawer());
+
+      drawer.addEventListener("click", event => {
+        const link = event.target.closest("a");
+        if (!link) return;
+
+        const href = link.getAttribute("href");
+        const selectedTrack = link.dataset.selectTrack;
+
+        if (selectedTrack !== undefined) {
+          selectTrack(Number(selectedTrack), { announce: true });
+        }
+
+        if (href.startsWith("#")) {
+          event.preventDefault();
+          const destination = document.getElementById(href.slice(1));
+          hideDrawer(false);
+
+          window.clearTimeout(closingTimer);
+          closingTimer = window.setTimeout(() => {
+            if (!destination || menuOpen) return;
+
+            destination.scrollIntoView({
+              behavior: reducedMotion.matches ? "instant" : "smooth",
+              block: "start"
+            });
+
+            if (history.pushState) {
+              try {
+                history.pushState(null, "", href);
+              } catch (error) {
+                location.hash = href;
+              }
+            }
+
+            if (selectedTrack !== undefined) {
+              trackButtons[Number(selectedTrack)].focus({ preventScroll: true });
+            } else {
+              destination.setAttribute("tabindex", "-1");
+              destination.focus({ preventScroll: true });
+              destination.addEventListener("blur", () => {
+                destination.removeAttribute("tabindex");
+              }, { once: true });
+            }
+          }, reducedMotion.matches ? 0 : 730);
+        } else {
+          hideDrawer();
+        }
+      });
+
+      document.addEventListener("keydown", event => {
+        if (!menuOpen) return;
+
+        if (event.key === "Escape") {
+          event.preventDefault();
+          hideDrawer();
+          return;
+        }
+
+        if (event.key === "Tab") {
+          const focusable = [...drawer.querySelectorAll("a[href], button:not([disabled])")];
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      if ("ResizeObserver" in window) {
+        const drawerObserver = new ResizeObserver(measureDrawer);
+        drawerObserver.observe(drawer);
+      } else {
+        window.addEventListener("resize", measureDrawer);
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(measureDrawer);
+      }
+
+      const londonDay = new Intl.DateTimeFormat("en-GB", {
+        weekday: "long",
+        timeZone: "Europe/London"
+      }).format(new Date());
+
+      document.querySelectorAll("[data-day]").forEach(day => {
+        if (day.dataset.day === londonDay) {
+          day.classList.add("is-today");
+          day.querySelector("h3").setAttribute("aria-label", `${londonDay}, today`);
+        }
+      });
+
+      measureDrawer();
+      updateProgress();
+      syncPlayback();
+      warmTrack(1);
+      currentFrame = requestAnimationFrame(tick);
+    })();
+  </script>
 </body>
 </html>
