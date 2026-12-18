@@ -812,7 +812,7 @@
 
     .ledger-row {
       display: grid;
-      grid-template-columns: 1.2fr 1fr auto;
+      grid-template-columns: 1.2fr 1fr auto auto;
       gap: var(--space-6);
       align-items: center;
       padding-block: clamp(var(--space-6), 2.7vw, 44px);
@@ -843,6 +843,17 @@
       font-family: var(--font-body);
       font-size: 16px;
       color: var(--color-muted);
+    }
+
+    .ledger-action {
+      justify-self: end;
+    }
+
+    .ledger-buy {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-ink);
+      white-space: nowrap;
     }
 
     .best-value {
@@ -1509,7 +1520,14 @@
 
       .ledger-price {
         grid-column: 2;
-        grid-row: 1 / span 2;
+        grid-row: 1;
+        justify-self: end;
+      }
+
+      .ledger-action {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: end;
       }
 
       .coach {
@@ -2239,49 +2257,133 @@
               Open Gym &amp; unlimited classes
             </dd>
             <dd class="ledger-price">£90<small>/mo</small></dd>
+            <dd class="ledger-action">
+              <a
+                class="text-link ledger-buy"
+                href="https://team-conflict-limited.odoo.com/form?product=adults-unlimited"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Select Adults Unlimited"
+              >
+                Select
+                <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+              </a>
+            </dd>
           </div>
 
           <div class="ledger-row">
             <dt>Adults Moderate</dt>
             <dd class="ledger-detail">3 classes per week</dd>
             <dd class="ledger-price">£80<small>/mo</small></dd>
+            <dd class="ledger-action">
+              <a
+                class="text-link ledger-buy"
+                href="https://team-conflict-limited.odoo.com/form?product=adults-3-classes"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Select Adults Moderate"
+              >
+                Select
+                <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+              </a>
+            </dd>
           </div>
 
           <div class="ledger-row">
             <dt>Adults Basic</dt>
             <dd class="ledger-detail">2 classes per week</dd>
             <dd class="ledger-price">£60<small>/mo</small></dd>
+            <dd class="ledger-action">
+              <a
+                class="text-link ledger-buy"
+                href="https://team-conflict-limited.odoo.com/form?product=adults-2-classes"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Select Adults Basic"
+              >
+                Select
+                <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+              </a>
+            </dd>
           </div>
 
           <div class="ledger-row" id="kids-pt" tabindex="-1">
             <dt>Kids Monthly</dt>
             <dd class="ledger-detail">Under 18</dd>
             <dd class="ledger-price">£60<small>/mo</small></dd>
+            <dd class="ledger-action">
+              <a
+                class="text-link ledger-buy"
+                href="https://team-conflict-limited.odoo.com/form?product=kids-pcm"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Select Kids Monthly"
+              >
+                Select
+                <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+              </a>
+            </dd>
           </div>
 
           <div class="ledger-row">
             <dt>Adults PAYG</dt>
             <dd class="ledger-detail">Card drop-in, 7 days</dd>
             <dd class="ledger-price">£12</dd>
+            <dd class="ledger-action">
+              <a
+                class="text-link ledger-buy"
+                href="https://team-conflict-limited.odoo.com/form?product=adult-payg-woking"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Select Adults PAYG"
+              >
+                Select
+                <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+              </a>
+            </dd>
           </div>
 
           <div class="ledger-row">
             <dt>Kids PAYG</dt>
             <dd class="ledger-detail"></dd>
             <dd class="ledger-price">£10</dd>
+            <dd class="ledger-action">
+              <a
+                class="text-link ledger-buy"
+                href="https://team-conflict-limited.odoo.com/form?product=kids-payg-woking"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Select Kids PAYG"
+              >
+                Select
+                <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+              </a>
+            </dd>
           </div>
 
           <div class="ledger-row">
             <dt>1-Hour PT</dt>
             <dd class="ledger-detail"></dd>
-            <dd class="ledger-price">£45</dd>
+            <dd class="ledger-price">£60</dd>
+            <dd class="ledger-action">
+              <a
+                class="text-link ledger-buy"
+                href="https://team-conflict-limited.odoo.com/form?product=pts-woking"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Select 1-Hour PT"
+              >
+                Select
+                <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+              </a>
+            </dd>
           </div>
         </dl>
 
         <div class="pricing-actions">
           <a
             class="btn btn-red"
-            href="https://www.conflictfitness.co.uk/memberships"
+            href="https://team-conflict-limited.odoo.com/services"
             target="_blank"
             rel="noopener noreferrer"
           >
