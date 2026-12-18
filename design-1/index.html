@@ -1273,13 +1273,49 @@
   pointer-events: none;
 }
 
+#arcadeIntro .arcade-pad {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+}
+
+#arcadeIntro .arcade-pad-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+#arcadeIntro .pad-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+#arcadeIntro .pad-btn:active,
+#arcadeIntro .pad-btn.is-pressed {
+  transform: translateY(2px);
+  border-color: var(--color-ink);
+}
+
 #arcadeIntro .arcade-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: var(--space-3);
-  padding-top: var(--space-4);
+  padding-top: var(--space-3);
 }
 
 #arcadeIntro .arcade-controls .btn {
@@ -1336,6 +1372,23 @@
 
   #arcadeIntro .arcade-location {
     max-width: 96px;
+    font-size: 12px;
+  }
+
+  #arcadeIntro .arcade-pad {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+  }
+
+  #arcadeIntro .arcade-pad-group {
+    width: 100%;
+  }
+
+  #arcadeIntro .pad-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: var(--space-2);
     font-size: 12px;
   }
 
@@ -1978,23 +2031,36 @@
         width="240"
         height="135"
         role="img"
-        aria-label="A pixel-art Muay Thai exhibition between Joshua and Luca in the Team Conflict training ring."
+        aria-label="Playable 16-bit Muay Thai 30-second fight featuring Joshua against Luca or Scott inside the Team Conflict gym."
       >
-        Joshua and Luca spar in the Team Conflict ring.
+        Joshua spars Luca or Scott in the Team Conflict gym.
       </canvas>
+    </div>
+
+    <div class="arcade-pad" role="group" aria-label="Fight controls">
+      <div class="arcade-pad-group">
+        <button type="button" id="padLeft" class="btn btn-ghost pad-btn" aria-label="Move back">Back</button>
+        <button type="button" id="padRight" class="btn btn-ghost pad-btn" aria-label="Move forward">Fwd</button>
+        <button type="button" id="padBlock" class="btn btn-ghost pad-btn">Block</button>
+      </div>
+      <div class="arcade-pad-group">
+        <button type="button" id="padPunch" class="btn btn-ghost pad-btn">Punch</button>
+        <button type="button" id="padKick" class="btn btn-ghost pad-btn">Kick</button>
+        <button type="button" id="padSpecial" class="btn btn-red pad-btn">Special</button>
+      </div>
     </div>
 
     <div class="arcade-controls">
       <button type="button" id="enterGymBtn" class="btn btn-red">
         Enter the gym
       </button>
-      <button type="button" id="comboBtn" class="btn btn-ghost">
-        Throw combo
+      <button type="button" id="restartFightBtn" class="btn btn-ghost">
+        Rematch
       </button>
     </div>
 
     <p class="arcade-hint" id="arcadeHint">
-      All levels, Kids 7 to 12, and 1-on-1 PT. Press Enter or Escape to enter.
+      Move A/D or Arrows, Block S, Punch J, Kick K, Special L or Space, Esc to exit.
     </p>
   </div>
 </div>
@@ -2773,9 +2839,15 @@
     const curtain = document.getElementById("arcadeIntro");
     const canvas = document.getElementById("arcadeCanvas");
     const enterButton = document.getElementById("enterGymBtn");
-    const comboButton = document.getElementById("comboBtn");
+    const restartButton = document.getElementById("restartFightBtn");
+    const padLeft = document.getElementById("padLeft");
+    const padRight = document.getElementById("padRight");
+    const padBlock = document.getElementById("padBlock");
+    const padPunch = document.getElementById("padPunch");
+    const padKick = document.getElementById("padKick");
+    const padSpecial = document.getElementById("padSpecial");
 
-    if (!curtain || !canvas || !enterButton || !comboButton) return;
+    if (!curtain || !canvas || !enterButton || !restartButton) return;
 
     const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) return;
@@ -2786,7 +2858,13 @@
 
     const W = 240;
     const H = 135;
-    const STEP = 1000 / 16;
+    const FPS = 20;
+    const STEP = 1000 / FPS;
+    const COUNTDOWN_TICKS = 48;
+    const FIGHT_TICKS = 30 * FPS;
+    const KO_TICKS = 24;
+    const SPECIAL_COST = 60;
+
     const round = Math.round;
     const clamp = (n, a = 0, b = 1) => Math.max(a, Math.min(b, n));
     const mix = (a, b, t) => round(a + (b - a) * t);
@@ -2882,55 +2960,83 @@
       X: [17, 17, 10, 4, 10, 17, 17],
       Y: [17, 17, 10, 4, 4, 4, 4],
       Z: [31, 1, 2, 4, 8, 16, 31],
-      1: [4, 12, 4, 4, 4, 4, 14],
+      "0": [14, 17, 19, 21, 25, 17, 14],
+      "1": [4, 12, 4, 4, 4, 4, 14],
+      "2": [14, 17, 1, 6, 8, 16, 31],
+      "3": [14, 17, 1, 6, 1, 17, 14],
+      "4": [2, 6, 10, 18, 31, 2, 2],
+      "5": [31, 16, 30, 1, 1, 17, 14],
+      "6": [14, 16, 30, 17, 17, 17, 14],
+      "7": [31, 1, 2, 4, 8, 8, 8],
+      "8": [14, 17, 17, 14, 17, 17, 14],
+      "9": [14, 17, 17, 15, 1, 2, 12],
+      "!": [4, 4, 4, 4, 4, 0, 4],
+      ".": [0, 0, 0, 0, 0, 0, 4],
+      "?": [14, 17, 1, 2, 4, 0, 4],
+      "-": [0, 0, 0, 14, 0, 0, 0],
+      ":": [0, 4, 0, 0, 0, 4, 0],
       " ": [0, 0, 0, 0, 0, 0, 0]
     };
 
-    function pixelText(value, x, y, color, align = "left") {
-      const width = value.length * 6 - 1;
+    function pixelText(value, x, y, color, align = "left", scale = 1) {
+      const upper = String(value).toUpperCase();
+      const width = (upper.length * 6 - 1) * scale;
 
       if (align === "center") x -= Math.floor(width / 2);
       if (align === "right") x -= width;
 
-      for (let i = 0; i < value.length; i++) {
-        const glyph = glyphs[value[i]] || glyphs[" "];
+      for (let i = 0; i < upper.length; i++) {
+        const glyph = glyphs[upper[i]] || glyphs[" "];
 
         for (let row = 0; row < 7; row++) {
           for (let col = 0; col < 5; col++) {
             if (glyph[row] & (16 >> col)) {
-              rect(x + i * 6 + col, y + row, 1, 1, color);
+              rect(x + (i * 6 + col) * scale, y + row * scale, scale, scale, color);
             }
           }
         }
       }
     }
 
+    function shadowText(value, x, y, color, align = "center", scale = 1) {
+      pixelText(value, x + scale, y + scale, "#110e17", align, scale);
+      pixelText(value, x, y, color, align, scale);
+    }
+
     const ink = "#130f19";
     const ivory = "#fff2d9";
 
     const joshua = {
+      name: "JOSHUA",
       K: ink,
-      H: "#251a20",
-      B: "#392225",
-      b: "#5a3431",
-      S: "#854432",
-      M: "#bc6c46",
-      L: "#e69a62",
-      A: "#ffc185",
-      T: "#423336",
-      t: "#674339",
+      H: "#221d20",
+      B: "#2d2628",
+      b: "#483d3f",
+      u: "#8c6b5e",
+      E: "#63c9ec",
+      S: "#b27d65",
+      M: "#dca78b",
+      L: "#f3cab0",
+      A: "#ffe5d2",
+      T: "#354954",
+      U: "#5d7480",
+      t: "#a64c3e",
       D: "#740f2d",
       G: "#ce173b",
       g: "#ff4251",
       h: "#ff9a87",
-      W: "#ffe9d2",
-      X: "#211b2a",
-      Y: "#39303d",
-      Z: "#554451",
-      R: "#e42342"
+      W: "#f5efe6",
+      X: "#17161e",
+      Y: "#272630",
+      Z: "#42404d",
+      R: "#c8233f",
+      barBase: "#da2046",
+      barBright: "#ff5263",
+      barShade: "#8e1636"
     };
 
     const luca = {
+      name: "LUCA",
       K: ink,
       H: "#171722",
       B: "#292433",
@@ -2949,24 +3055,53 @@
       X: "#a993a0",
       Y: "#e6d7cf",
       Z: "#fff5df",
-      R: "#dc2041"
+      R: "#dc2041",
+      barBase: "#359bc4",
+      barBright: "#87e3f6",
+      barShade: "#216581"
+    };
+
+    const scott = {
+      name: "SCOTT",
+      K: ink,
+      H: "#2f2a2d",
+      B: "#3e373a",
+      b: "#5c565b",
+      S: "#b47f69",
+      M: "#dfac92",
+      L: "#f4ccb4",
+      A: "#ffe5d2",
+      T: "#252630",
+      t: "#3d3f4d",
+      D: "#191920",
+      G: "#2c2e39",
+      g: "#525566",
+      h: "#b8becd",
+      W: "#f5efe6",
+      X: "#193a78",
+      Y: "#2857b0",
+      Z: "#6896e3",
+      R: "#d6dbe5",
+      barBase: "#3570cc",
+      barBright: "#87b5ff",
+      barShade: "#1d417d"
     };
 
     const joshHead = [
-      "....KKKKKK....",
-      "..KKHHHHHHKK..",
-      ".KHHbbbbHHHHK.",
-      ".KHHHHHHHHHHK.",
-      "KHHHHSMLLLLMK.",
-      "KHHHSMMLLAALK.",
-      "KHHMSMMLLLLMK.",
-      "KHHMSMMKHHHKK.",
-      ".KSMMSMLLKLLK.",
-      ".KSMBSMMLLLLMK",
-      "..KBBBMMLLSSK.",
-      "..KBBBBBHHHBK.",
-      "...KBBBMLLLBK.",
-      "...KBBBBbbBBK.",
+      "...KKKK.KKK...",
+      "..KHHHbHHHHK..",
+      ".KHHbHHHHHHbK.",
+      ".KHHHHHHHbbHK.",
+      "KHHHbbHHMLLMK.",
+      "KHHSSSMMLLAMK.",
+      "KHSMSMMLLLLMK.",
+      ".KSMMMLLKHHKK.",
+      ".KSMSMLLEKLLK.",
+      ".KSBSMMMLLLLMK",
+      "..KBuMMMLuBuK.",
+      "..KBBBMMBBBBK.",
+      "...KBBBuSSBBK.",
+      "...KBBBBBBBBK.",
       "....KBBBBBBK..",
       ".....KKKKKK..."
     ];
@@ -2987,6 +3122,25 @@
       "...KSMMMLSSMK.",
       "...KSSMMMLLMK.",
       "....KSSMMMMK..",
+      ".....KKKKKK..."
+    ];
+
+    const scottHead = [
+      "....KKKKKK....",
+      "..KKHHbbHHKK..",
+      ".KHHbHHHHHHHK.",
+      ".KHHHHbHHHHbK.",
+      "KHHbSSMMLLMLK.",
+      "KHSSSMMLLALMK.",
+      "KSSMMMLMLLLLK.",
+      ".KSMMMLLKHHKK.",
+      ".KSMMMLLSKLLK.",
+      ".KSSMMMMLLLLMK",
+      "..KSSMMMLMMSK.",
+      "..KSSMMMMSSSK.",
+      "...KSSMMSSSK..",
+      "...KSSMMMMMK..",
+      "....KSSSSSK...",
       ".....KKKKKK..."
     ];
 
@@ -3059,14 +3213,73 @@
       "...KKKKKKKKKKKK..."
     ];
 
+    const scottTorso = [
+      "......KSMMLK......",
+      "....KKSTTTTSKK....",
+      "..KKTTTTttTTTTKK..",
+      ".KTTTTTtTTtTTTTTK.",
+      "KTTTTTTtTTtTTTTTTK",
+      "KTTTTTttttttTTTTTK",
+      "KTTTtTTTTTTTWTTTTK",
+      ".KTTtTTTTTTTTtTTK.",
+      ".KTTtTTTTTTTTtTTK.",
+      "..KTtTTTTTTTTtTK..",
+      "..KTtTTTTTTTTtTK..",
+      "...KTTTTTTTTTTK...",
+      "...KTtTTTTTTtTK...",
+      "...KTTTTTTTTTTK...",
+      "...KTTTTTTTTTTK...",
+      "...KTtTTTTTTtTK...",
+      "...KTTTTTTTTTTK...",
+      "...KTTTTTTTTTTK...",
+      "...KTTTTTTTTTTK...",
+      "...KTTTTTTTTTTK...",
+      "...KTTTTTTTTTTK...",
+      "...KTTTTTTTTTTK...",
+      "...KKKKKKKKKKKK..."
+    ];
+
+    const scottBackTorso = [
+      "......KSMMLK......",
+      "....KKSTTTTSKK....",
+      "..KKTTTTttTTTTKK..",
+      ".KTTTTTtTTtTTTTTK.",
+      "KTTTTTTtTTtTTTTTTK",
+      "KTTTTTttttttTTTTTK",
+      "KTTTtTTTTTTTTtTTTK",
+      ".KTTtTTTTTTTTtTTK.",
+      ".KTTtTTTTTTTTtTTK.",
+      "..KTtTTTTTTTTtTK..",
+      "..KTtTTTTTTTTtTK..",
+      "...KTTTTTTTTTTK...",
+      "...KTTTTTTTTTTK...",
+      "...KTTTTTTTTTTK...",
+      "...KTTTTTTTTTTK...",
+      "...KTTTTTTTTTTK...",
+      "...KTTTTTTTTTTK...",
+      "...KTTTTTTTTTTK...",
+      "...KTTTTTTTTTTK...",
+      "...KTTTTTTTTTTK...",
+      "...KTTTTTTTTTTK...",
+      "...KTTTTTTTTTTK...",
+      "...KKKKKKKKKKKK..."
+    ];
+
     const chestInk = [
-      "..TT.T....",
-      ".TtT.TT.T.",
-      "TT.TTT.TT.",
-      ".Tt.T.TT..",
-      "..TT.T.T..",
-      "...TtT....",
-      "....T....."
+      "..TU.TU..UTU..",
+      ".TUTtUTU.TUUT.",
+      ".TTUUTTTtTTUT.",
+      ".TTUTTTUUTUT..",
+      ".TTU.TT.TU.U..",
+      "TTU...........",
+      "TTT...........",
+      "UtT...........",
+      ".TTU..........",
+      ".T.T..........",
+      "TTUT..........",
+      ".T.T..........",
+      ".TTU..........",
+      "..TT.........."
     ];
 
     const shorts = [
@@ -3100,6 +3313,24 @@
       "...KKKKK..."
     ];
 
+    const joshChampHead = [
+      "...KKKK.KKKK...",
+      "..KHHHbHHHHHK..",
+      ".KHHbHHHHHHbHK.",
+      ".KHHHHHHHHHHHK.",
+      "KHHSMMLLLLMMHHK",
+      "KHSMMLLALLLMMSK",
+      "KSMMMLLLLLLMMMK",
+      ".KKHKKMLLMKHKK.",
+      ".KSKEKLLLLKEKMK",
+      ".KSBSMMLLMMBSMK",
+      "..KBBBBMMBBBBK.",
+      "..KBBWWWWWWBBK.",
+      "...KBBBuuBBBK..",
+      "....KBBBBBBK...",
+      ".....KKKKKK...."
+    ];
+
     const stage = document.createElement("canvas");
     stage.width = W;
     stage.height = H;
@@ -3108,185 +3339,171 @@
       pen = stage.getContext("2d", { alpha: false });
       pen.imageSmoothingEnabled = false;
 
-      rect(0, 0, W, H, "#17141e");
-      rect(0, 22, W, 75, "#25222c");
+      // Matte dark charcoal gym wall
+      rect(0, 0, W, H, "#121117");
+      rect(0, 22, W, 38, "#16151c");
+      rect(32, 22, 176, 38, "#1a1921");
 
-      let seed = 731;
+      // Subtle vertical wall seams
+      for (const x of [12, 54, 120, 186, 228]) {
+        rect(x, 22, 1, 36, "#111016");
+      }
 
-      function random() {
+      // Overhead wooden climbing pegboard (matches real Team Conflict gym photo)
+      rect(68, 23, 104, 7, "#3b2d21");
+      rect(69, 24, 102, 5, "#604934");
+      rect(69, 24, 102, 1, "#7a5e44");
+      for (let x = 74; x <= 166; x += 10) {
+        rect(x, 25, 2, 1, "#221812");
+        rect(x + 4, 27, 2, 1, "#221812");
+      }
+
+      // Subtle downward ceiling light cones
+      for (const cx of [52, 120, 188]) {
+        for (let y = 0; y < 56; y++) {
+          const spread = 18 + Math.floor(y * 0.6);
+          pen.globalAlpha = 0.055 * (1 - y / 58);
+          rect(cx - spread, 34 + y, spread * 2, 1, "#f2f6ff");
+        }
+        pen.globalAlpha = 1;
+      }
+
+      // Wide suspended white honeycomb LED ceiling grid
+      const hexCenters = [28, 56, 84, 112, 140, 168, 196, 212];
+      for (const hx of hexCenters) {
+        line(hx, 22, hx, 26, 1, "#2e313b");
+      }
+      const drawHex = (cx, cy, rw, rh) => {
+        const pts = [
+          [cx - rw, cy],
+          [cx - rw / 2, cy - rh],
+          [cx + rw / 2, cy - rh],
+          [cx + rw, cy],
+          [cx + rw / 2, cy + rh],
+          [cx - rw / 2, cy + rh]
+        ];
+        for (let i = 0; i < 6; i++) {
+          const a = pts[i];
+          const b = pts[(i + 1) % 6];
+          line(a[0], a[1], b[0], b[1], 3, "#5a6575");
+        }
+        for (let i = 0; i < 6; i++) {
+          const a = pts[i];
+          const b = pts[(i + 1) % 6];
+          line(a[0], a[1], b[0], b[1], 1, "#f0f5fa");
+        }
+      };
+      for (let i = 0; i < 6; i++) {
+        drawHex(36 + i * 33, 29, 15, 4);
+      }
+      for (let i = 0; i < 5; i++) {
+        drawHex(52 + i * 33, 33, 15, 3);
+      }
+
+      // Huge distressed stencil TEAM CONFLICT wall banner
+      rect(0, 39, W, 18, "#15141a");
+      pixelText("TEAM", 46, 41, "#f0eae2", "left", 2);
+      pixelText("CONFLICT", 99, 41, "#dc243a", "left", 2);
+      // Intentional matte stencil-cut texture lines
+      let seed = 409;
+      const rand = () => {
         seed = (seed * 16807) % 2147483647;
         return seed / 2147483647;
+      };
+      for (let i = 0; i < 38; i++) {
+        const sx = 46 + Math.floor(rand() * 147);
+        const sy = 41 + Math.floor(rand() * 14);
+        rect(sx, sy, 1 + Math.floor(rand() * 2), 1, "#15141a");
       }
+      rect(0, 57, W, 1, "#2f313c");
 
-      for (let y = 26; y < 96; y += 5) {
-        for (let x = -8; x < W; x += 13) {
-          const shade = random();
-
-          rect(
-            x + (y % 2 ? 6 : 0),
-            y,
-            12,
-            4,
-            shade > 0.72 ? "#302a34" : shade > 0.4 ? "#2b2731" : "#28242e"
-          );
+      // Full-width gym mirror strip + faint international flags
+      rect(0, 58, W, 32, "#1c1e26");
+      // Subtle reflected flag bands behind dim glass
+      const flagBands = [
+        { x: 24, colors: ["#5c222a", "#6e6870", "#222e4f", "#6e6870", "#5c222a"] },
+        { x: 64, colors: ["#666168", "#666168", "#64242b", "#666168", "#666168"] },
+        { x: 158, colors: ["#28344f", "#68626b", "#5c232b", "#68626b", "#28344f"] },
+        { x: 192, colors: ["#244737", "#69646b", "#5c2229", "#69646b", "#244737"] }
+      ];
+      for (const flag of flagBands) {
+        for (let k = 0; k < flag.colors.length; k++) {
+          rect(flag.x + k * 4, 60, 4, 15, flag.colors[k]);
         }
       }
+      // Subtle mirror glass reflection sweep
+      for (let y = 58; y < 89; y++) {
+        pen.globalAlpha = 0.28;
+        rect(0, y, W, 1, "#161820");
+      }
+      pen.globalAlpha = 1;
+      for (const x of [36, 86, 154, 204]) {
+        rect(x, 58, 1, 31, "#2a2d37");
+      }
+      // Faint equipment silhouettes along mirror base
+      for (let x = 44; x < 198; x += 14) {
+        rect(x, 82, 8, 7, "#15161e");
+        rect(x + 2, 84, 4, 2, "#2a2b35");
+      }
+      // Mirror top/bottom frame
+      rect(0, 89, W, 2, "#121117");
 
-      for (const x of [4, 43, 88, 150, 195, 234]) {
-        rect(x, 22, 4, 74, "#171620");
-        rect(x + 1, 22, 1, 74, "#403642");
+      // Heavy punch bags hanging on left and right edges
+      for (const x of [14, 224]) {
+        line(x, 57, x, 61, 1, "#0d0c12");
+        rect(x - 6, 61, 13, 27, "#111017");
+        rect(x - 5, 62, 11, 25, "#2b2833");
+        rect(x - 4, 63, 2, 23, "#443d4b");
+        rect(x - 5, 68, 11, 4, "#8a2234");
+        rect(x - 5, 81, 11, 2, "#1a1822");
       }
 
-      for (const x of [17, 178]) {
-        rect(x, 39, 45, 29, "#15151f");
-        rect(x + 2, 41, 41, 25, "#3c3842");
-
-        for (let i = 0; i < 4; i++) {
-          for (let j = 0; j < 2; j++) {
-            rect(
-              x + 3 + i * 10,
-              42 + j * 12,
-              9,
-              10,
-              random() > 0.5 ? "#464451" : "#393b49"
-            );
-          }
+      // Iconic hot-pink & black interlocking jigsaw gym mats
+      rect(0, 91, W, 32, "#9e3760");
+      const matRows = [
+        { top: 91, h: 5, tw: 24, shade: "#a83c66" },
+        { top: 96, h: 7, tw: 30, shade: "#b64672" },
+        { top: 103, h: 9, tw: 38, shade: "#c04d79" },
+        { top: 112, h: 11, tw: 48, shade: "#c85481" }
+      ];
+      for (let r = 0; r < matRows.length; r++) {
+        const mr = matRows[r];
+        for (let x = -mr.tw; x < W; x += mr.tw) {
+          const colShade = rand() > 0.5 ? mr.shade : "#af416c";
+          rect(x + (r % 2 ? 6 : 0), mr.top, mr.tw - 1, mr.h - 1, colShade);
         }
-
-        rect(x + 1, 65, 43, 2, "#211d29");
+        rect(0, mr.top + mr.h - 1, W, 1, "#7e294a");
       }
-
-      rect(0, 22, W, 3, "#0f111b");
-
-      for (let x = 0; x < W; x += 32) {
-        line(x, 24, x + 16, 35, 2, "#15141e");
-        line(x + 16, 35, x + 32, 24, 2, "#15141e");
+      // Perspective mat seams
+      for (let x = -80; x < 340; x += 48) {
+        line(120 + (x - 120) * 0.52, 91, x, 122, 1, "#7d2849");
       }
+      // Subtle matte-black inlaid mat tiles matching real gym layout
+      rect(24, 96, 34, 6, "#1f1b24");
+      rect(25, 97, 32, 1, "#2f2936");
+      rect(182, 96, 34, 6, "#1f1b24");
+      rect(183, 97, 32, 1, "#2f2936");
+      rect(0, 113, 46, 10, "#1c1821");
+      rect(1, 114, 44, 1, "#2e2835");
+      rect(194, 113, 46, 10, "#1c1821");
+      rect(195, 114, 44, 1, "#2e2835");
 
-      rect(0, 34, W, 2, "#15141e");
-
-      for (const x of [40, 120, 200]) {
-        for (let y = 0; y < 61; y++) {
-          const spread = 10 + Math.floor(y * 0.56);
-          pen.globalAlpha = 0.12 * (1 - y / 67);
-          rect(x - spread, 32 + y, spread * 2, 1, "#ffe9bf");
-        }
-
-        pen.globalAlpha = 1;
-
-        const edges = [
-          [-14, 27, -8, 23],
-          [-8, 23, 8, 23],
-          [8, 23, 14, 27],
-          [14, 27, 8, 32],
-          [8, 32, -8, 32],
-          [-8, 32, -14, 27]
-        ];
-
-        for (const [x1, y1, x2, y2] of edges) {
-          line(x + x1, y1, x + x2, y2, 3, "#766b64");
-        }
-
-        for (const [x1, y1, x2, y2] of edges) {
-          line(x + x1, y1, x + x2, y2, 1, "#fff1ca");
-        }
-      }
-
-      rect(76, 40, 88, 17, "#1b1922");
-      rect(78, 42, 84, 1, "#74606a");
-      rect(78, 54, 84, 1, "#74606a");
-      pixelText("TEAM CONFLICT", 120, 45, "#ad8f8e", "center");
-
-      for (const x of [29, 209]) {
-        line(x, 35, x, 48, 1, "#15131d");
-        line(x - 4, 49, x, 43, 1, "#16141f");
-        line(x + 4, 49, x, 43, 1, "#16141f");
-        rect(x - 5, 49, 11, 35, "#16141d");
-        rect(x - 4, 50, 9, 32, "#39303b");
-        rect(x - 3, 51, 2, 29, "#51404a");
-        rect(x - 4, 54, 9, 3, "#722e3e");
-        rect(x - 4, 75, 9, 2, "#211b27");
-      }
-
-      rect(0, 90, W, 45, "#231c2a");
-      rect(0, 94, W, 41, "#47313f");
-      rect(0, 97, W, 38, "#563646");
-
-      const tiles = ["#5e3b4a", "#66404e", "#563745", "#593847"];
-
-      for (let y = 0; y < 4; y++) {
-        const top = [97, 102, 110, 122][y];
-        const bottom = [102, 110, 122, 135][y];
-        const tileWidth = [24, 30, 40, 60][y];
-
-        for (let x = -tileWidth; x < W; x += tileWidth) {
-          rect(
-            x + (y % 2 ? 5 : 0),
-            top,
-            tileWidth - 1,
-            bottom - top - 1,
-            tiles[Math.floor(random() * tiles.length)]
-          );
-        }
-      }
-
-      for (let x = -100; x < 360; x += 46) {
-        line(120 + (x - 120) * 0.56, 96, x, 134, 1, "#3d2a38");
-      }
-
-      for (const y of [101, 109, 121]) {
-        rect(0, y, W, 1, "#402c3a");
-      }
-
-      for (let i = 0; i < 140; i++) {
+      // Mat floor grain speckles
+      for (let i = 0; i < 90; i++) {
         rect(
-          random() * W,
-          97 + random() * 35,
-          1 + Math.floor(random() * 4),
+          rand() * W,
+          92 + rand() * 29,
+          1 + Math.floor(rand() * 3),
           1,
-          random() > 0.5 ? "#764957" : "#493040"
+          rand() > 0.5 ? "#d46a94" : "#892f53"
         );
       }
 
-      for (const x of [7, 225]) {
-        rect(x, 48, 9, 54, "#100f19");
-        rect(x + 1, 49, 7, 51, "#4c3442");
-        rect(x + 2, 49, 2, 50, "#82505a");
-        rect(x - 1, 48, 11, 4, "#261d27");
-      }
-
-      for (let i = 0; i < 3; i++) {
-        const y = [60, 75, 90][i];
-        const light = i === 1 ? "#d9c8bb" : "#dc3649";
-        const dark = i === 1 ? "#75616b" : "#772033";
-
-        rect(0, y + 2, W, 2, "#17141d");
-        rect(0, y, W, 3, dark);
-        rect(0, y, W, 1, light);
-        rect(0, y + 1, W, 1, i === 1 ? "#aa9598" : "#a6273b");
-
-        for (const x of [48, 119, 190]) {
-          rect(x, y - 1, 3, 5, "#302531");
-          rect(x + 1, y, 1, 3, "#aa8283");
-        }
-      }
-
-      for (const x of [6, 224]) {
-        for (const y of [57, 72, 87]) {
-          const red = x < 100;
-          rect(x, y, 11, 9, ink);
-          rect(x + 1, y + 1, 9, 7, red ? "#941b38" : "#4b4756");
-          rect(x + 2, y + 1, 2, 6, red ? "#dd3449" : "#8c8290");
-          rect(x + 4, y + 3, 5, 1, "#d4b3a4");
-        }
-      }
-
-      rect(0, 123, W, 12, "#17141f");
-      rect(0, 123, W, 1, "#976174");
-      rect(0, 124, W, 1, "#342331");
-
+      // Bottom apron strip
+      rect(0, 123, W, 12, "#15131c");
+      rect(0, 123, W, 1, "#dc243a");
+      rect(0, 124, W, 1, "#35212d");
       pixelText("TEAM CONFLICT", 120, 126, "#f2d6c9", "center");
-
       for (const x of [58, 166]) {
         rect(x, 128, 16, 2, "#a62b42");
         rect(x + 4, 131, 12, 1, "#603042");
@@ -3296,6 +3513,31 @@
     }
 
     buildStage();
+
+    function drawRopes() {
+      for (const x of [3, 229]) {
+        rect(x, 56, 8, 48, "#100f18");
+        rect(x + 1, 57, 6, 45, "#2f2835");
+        rect(x + 2, 57, 2, 44, "#54475b");
+        rect(x - 1, 56, 10, 3, "#1d1822");
+      }
+      for (let i = 0; i < 3; i++) {
+        const y = [64, 77, 89][i];
+        const light = i === 1 ? "#ebe3dc" : "#dc2a40";
+        const mid = i === 1 ? "#b8ada8" : "#a81e31";
+        const dark = i === 1 ? "#6e6567" : "#691423";
+        rect(0, y + 2, W, 1, "#17141d");
+        rect(0, y, W, 2, dark);
+        rect(0, y, W, 1, light);
+        rect(0, y + 1, W, 1, mid);
+        for (const px of [4, 228]) {
+          const red = px < 100;
+          rect(px, y - 2, 8, 6, ink);
+          rect(px + 1, y - 1, 6, 4, red ? "#941b38" : "#444150");
+          rect(px + 2, y - 1, 2, 3, red ? "#dd3449" : "#7e788a");
+        }
+      }
+    }
 
     function pulse(t, a, b, c, d) {
       if (t < a || t > d) return 0;
@@ -3328,23 +3570,37 @@
 
     function leg(hip, knee, ankle, toe, p, rear = false) {
       limb(hip, knee, rear ? 9 : 10, p, rear);
-
-      const start = point(knee, ankle, 0.22);
-      const end = point(knee, ankle, 0.89);
-
       limb(knee, ankle, 7, p, rear);
 
       if (p === joshua) {
-        segment(start, end, 7, [p.K, p.D, p.G, p.g]);
+        if (rear) {
+          const th1 = point(hip, knee, 0.30);
+          const th2 = point(hip, knee, 0.88);
+          const thm = point(hip, knee, 0.56);
+          line(th1[0], th1[1], th2[0], th2[1], 5, p.T);
+          line(th1[0] - 1, th1[1], th2[0] - 1, th2[1], 2, p.U);
+          rect(thm[0] - 1, thm[1] - 1, 2, 2, p.t);
 
-        for (const amount of [0.22, 0.56, 0.83]) {
-          const [x, y] = point(start, end, amount);
+          const sh1 = point(knee, ankle, 0.12);
+          const sh2 = point(knee, ankle, 0.76);
+          const shm = point(knee, ankle, 0.42);
+          line(sh1[0], sh1[1], sh2[0], sh2[1], 4, p.T);
+          line(sh1[0] - 1, sh1[1], sh2[0] - 1, sh2[1], 1, p.U);
+          rect(shm[0], shm[1], 2, 1, p.t);
+        }
 
-          if (Math.abs(ankle[0] - knee[0]) > Math.abs(ankle[1] - knee[1])) {
-            rect(x, y - 2, 1, 5, p.D);
-          } else {
-            rect(x - 2, y, 5, 1, p.D);
-          }
+        const wrap = point(knee, ankle, 0.75);
+        segment(wrap, ankle, 7, [p.K, p.X, p.Y, p.Z]);
+        if (!rear) {
+          rect(knee[0] - 2, knee[1] - 1, 5, 3, p.M);
+          rect(knee[0] - 2, knee[1] - 1, 3, 2, p.L);
+        }
+      } else if (p === scott) {
+        const wrap = point(knee, ankle, 0.75);
+        segment(wrap, ankle, 7, [p.K, "#16161d", "#272833", "#404252"]);
+        if (!rear) {
+          rect(knee[0] - 2, knee[1] - 1, 5, 3, p.M);
+          rect(knee[0] - 2, knee[1] - 1, 3, 2, p.L);
         }
       } else {
         const wrap = point(knee, ankle, 0.72);
@@ -3360,25 +3616,31 @@
       limb(elbow, fist, 7, p, rear);
 
       if (tattoo) {
-        const a = point(shoulder, elbow, 0.18);
-        const b = point(shoulder, elbow, 0.74);
+        const u1 = point(shoulder, elbow, 0.14);
+        const u2 = point(shoulder, elbow, 0.82);
+        const um = point(shoulder, elbow, 0.45);
+        line(u1[0], u1[1], u2[0], u2[1], 4, p.T);
+        line(u1[0] - 1, u1[1], u2[0] - 1, u2[1], 2, p.U);
+        rect(um[0] - 1, um[1] - 1, 2, 2, p.t);
 
-        line(a[0] - 1, a[1], b[0] - 1, b[1], 2, p.T);
-        rect(a[0] - 2, a[1] - 1, 5, 2, p.T);
-        rect(b[0] - 2, b[1] - 1, 4, 1, p.T);
-        rect(a[0] + 1, a[1] + 2, 2, 2, p.t);
-
-        const forearm = point(elbow, fist, 0.35);
-        rect(forearm[0] - 2, forearm[1], 4, 2, p.T);
+        const f1 = point(elbow, fist, 0.16);
+        const f2 = point(elbow, fist, 0.72);
+        const fm = point(elbow, fist, 0.44);
+        line(f1[0], f1[1], f2[0], f2[1], 3, p.T);
+        line(f1[0] - 1, f1[1], f2[0] - 1, f2[1], 1, p.U);
+        rect(fm[0], fm[1], 2, 1, p.t);
+      } else if (p === scott) {
+        const sleeveEnd = point(shoulder, elbow, 0.50);
+        segment(shoulder, sleeveEnd, 9, [p.K, "#16161d", "#272833", "#3d3f4d"]);
       }
 
       sprite(glove, fist[0] - 5, fist[1] - 5, p);
     }
 
     function shadow(x, size) {
-      rect(x - size, 117, size * 2, 2, "#362331");
-      rect(x - size + 4, 116, size * 2 - 8, 4, "#30202d");
-      rect(x - size + 9, 117, size * 2 - 18, 2, "#231b27");
+      rect(x - size, 117, size * 2, 2, "#6d2241");
+      rect(x - size + 4, 116, size * 2 - 8, 4, "#541a33");
+      rect(x - size + 9, 117, size * 2 - 18, 2, "#391224");
     }
 
     function drawFighter(x, dir, p, pose) {
@@ -3388,6 +3650,7 @@
       } = pose;
 
       const isJosh = p === joshua;
+      const isScott = p === scott;
       const kicking = Math.max(high, low, teep, knee);
       const raised = Math.max(chamber, kicking, check);
       const hipY = 83 + bob - round(2 * kicking) + round(2 * hurt);
@@ -3505,13 +3768,14 @@
         leg(frontHip, frontKnee, frontAnkle, frontToe, p);
       }
 
-      limb([0, -9], [lean, -26], isJosh ? 13 : 11, p);
+      limb([0, -9], [lean, -26], isJosh || isScott ? 13 : 11, p);
       limb([lean, -24], [lean + 1, -31], 8, p);
 
-      sprite(turn ? backTorso : torso, -9, -26, p, lean);
+      const activeTorso = isScott ? (turn ? scottBackTorso : scottTorso) : (turn ? backTorso : torso);
+      sprite(activeTorso, -9, -26, p, lean);
 
       if (isJosh) {
-        sprite(chestInk, lean - 7, -22, p, -round(lean * 0.2));
+        sprite(chestInk, lean - 7, -23, p, -round(lean * 0.2));
 
         if (turn) {
           rect(lean - 1, -22, 2, 10, p.T);
@@ -3523,13 +3787,13 @@
       const headY = -42 - round(hurt * 2);
 
       sprite(
-        turn ? backHead : isJosh ? joshHead : lucaHead,
+        turn ? backHead : isJosh ? joshHead : isScott ? scottHead : lucaHead,
         headX,
         headY,
         p
       );
 
-      if (!turn && !isJosh) {
+      if (!turn && !isJosh && !isScott) {
         rect(headX + 4, headY + 4, 4, 1, "#514250");
       }
 
@@ -3539,16 +3803,22 @@
 
       sprite(shorts, -10, -7, p);
 
-      if (!isJosh) {
+      if (isJosh) {
+        rect(-7, -5, 14, 1, p.R);
+        rect(-3, -3, 7, 5, p.Y);
+        rect(-2, -2, 5, 1, p.W);
+        rect(-2, -1, 1, 2, p.W);
+        rect(-2, 1, 5, 1, p.W);
+      } else if (isScott) {
+        rect(-7, -5, 14, 1, p.R);
+        rect(-3, -3, 7, 5, p.Y);
+        rect(-2, -2, 5, 1, p.W);
+        rect(-2, 0, 5, 1, p.W);
+      } else {
         rect(-6, -5, 12, 1, p.R);
         rect(-2, -2, 5, 1, p.R);
         rect(-2, -1, 1, 3, p.R);
         rect(-2, 1, 5, 1, p.R);
-      } else {
-        rect(-7, -5, 14, 1, p.D);
-        rect(-2, -2, 5, 1, p.W);
-        rect(-2, -1, 1, 2, p.W);
-        rect(-2, 1, 5, 1, p.W);
       }
 
       arm(frontShoulder, frontElbow, frontFist, p, false, isJosh);
@@ -3560,41 +3830,266 @@
       ctx.restore();
     }
 
-    const sequence = [
-      { type: "idle", frames: 24, attacker: 0, gap: 74, hits: [] },
-      { type: "box", frames: 30, attacker: 0, gap: 46, hits: [9, 17] },
-      { type: "idle", frames: 14, attacker: 0, gap: 74, hits: [] },
-      { type: "round", frames: 27, attacker: 1, gap: 47, hits: [13] },
-      { type: "check", frames: 25, attacker: 0, gap: 55, hits: [12] },
-      { type: "idle", frames: 18, attacker: 0, gap: 74, hits: [] },
-      { type: "teep", frames: 27, attacker: 1, gap: 45, hits: [12] },
-      { type: "knee", frames: 34, attacker: 0, gap: 28, hits: [17] },
-      { type: "idle", frames: 20, attacker: 0, gap: 74, hits: [] },
-      { type: "box", frames: 30, attacker: 1, gap: 46, hits: [9, 17] },
-      { type: "spin", frames: 27, attacker: 0, gap: 47, hits: [11] }
+    // Team Conflict celebration roster (14 teammates mirroring real group photo)
+    const teammates = [
+      { tx: 16, ty: 100, startX: -14, h: 33, shirt: "#1a1a22", shorts: "#2857b0", skin: "#e0b095", hair: "#3d373b", glove: "#2c2e39", phase: 0, label: "scott" },
+      { tx: 33, ty: 93, startX: -18, h: 34, shirt: "#eae6df", shorts: "#1e1f26", skin: "#c99679", hair: "#1f1b20", glove: "#ce173b", phase: 2 },
+      { tx: 48, ty: 99, startX: -20, h: 32, shirt: "#33394a", shorts: "#6b2638", skin: "#946148", hair: "#17141a", glove: "#3570cc", phase: 4 },
+      { tx: 63, ty: 92, startX: -24, h: 34, shirt: "#dc384a", shorts: "#1a1922", skin: "#f0c8b0", hair: "#6b4730", glove: "#1f202a", phase: 1 },
+      { tx: 78, ty: 98, startX: -28, h: 31, shirt: "#c46282", shorts: "#1f1e28", skin: "#d9a282", hair: "#2b211f", glove: "#329bc1", phase: 3 },
+      { tx: 93, ty: 92, startX: -32, h: 34, shirt: "#282a34", shorts: "#3a4538", skin: "#e8bea6", hair: "#705338", glove: "#dc243a", phase: 5 },
+      { tx: 107, ty: 93, startX: -36, h: 33, shirt: "#2b528c", shorts: "#1a1b22", skin: "#6e4735", hair: "#121015", glove: "#e63a55", phase: 2 },
+      { tx: 133, ty: 93, startX: 274, h: 33, shirt: "#e24d86", shorts: "#191820", skin: "#d29674", hair: "#1d181a", glove: "#ffd65a", phase: 3 },
+      { tx: 148, ty: 92, startX: 270, h: 34, shirt: "#d89c7f", shorts: "#1e2028", skin: "#d89c7f", hair: "#6b4c32", glove: "#ce173b", phase: 0 },
+      { tx: 162, ty: 98, startX: 266, h: 31, shirt: "#3d4652", shorts: "#1a1b24", skin: "#eac0a6", hair: "#4a382c", glove: "#3570cc", phase: 4 },
+      { tx: 177, ty: 92, startX: 262, h: 34, shirt: "#1e212a", shorts: "#2b2d38", skin: "#b88264", hair: "#1b181d", glove: "#dc243a", phase: 1 },
+      { tx: 192, ty: 99, startX: 258, h: 33, shirt: "#d88b61", shorts: "#e6d7cf", skin: "#d88b61", hair: "#171722", glove: "#329bc1", phase: 5, label: "luca" },
+      { tx: 207, ty: 93, startX: 254, h: 34, shirt: "#4c5442", shorts: "#1a1a22", skin: "#e5bba2", hair: "#5a3c28", glove: "#2c2e39", phase: 2 },
+      { tx: 222, ty: 100, startX: 250, h: 25, shirt: "#d8b095", shorts: "#8a1f32", skin: "#ecc3aa", hair: "#8a6745", glove: "#3570cc", phase: 3 }
     ];
 
-    const special = {
-      type: "spin",
-      frames: 21,
-      attacker: 0,
-      gap: 47,
-      hits: [7],
-      manual: true
-    };
+    function drawTeammate(m, x, tick) {
+      const bob = Math.abs(Math.sin((tick + m.phase * 2.1) * 0.48)) * 2.4;
+      const armWave = Math.sin((tick + m.phase * 1.7) * 0.65) > -0.15 ? 1 : 0;
+      const yBase = round(m.ty - bob);
+      const top = yBase - m.h;
+      const headH = m.h < 28 ? 6 : 7;
+      const headW = m.h < 28 ? 6 : 7;
+      const torsoY = top + headH + 1;
+      const torsoH = round((m.h - headH - 2) * 0.56);
+      const legY = torsoY + torsoH;
+      const legH = yBase - legY;
 
-    let frame = 0;
-    let moveIndex = 0;
-    let moveFrame = 0;
-    let manual = false;
-    let previousGap = 74;
-    let currentGap = 74;
+      // Ground shadow
+      rect(x - 6, m.ty - 1, 12, 2, "#6d2241");
+
+      // Raised cheering arms
+      const armY = armWave ? top - 3 : top + 5;
+      rect(x - 7, armY, 3, torsoY - armY + 4, ink);
+      rect(x - 6, armY + 1, 1, torsoY - armY + 2, m.skin);
+      rect(x + 4, armY, 3, torsoY - armY + 4, ink);
+      rect(x + 5, armY + 1, 1, torsoY - armY + 2, m.skin);
+      // Gloves
+      rect(x - 8, armY - 3, 5, 4, ink);
+      rect(x - 7, armY - 2, 3, 2, m.glove);
+      rect(x + 3, armY - 3, 5, 4, ink);
+      rect(x + 4, armY - 2, 3, 2, m.glove);
+
+      // Legs
+      rect(x - 4, legY, 3, legH, ink);
+      rect(x - 3, legY, 1, legH - 1, m.skin);
+      rect(x + 1, legY, 3, legH, ink);
+      rect(x + 2, legY, 1, legH - 1, m.skin);
+
+      // Shorts
+      rect(x - 5, legY - 3, 10, 5, ink);
+      rect(x - 4, legY - 2, 8, 3, m.shorts);
+
+      // Torso / Shirt
+      rect(x - 5, torsoY, 10, torsoH, ink);
+      rect(x - 4, torsoY + 1, 8, torsoH - 2, m.shirt);
+      if (m.label === "scott") {
+        rect(x + 1, torsoY + 3, 1, 1, "#f5efe6");
+      }
+
+      // Head
+      rect(x - Math.floor(headW / 2) - 1, top - 1, headW + 2, headH + 2, ink);
+      rect(x - Math.floor(headW / 2), top, headW, headH, m.skin);
+      rect(x - Math.floor(headW / 2), top, headW, 2, m.hair);
+      // Smile
+      rect(x - 1, top + headH - 2, 3, 1, "#1e161a");
+    }
+
+    function drawBelt(cx, cy, tick) {
+      const glintX = cx - 14 + (tick * 2) % 28;
+      // Curved thick black leather strap held in Josh's gloves
+      line(cx - 28, cy + 5, cx - 18, cy + 3, 5, "#0d0b12");
+      line(cx - 28, cy + 5, cx - 18, cy + 3, 3, "#1f1b26");
+      line(cx + 18, cy + 3, cx + 28, cy + 5, 5, "#0d0b12");
+      line(cx + 18, cy + 3, cx + 28, cy + 5, 3, "#1f1b26");
+      rect(cx - 20, cy + 1, 40, 7, "#0d0b12");
+      rect(cx - 19, cy + 2, 38, 5, "#1f1b26");
+
+      // Side gold plates
+      for (const sx of [cx - 16, cx + 10]) {
+        rect(sx, cy, 6, 8, "#0d0b12");
+        rect(sx + 1, cy + 1, 4, 6, "#c4851d");
+        rect(sx + 1, cy + 2, 4, 3, "#ffd75c");
+      }
+
+      // Center gleaming gold championship plate
+      rect(cx - 9, cy - 2, 18, 12, "#0d0b12");
+      rect(cx - 8, cy - 1, 16, 10, "#c4851d");
+      rect(cx - 7, cy, 14, 8, "#ffd75c");
+      rect(cx - 6, cy + 1, 12, 2, "#fff3b0");
+      // Animated glint sweep
+      if (glintX >= cx - 7 && glintX <= cx + 5) {
+        rect(glintX, cy, 2, 8, "#fff8d6");
+      }
+      // Crimson center jewel
+      rect(cx - 2, cy + 2, 4, 4, "#8a1428");
+      rect(cx - 1, cy + 3, 2, 2, "#ff4257");
+      // Side studs
+      rect(cx - 5, cy + 3, 1, 2, "#8a1428");
+      rect(cx + 4, cy + 3, 1, 2, "#8a1428");
+
+      // Animated sparkle pixels around the belt
+      const sp = tick % 12;
+      if (sp < 6) {
+        rect(cx - 11, cy - 3, 1, 3, "#fff6c8");
+        rect(cx - 12, cy - 2, 3, 1, "#fff6c8");
+      } else {
+        rect(cx + 11, cy - 2, 1, 3, "#fff6c8");
+        rect(cx + 10, cy - 1, 3, 1, "#fff6c8");
+      }
+    }
+
+    function drawJoshChampion(cx, yFeet, tick) {
+      const bounce = tick % 16 < 8 ? 0 : -1;
+      const p = joshua;
+      const hipY = yFeet - 19 + bounce;
+
+      // Ground shadow
+      shadow(cx, 22);
+
+      // Left leg (bare) and right leg (Japanese tattoo sleeve)
+      limb([cx - 6, hipY + 2], [cx - 8, yFeet - 10], 8, p);
+      limb([cx - 8, yFeet - 10], [cx - 9, yFeet - 3], 6, p);
+      // Tattoo sleeve on Josh's right leg (viewer left!)
+      line(cx - 6, hipY + 4, cx - 8, yFeet - 10, 4, p.T);
+      line(cx - 7, hipY + 4, cx - 9, yFeet - 10, 2, p.U);
+      rect(cx - 8, hipY + 8, 2, 2, p.t);
+      line(cx - 8, yFeet - 9, cx - 9, yFeet - 4, 3, p.T);
+
+      limb([cx + 6, hipY + 2], [cx + 8, yFeet - 10], 8, p);
+      limb([cx + 8, yFeet - 10], [cx + 9, yFeet - 3], 6, p);
+
+      // Dark ankle wraps + bare feet
+      rect(cx - 12, yFeet - 5, 6, 4, p.K);
+      rect(cx - 11, yFeet - 4, 4, 2, p.Y);
+      rect(cx - 13, yFeet - 2, 7, 2, p.K);
+      rect(cx - 12, yFeet - 1, 5, 1, p.L);
+
+      rect(cx + 6, yFeet - 5, 6, 4, p.K);
+      rect(cx + 7, yFeet - 4, 4, 2, p.Y);
+      rect(cx + 6, yFeet - 2, 7, 2, p.K);
+      rect(cx + 7, yFeet - 1, 5, 1, p.L);
+
+      // Black Muay Thai shorts + crimson trim + crisp white C
+      sprite(shorts, cx - 10, hipY - 5, p);
+      rect(cx - 7, hipY - 3, 14, 1, p.R);
+      rect(cx - 3, hipY - 1, 7, 5, p.Y);
+      rect(cx - 2, hipY, 5, 1, p.W);
+      rect(cx - 2, hipY + 1, 1, 2, p.W);
+      rect(cx - 2, hipY + 3, 5, 1, p.W);
+
+      // Raised tattooed arms holding the gold belt cleanly ABOVE Joshua's head
+      const beltY = hipY - 51;
+      const shL = [cx - 9, hipY - 21];
+      const elL = [cx - 21, hipY - 33];
+      const fL = [cx - 25, beltY + 4];
+      const shR = [cx + 9, hipY - 21];
+      const elR = [cx + 21, hipY - 33];
+      const fR = [cx + 25, beltY + 4];
+
+      arm(shL, elL, fL, p, false, true);
+      arm(shR, elR, fR, p, false, true);
+
+      // Front athletic torso + chest/rib Japanese tattoos
+      sprite(torso, cx - 9, hipY - 24, p);
+      sprite(chestInk, cx - 7, hipY - 22, p);
+
+      // Front-facing Joshua head (both bright blue eyes + big smile, fully unobstructed!)
+      sprite(joshChampHead, cx - 7, hipY - 38, p);
+
+      // Gleaming gold championship belt hoisted high overhead
+      drawBelt(cx, beltY, tick);
+    }
+
+    // Confetti pool for celebration
+    const confettiColors = ["#ffd75c", "#dc243a", "#fff6d6", "#ff5263", "#ffffff"];
+    const confetti = Array.from({ length: 44 }, (_, i) => ({
+      x: (i * 29) % W,
+      y: -((i * 17) % 110),
+      vx: ((i % 3) - 1) * 0.4,
+      vy: 0.9 + (i % 4) * 0.35,
+      color: confettiColors[i % confettiColors.length],
+      w: i % 3 === 0 ? 2 : 1
+    }));
+
+    function drawConfetti(tick) {
+      for (const c of confetti) {
+        const cx = (c.x + c.vx * tick + W * 4) % W;
+        const cy = ((c.y + c.vy * tick) % 120);
+        if (cy >= 22 && cy < 122) {
+          rect(cx, cy, c.w, 2, c.color);
+        }
+      }
+    }
+
+    // Playable fight state
+    let phase = "countdown"; // "countdown" | "fight" | "ko" | "victory" | "defeat"
+    let opponent = Math.random() < 0.5 ? luca : scott;
+    let tick = 0;
+    let phaseTick = 0;
+    let timeLeftTicks = FIGHT_TICKS;
+    let koReason = "K.O.!";
+
+    let positions = [72, 168];
     let hp = [100, 100];
     let trailingHp = [100, 100];
+    let special = 100;
     let flashes = [0, 0];
     let sparks = [];
     let flash = 0;
     let shake = 0;
+
+    let playerMove = null; // { type, t, dur, hitTick, hitDone, hit2Done? }
+    let oppMove = null;
+    let playerHurt = 0;
+    let oppHurt = 0;
+    let oppBlock = 0;
+    let aiCooldown = 26;
+    let aiRetreat = 0;
+
+    const input = { left: false, right: false, block: false };
+
+    function clearInputs() {
+      input.left = false;
+      input.right = false;
+      input.block = false;
+      [padLeft, padRight, padBlock].forEach((b) => {
+        if (b) b.classList.remove("is-pressed");
+      });
+    }
+
+    function resetFight(swapOpponent = false) {
+      if (swapOpponent) {
+        opponent = opponent === luca ? scott : luca;
+      }
+      clearInputs();
+      phase = "countdown";
+      tick = 0;
+      phaseTick = 0;
+      timeLeftTicks = FIGHT_TICKS;
+      koReason = "K.O.!";
+      positions = [72, 168];
+      hp = [100, 100];
+      trailingHp = [100, 100];
+      special = 100;
+      flashes = [0, 0];
+      sparks = [];
+      flash = 0;
+      shake = 0;
+      playerMove = null;
+      oppMove = null;
+      playerHurt = 0;
+      oppHurt = 0;
+      oppBlock = 0;
+      aiCooldown = 24;
+      aiRetreat = 0;
+      renderFrame();
+    }
 
     function makePose() {
       return {
@@ -3614,121 +4109,47 @@
       };
     }
 
-    function getAction() {
-      const move = manual ? special : sequence[moveIndex];
-      const t = moveFrame;
-      const hit = move.hits[0] || 10;
-      const attack = makePose();
-      const defend = makePose();
-
-      const bounce = [0, 0, -1, -2, -2, -1, 0, 1, 1, 0];
-
-      attack.bob = bounce[frame % bounce.length];
-      defend.bob = bounce[(frame + 4) % bounce.length];
-
-      const approach = pulse(
-        t,
-        0,
-        Math.max(2, hit - 3),
-        move.frames - 8,
-        move.frames - 1
-      );
-
-      currentGap = mix(74, move.gap, approach);
-
-      if (manual && t < 4) {
-        currentGap = mix(previousGap, move.gap, t / 4);
-      }
-
-      switch (move.type) {
-        case "box":
-          attack.jab = pulse(t, 5, 9, 10, 14);
-          attack.cross = pulse(t, 12, 17, 18, 23);
+    function applyMovePose(pose, mv) {
+      if (!mv) return;
+      const t = mv.t;
+      switch (mv.type) {
+        case "punch":
+          pose.jab = pulse(t, 1, 4, 5, 7);
+          pose.cross = pulse(t, 5, 8, 9, 11);
           break;
-
-        case "round":
-          attack.chamber = pulse(t, 4, 9, 16, 22);
-          attack.high = pulse(t, 9, 13, 15, 20);
+        case "kick":
+          pose.chamber = pulse(t, 1, 4, 10, 14);
+          pose.high = pulse(t, 4, 7, 9, 13);
           break;
-
-        case "spin":
-          attack.spin = pulse(t, hit - 7, hit - 4, hit - 2, hit + 3);
-          attack.turn = t >= hit - 5 && t <= hit - 3;
-          attack.chamber = pulse(t, hit - 6, hit - 2, hit + 3, hit + 8);
-          attack.high = pulse(t, hit - 3, hit, hit + 2, hit + 7);
+        case "low":
+          pose.chamber = pulse(t, 1, 4, 9, 12);
+          pose.low = pulse(t, 4, 7, 8, 12);
           break;
-
-        case "check":
-          attack.chamber = pulse(t, 4, 8, 15, 20);
-          attack.low = pulse(t, 8, 12, 13, 18);
-          defend.check = pulse(t, 5, 10, 15, 21);
-          break;
-
         case "teep":
-          attack.chamber = pulse(t, 3, 8, 15, 21);
-          attack.teep = pulse(t, 8, 12, 14, 19);
+          pose.chamber = pulse(t, 1, 4, 9, 12);
+          pose.teep = pulse(t, 4, 7, 9, 12);
           break;
-
         case "knee":
-          attack.grab = pulse(t, 4, 10, 22, 27);
-          attack.chamber = pulse(t, 10, 14, 20, 25);
-          attack.knee = pulse(t, 12, 17, 19, 24);
+          pose.grab = pulse(t, 0, 3, 8, 11);
+          pose.chamber = pulse(t, 2, 5, 9, 12);
+          pose.knee = pulse(t, 4, 6, 8, 11);
+          break;
+        case "special":
+          pose.spin = pulse(t, 1, 4, 7, 12);
+          pose.turn = t >= 2 && t <= 4;
+          pose.chamber = pulse(t, 2, 5, 11, 16);
+          pose.high = pulse(t, 5, 8, 11, 16);
           break;
       }
-
-      for (const impact of move.hits) {
-        if (move.type !== "check") {
-          defend.hurt = Math.max(
-            defend.hurt,
-            pulse(t, impact - 1, impact + 1, impact + 2, impact + 6)
-          );
-        }
-      }
-
-      const left = 120 - Math.floor(currentGap / 2);
-      const right = 120 + Math.ceil(currentGap / 2);
-
-      return {
-        move,
-        left,
-        right,
-        poses: move.attacker === 0 ? [attack, defend] : [defend, attack]
-      };
     }
 
-    function impact(action) {
-      const { move, left, right } = action;
-      const victim = 1 - move.attacker;
-      const direction = move.attacker === 0 ? 1 : -1;
-      const victimX = victim === 0 ? left : right;
-
-      const blocked = move.type === "check";
-      const body = move.type === "teep" || move.type === "knee";
-
-      const x = victimX - direction * (blocked ? 18 : body ? 7 : 5);
-      const y = blocked ? 91 : body ? 69 : 51;
-
-      const damage = move.manual ? 8 : blocked ? 0 : move.type === "box" ? 3 : 6;
-
-      hp[victim] = Math.max(5, hp[victim] - damage);
-      flashes[victim] = blocked ? 1 : 3;
-      flash = move.manual ? 3 : 2;
-      shake = move.manual ? 3 : 2;
-
+    function spawnSpark(x, y, strong, blocked) {
       const rays = [
         [1, 0], [-1, 0], [0, 1], [0, -1],
         [1, 1], [-1, 1], [1, -1], [-1, -1],
         [2, -1], [-2, 1], [1, 2], [-1, -2]
       ];
-
-      sparks.push({
-        x,
-        y,
-        age: 0,
-        strong: Boolean(move.manual),
-        blocked,
-        rays
-      });
+      sparks.push({ x, y, age: 0, strong, blocked, rays });
     }
 
     function drawSparks() {
@@ -3747,7 +4168,6 @@
         rays.forEach(([dx, dy], i) => {
           const length = i % 3 === 0 ? 4 : 2;
           const scale = Math.max(Math.abs(dx), Math.abs(dy));
-
           const start = radius + 2;
           const end = start + Math.max(1, length + (strong ? 2 : 0) - age);
 
@@ -3763,29 +4183,230 @@
       }
     }
 
-    function drawHealth(index) {
-      const left = index === 0;
+    function triggerMove(kind) {
+      if (!active || closing || !permitted()) return;
+      if (phase === "victory" || phase === "defeat") return;
+      if (phase === "countdown") return;
+      if (phase !== "fight" || playerMove) return;
+
+      if (kind === "special") {
+        if (special >= SPECIAL_COST) {
+          special = Math.max(0, special - SPECIAL_COST);
+          playerMove = { type: "special", t: 0, dur: 18, hitTick: 8, hitDone: false };
+        } else {
+          playerMove = { type: "knee", t: 0, dur: 13, hitTick: 6, hitDone: false };
+        }
+      } else if (kind === "kick") {
+        playerMove = { type: "kick", t: 0, dur: 15, hitTick: 7, hitDone: false };
+      } else if (kind === "punch") {
+        playerMove = { type: "punch", t: 0, dur: 12, hitTick: 4, hit2Tick: 8, hitDone: false, hit2Done: false };
+      }
+    }
+
+    function applyStrike(attackerIdx, dmg, range, knockback, strong, bodyShot) {
+      const victimIdx = 1 - attackerIdx;
+      const dist = Math.abs(positions[1] - positions[0]);
+      if (dist > range) return;
+
+      const blocked = victimIdx === 0 ? input.block && !playerMove : oppBlock > 0;
+      const dealt = blocked ? Math.max(1, Math.round(dmg * 0.22)) : dmg;
+
+      hp[victimIdx] = Math.max(0, hp[victimIdx] - dealt);
+      flashes[victimIdx] = blocked ? 1 : 3;
+      if (attackerIdx === 0 && !blocked) {
+        special = Math.min(100, special + (strong ? 0 : 12));
+      }
+      if (!blocked) {
+        if (victimIdx === 0) playerHurt = strong ? 9 : 6;
+        else oppHurt = strong ? 10 : 6;
+      }
+
+      const pushDir = attackerIdx === 0 ? 1 : -1;
+      if (knockback > 0 && !blocked) {
+        positions[victimIdx] = clamp(
+          positions[victimIdx] + pushDir * knockback,
+          attackerIdx === 0 ? positions[0] + 24 : 28,
+          attackerIdx === 0 ? 212 : positions[1] - 24
+        );
+      }
+
+      const sparkX = positions[victimIdx] - pushDir * (blocked ? 12 : 6);
+      const sparkY = blocked ? 76 : bodyShot ? 69 : 51;
+      spawnSpark(sparkX, sparkY, strong && !blocked, blocked);
+      flash = strong && !blocked ? 3 : blocked ? 0 : 2;
+      shake = strong && !blocked ? 3 : blocked ? 0 : 1;
+
+      if (hp[1] <= 0) {
+        koReason = "K.O.!";
+        phase = "ko";
+        phaseTick = 0;
+        clearInputs();
+      } else if (hp[0] <= 0) {
+        phase = "defeat";
+        phaseTick = 0;
+        clearInputs();
+      }
+    }
+
+    function stepGame() {
+      tick++;
+      phaseTick++;
+
+      for (let i = 0; i < 2; i++) {
+        trailingHp[i] = Math.max(hp[i], trailingHp[i] - 0.9);
+        flashes[i] = Math.max(0, flashes[i] - 1);
+      }
+      sparks.forEach(s => s.age++);
+      sparks = sparks.filter(s => s.age < 6);
+      flash = Math.max(0, flash - 1);
+      shake = Math.max(0, shake - 1);
+      playerHurt = Math.max(0, playerHurt - 1);
+      oppHurt = Math.max(0, oppHurt - 1);
+      oppBlock = Math.max(0, oppBlock - 1);
+
+      if (phase === "countdown") {
+        if (phaseTick >= COUNTDOWN_TICKS) {
+          phase = "fight";
+          phaseTick = 0;
+        }
+        return;
+      }
+
+      if (phase === "ko") {
+        if (phaseTick >= KO_TICKS) {
+          phase = "victory";
+          phaseTick = 0;
+        }
+        return;
+      }
+
+      if (phase === "victory" || phase === "defeat") {
+        return;
+      }
+
+      // Active 30-second fight
+      timeLeftTicks = Math.max(0, timeLeftTicks - 1);
+      special = Math.min(100, special + 1.4);
+
+      if (timeLeftTicks === 0) {
+        if (hp[0] >= hp[1]) {
+          koReason = "TIME! WIN!";
+          phase = "ko";
+          phaseTick = 0;
+        } else {
+          phase = "defeat";
+          phaseTick = 0;
+        }
+        clearInputs();
+        return;
+      }
+
+      // Player movement
+      const canMoveP = !playerMove && playerHurt <= 1;
+      if (canMoveP) {
+        const speed = input.block ? 1.1 : 2.6;
+        if (input.left) positions[0] = Math.max(26, positions[0] - speed);
+        if (input.right) positions[0] = Math.min(positions[1] - 24, positions[0] + speed);
+      }
+
+      // Player attack progression
+      if (playerMove) {
+        playerMove.t++;
+        if (playerMove.type === "punch") {
+          if (!playerMove.hitDone && playerMove.t === playerMove.hitTick) {
+            playerMove.hitDone = true;
+            applyStrike(0, 6, 52, 2, false, false);
+          } else if (!playerMove.hit2Done && playerMove.t === playerMove.hit2Tick) {
+            playerMove.hit2Done = true;
+            applyStrike(0, 6, 54, 4, false, false);
+          }
+        } else if (!playerMove.hitDone && playerMove.t === playerMove.hitTick) {
+          playerMove.hitDone = true;
+          if (playerMove.type === "kick") applyStrike(0, 12, 62, 7, false, false);
+          else if (playerMove.type === "knee") applyStrike(0, 9, 48, 4, false, true);
+          else if (playerMove.type === "special") applyStrike(0, 20, 68, 11, true, false);
+        }
+        if (playerMove && playerMove.t >= playerMove.dur) {
+          playerMove = null;
+        }
+      }
+
+      if (phase !== "fight") return;
+
+      // Opponent AI (distinct style for Luca vs Scott)
+      const dist = positions[1] - positions[0];
+      if (oppMove) {
+        oppMove.t++;
+        if (oppMove.type === "punch") {
+          if (!oppMove.hitDone && oppMove.t === oppMove.hitTick) {
+            oppMove.hitDone = true;
+            applyStrike(1, 5, 50, 2, false, false);
+          } else if (!oppMove.hit2Done && oppMove.t === oppMove.hit2Tick) {
+            oppMove.hit2Done = true;
+            applyStrike(1, 5, 52, 3, false, false);
+          }
+        } else if (!oppMove.hitDone && oppMove.t === oppMove.hitTick) {
+          oppMove.hitDone = true;
+          if (oppMove.type === "teep") applyStrike(1, 7, 58, 6, false, true);
+          else if (oppMove.type === "low") applyStrike(1, 8, 56, 4, false, true);
+          else if (oppMove.type === "kick") applyStrike(1, 8, 58, 5, false, false);
+        }
+        if (oppMove && oppMove.t >= oppMove.dur) {
+          oppMove = null;
+          aiCooldown = 22 + Math.floor(Math.random() * 16);
+          if (Math.random() < 0.4) aiRetreat = 10;
+        }
+      } else if (oppHurt <= 1 && oppBlock === 0) {
+        if (aiRetreat > 0) {
+          aiRetreat--;
+          positions[1] = Math.min(212, positions[1] + 1.4);
+        } else if (dist > 50) {
+          positions[1] = Math.max(positions[0] + 24, positions[1] - 1.9);
+        } else if (dist < 34) {
+          positions[1] = Math.min(212, positions[1] + 1.3);
+        }
+
+        // Occasional guard reaction when Josh starts swinging
+        if (playerMove && playerMove.t === 2 && Math.random() < 0.16 && dist < 66) {
+          oppBlock = 10;
+        } else {
+          aiCooldown--;
+          if (aiCooldown <= 0 && dist <= 56) {
+            const roll = Math.random();
+            if (opponent === scott) {
+              // Scott: crisp 1-2 boxing and heavy low kicks
+              if (roll < 0.50) oppMove = { type: "punch", t: 0, dur: 14, hitTick: 6, hit2Tick: 10, hitDone: false, hit2Done: false };
+              else if (roll < 0.85) oppMove = { type: "low", t: 0, dur: 15, hitTick: 8, hitDone: false };
+              else oppMove = { type: "kick", t: 0, dur: 16, hitTick: 8, hitDone: false };
+            } else {
+              // Luca: fast teeps and high kicks
+              if (roll < 0.40) oppMove = { type: "teep", t: 0, dur: 15, hitTick: 8, hitDone: false };
+              else if (roll < 0.72) oppMove = { type: "kick", t: 0, dur: 16, hitTick: 8, hitDone: false };
+              else oppMove = { type: "punch", t: 0, dur: 14, hitTick: 6, hit2Tick: 10, hitDone: false, hit2Done: false };
+            }
+          }
+        }
+      }
+    }
+
+    function drawHealthBar(left, pct, trailPct, bright, base, shade, hitFlash) {
       const x = left ? 5 : 148;
       const width = 87;
       const inner = width - 4;
-      const value = round(inner * hp[index] / 100);
-      const trail = round(inner * trailingHp[index] / 100);
+      const value = round(inner * clamp(pct / 100, 0, 1));
+      const trail = round(inner * clamp(trailPct / 100, 0, 1));
       const fillX = left ? x + 2 : x + width - 2 - value;
       const trailX = left ? x + 2 : x + width - 2 - trail;
 
-      const bright = left ? "#ff5263" : "#87e3f6";
-      const base = left ? "#da2046" : "#359bc4";
-      const shade = left ? "#8e1636" : "#216581";
-
-      rect(x, 12, width, 8, "#786576");
-      rect(x + 1, 13, width - 2, 6, "#181421");
-      rect(trailX, 14, trail, 4, "#b6784c");
-      rect(fillX, 14, value, 4, flashes[index] > 1 ? ivory : base);
-      rect(fillX, 14, value, 1, flashes[index] > 1 ? "#ffffff" : bright);
-      rect(fillX, 17, value, 1, shade);
+      rect(x, 11, width, 7, "#786576");
+      rect(x + 1, 12, width - 2, 5, "#181421");
+      rect(trailX, 13, trail, 3, "#b6784c");
+      rect(fillX, 13, value, 3, hitFlash > 1 ? ivory : base);
+      rect(fillX, 13, value, 1, hitFlash > 1 ? "#ffffff" : bright);
+      rect(fillX, 15, value, 1, shade);
 
       for (let i = 1; i < 8; i++) {
-        rect(x + 2 + round(inner * i / 8), 14, 1, 4, "#281c2c");
+        rect(x + 2 + round(inner * i / 8), 13, 1, 3, "#281c2c");
       }
     }
 
@@ -3793,50 +4414,102 @@
       rect(0, 0, W, 22, "#12111b");
       rect(0, 21, W, 1, "#574054");
 
-      rect(5, 4, 3, 7, "#e12b49");
-      rect(232, 4, 3, 7, "#68cbe8");
+      rect(5, 3, 3, 7, "#e12b49");
+      rect(232, 3, 3, 7, opponent.barBright);
 
-      pixelText("JOSHUA", 11, 4, ivory);
-      pixelText("LUCA", 229, 4, ivory, "right");
+      pixelText("JOSHUA", 11, 3, ivory);
+      pixelText(opponent.name, 229, 3, ivory, "right");
 
-      drawHealth(0);
-      drawHealth(1);
+      drawHealthBar(true, hp[0], trailingHp[0], joshua.barBright, joshua.barBase, joshua.barShade, flashes[0]);
+      drawHealthBar(false, hp[1], trailingHp[1], opponent.barBright, opponent.barBase, opponent.barShade, flashes[1]);
 
-      rect(95, 3, 50, 16, "#3a2a37");
-      rect(96, 4, 48, 14, "#201925");
-      rect(98, 5, 44, 1, "#72505c");
-      pixelText("ROUND 1", 120, 8, "#ffd68b", "center");
+      // Special meter bar directly under Joshua's HP bar
+      const spWidth = 83;
+      const spFill = round(spWidth * clamp(special / 100, 0, 1));
+      const spReady = special >= SPECIAL_COST;
+      rect(5, 18, 87, 3, "#181421");
+      rect(7, 19, spFill, 1, spReady ? (tick % 8 < 4 ? "#fff3a6" : "#ffd65a") : "#d9873c");
+
+      // Center 30-second countdown clock box
+      rect(97, 2, 46, 18, "#3a2a37");
+      rect(98, 3, 44, 16, "#201925");
+      rect(100, 4, 40, 1, "#72505c");
+
+      if (phase === "victory") {
+        pixelText("WIN!", 120, 8, "#ffd65a", "center", 1);
+      } else if (phase === "defeat") {
+        pixelText("K.O.", 120, 8, "#ff5263", "center", 1);
+      } else {
+        const secs = Math.ceil(timeLeftTicks / FPS);
+        const label = String(secs).padStart(2, "0");
+        const clockColor = secs <= 5 ? "#ff5263" : "#ffd68b";
+        pixelText(label, 120, 5, clockColor, "center", 2);
+      }
     }
 
-    function drawSpinTrail(action) {
-      const { move, left, right, poses } = action;
-      if (move.type !== "spin") return;
-
-      const pose = poses[move.attacker];
-      if (pose.high < 0.25) return;
-
-      const x = move.attacker === 0 ? left : right;
-      const dir = move.attacker === 0 ? 1 : -1;
-      const color = move.attacker === 0 ? "#e63a55" : "#79d7f2";
-
+    function drawSpinTrail(x, dir, mv) {
+      if (!mv || mv.type !== "special" || mv.t < 4 || mv.t > 14) return;
       ctx.save();
-      ctx.globalAlpha = 0.62;
-
+      ctx.globalAlpha = 0.65;
       for (let i = 0; i < 3; i++) {
         const offset = i * 3;
-
-        line(x + dir * 9, 95 - offset, x + dir * 25, 87 - offset, 1, color);
-        line(x + dir * 25, 87 - offset, x + dir * 38, 73 - offset, 1, color);
+        line(x + dir * 9, 95 - offset, x + dir * 25, 87 - offset, 1, "#ff4251");
+        line(x + dir * 25, 87 - offset, x + dir * 38, 73 - offset, 1, "#e63a55");
         line(x + dir * 38, 73 - offset, x + dir * 43, 58 - offset, 1, ivory);
       }
-
       ctx.restore();
     }
 
-    function render(action) {
-      ctx.save();
+    function drawFightAnnouncements() {
+      if (phase === "countdown") {
+        if (phaseTick < 13) shadowText("3", 120, 62, "#ffd65a", "center", 3);
+        else if (phaseTick < 26) shadowText("2", 120, 62, "#ffd65a", "center", 3);
+        else if (phaseTick < 39) shadowText("1", 120, 62, "#ffd65a", "center", 3);
+        else shadowText("FIGHT!", 120, 64, "#ff5263", "center", 2);
+      } else if (phase === "ko") {
+        shadowText(koReason, 120, 62, "#ffd65a", "center", 2);
+      } else if (phase === "defeat") {
+        rect(48, 52, 144, 30, "#12111b");
+        rect(49, 53, 142, 28, "#201824");
+        shadowText(`${opponent.name} WINS`, 120, 58, "#ff5263", "center", 2);
+        pixelText("TAP REMATCH", 120, 72, ivory, "center", 1);
+      }
+    }
 
-      const offset = shake > 0 ? (frame % 2 === 0 ? 1 : -1) : 0;
+    function drawVictory() {
+      const ease = 1 - Math.pow(1 - clamp(phaseTick / 20, 0, 1), 3);
+
+      // Entire Team Conflict crew rushes in from both sides and cheers behind Joshua
+      for (const m of teammates) {
+        if (m.ty <= 94) {
+          const curX = mix(m.startX, m.tx, ease);
+          drawTeammate(m, curX, phaseTick);
+        }
+      }
+      for (const m of teammates) {
+        if (m.ty > 94) {
+          const curX = mix(m.startX, m.tx, ease);
+          drawTeammate(m, curX, phaseTick);
+        }
+      }
+
+      // Joshua front-and-center holding the gleaming gold championship belt above his head!
+      drawJoshChampion(120, 119, phaseTick);
+
+      // Animated celebration confetti
+      drawConfetti(phaseTick);
+
+      // Bold victory banner over dark strip so text pops cleanly off the ceiling LEDs
+      rect(60, 22, 120, 17, "#121117");
+      rect(61, 23, 118, 15, "#1d1924");
+      rect(61, 23, 118, 1, "#ffd75c");
+      rect(61, 37, 118, 1, "#dc243a");
+      shadowText("CHAMPION!", 120, 25, "#ffd75c", "center", 2);
+    }
+
+    function renderFrame() {
+      ctx.save();
+      const offset = shake > 0 ? (tick % 2 === 0 ? 1 : -1) : 0;
 
       ctx.drawImage(stage, 0, 0);
       ctx.beginPath();
@@ -3844,68 +4517,54 @@
       ctx.clip();
       ctx.translate(offset, 0);
 
-      shadow(action.left, 24);
-      shadow(action.right, 23);
-
-      drawSpinTrail(action);
-
-      if (action.move.attacker === 0) {
-        drawFighter(action.right, -1, luca, action.poses[1]);
-        drawFighter(action.left, 1, joshua, action.poses[0]);
+      if (phase === "victory") {
+        drawVictory();
       } else {
-        drawFighter(action.left, 1, joshua, action.poses[0]);
-        drawFighter(action.right, -1, luca, action.poses[1]);
-      }
+        drawRopes();
 
-      if (flash > 0) {
-        ctx.globalAlpha = flash === 3 ? 0.14 : 0.055;
-        rect(0, 22, W, 101, "#ffe8be");
-        ctx.globalAlpha = 1;
-      }
+        shadow(positions[0], 24);
+        shadow(positions[1], 23);
 
-      drawSparks();
-      ctx.restore();
+        drawSpinTrail(positions[0], 1, playerMove);
 
-      drawHud();
-    }
+        const bounce = [0, 0, -1, -2, -2, -1, 0, 1, 1, 0];
+        const pPose = makePose();
+        const oPose = makePose();
+        pPose.bob = bounce[tick % bounce.length];
+        oPose.bob = bounce[(tick + 4) % bounce.length];
 
-    function advance() {
-      const action = getAction();
+        if (input.block && !playerMove && phase === "fight") {
+          pPose.check = 0.85;
+        }
+        if (oppBlock > 0 && !oppMove && phase === "fight") {
+          oPose.check = 0.85;
+        }
+        applyMovePose(pPose, playerMove);
+        applyMovePose(oPose, oppMove);
 
-      if (action.move.hits.includes(moveFrame)) {
-        impact(action);
-      }
+        if (playerHurt > 0) pPose.hurt = clamp(playerHurt / 6, 0, 1);
+        if (oppHurt > 0) oPose.hurt = clamp(oppHurt / 6, 0, 1);
 
-      render(action);
-
-      for (let i = 0; i < 2; i++) {
-        trailingHp[i] = Math.max(hp[i], trailingHp[i] - 0.7);
-        flashes[i] = Math.max(0, flashes[i] - 1);
-      }
-
-      sparks.forEach(spark => spark.age++);
-      sparks = sparks.filter(spark => spark.age < 6);
-
-      flash = Math.max(0, flash - 1);
-      shake = Math.max(0, shake - 1);
-      frame++;
-      moveFrame++;
-
-      if (moveFrame >= action.move.frames) {
-        moveFrame = 0;
-
-        if (manual) {
-          manual = false;
-          moveIndex = 0;
+        if (playerMove) {
+          drawFighter(positions[1], -1, opponent, oPose);
+          drawFighter(positions[0], 1, joshua, pPose);
         } else {
-          moveIndex = (moveIndex + 1) % sequence.length;
+          drawFighter(positions[0], 1, joshua, pPose);
+          drawFighter(positions[1], -1, opponent, oPose);
         }
 
-        if (moveIndex === 0 && Math.min(...hp) <= 28) {
-          hp = [100, 100];
-          trailingHp = [100, 100];
+        if (flash > 0) {
+          ctx.globalAlpha = flash === 3 ? 0.14 : 0.055;
+          rect(0, 22, W, 101, "#ffe8be");
+          ctx.globalAlpha = 1;
         }
+
+        drawSparks();
+        drawFightAnnouncements();
       }
+
+      ctx.restore();
+      drawHud();
     }
 
     let active = false;
@@ -3941,7 +4600,8 @@
 
       if (elapsed >= STEP) {
         lastTime = time - (elapsed % STEP);
-        advance();
+        stepGame();
+        renderFrame();
       }
 
       rafId = requestAnimationFrame(animate);
@@ -3953,39 +4613,6 @@
       if (active && !closing && !document.hidden) {
         rafId = requestAnimationFrame(animate);
       }
-    }
-
-    function resetFight() {
-      frame = 0;
-      moveIndex = 0;
-      moveFrame = 0;
-      manual = false;
-      previousGap = 74;
-      currentGap = 74;
-      hp = [100, 100];
-      trailingHp = [100, 100];
-      flashes = [0, 0];
-      sparks = [];
-      flash = 0;
-      shake = 0;
-      render(getAction());
-    }
-
-    function throwCombo() {
-      if (!active || closing || !permitted()) return;
-      if (manual && moveFrame < 10) return;
-
-      previousGap = currentGap;
-      manual = true;
-      moveFrame = 0;
-
-      if (hp[1] <= 5) {
-        hp[1] = 100;
-        trailingHp[1] = 100;
-      }
-
-      advance();
-      startAnimation();
     }
 
     function lockPage() {
@@ -4061,6 +4688,7 @@
       closeTimer = 0;
 
       stopAnimation();
+      clearInputs();
       curtain.classList.remove("is-visible", "is-active");
 
       unlockPage();
@@ -4075,6 +4703,7 @@
       if (!active) return;
 
       stopAnimation();
+      clearInputs();
       closing = true;
       curtain.classList.remove("is-visible");
 
@@ -4105,49 +4734,146 @@
       curtain.classList.add("is-active");
       curtain.scrollTop = 0;
 
-      resetFight();
+      resetFight(false);
 
       void curtain.offsetWidth;
 
       curtain.classList.add("is-visible");
-      enterButton.focus({ preventScroll: true });
+      if (padPunch) padPunch.focus({ preventScroll: true });
 
       startAnimation();
+    }
+
+    function bindHold(button, key) {
+      if (!button) return;
+      const onDown = (event) => {
+        event.preventDefault();
+        input[key] = true;
+        button.classList.add("is-pressed");
+      };
+      const onUp = () => {
+        input[key] = false;
+        button.classList.remove("is-pressed");
+      };
+      button.addEventListener("pointerdown", onDown);
+      button.addEventListener("pointerup", onUp);
+      button.addEventListener("pointercancel", onUp);
+      button.addEventListener("pointerleave", onUp);
+      button.addEventListener("keydown", (e) => {
+        if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          input[key] = true;
+          button.classList.add("is-pressed");
+        }
+      });
+      button.addEventListener("keyup", (e) => {
+        if (e.key === " " || e.key === "Enter") {
+          input[key] = false;
+          button.classList.remove("is-pressed");
+        }
+      });
+    }
+
+    function bindAction(button, kind) {
+      if (!button) return;
+      let lastPointer = 0;
+      button.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+        lastPointer = Date.now();
+        triggerMove(kind);
+      });
+      button.addEventListener("click", () => {
+        if (Date.now() - lastPointer < 450) return;
+        triggerMove(kind);
+      });
+    }
+
+    bindHold(padLeft, "left");
+    bindHold(padRight, "right");
+    bindHold(padBlock, "block");
+    bindAction(padPunch, "punch");
+    bindAction(padKick, "kick");
+    bindAction(padSpecial, "special");
+
+    function getFocusable() {
+      return Array.from(curtain.querySelectorAll("button:not([disabled])"));
     }
 
     function onKeydown(event) {
       if (!active || closing || event.isComposing) return;
 
-      if (event.key === "Escape") {
+      const k = event.key;
+
+      if (k === "Escape") {
         event.preventDefault();
         event.stopPropagation();
         dismiss();
         return;
       }
 
-      if (event.key === "Enter" && event.target !== comboButton) {
-        event.preventDefault();
-        event.stopPropagation();
-        dismiss();
+      if (k === "Tab") {
+        const items = getFocusable();
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        const focused = document.activeElement;
+        if (event.shiftKey && (focused === first || focused === curtain)) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (focused === last || focused === curtain)) {
+          event.preventDefault();
+          first.focus();
+        }
         return;
       }
 
-      if (event.key !== "Tab") return;
-
-      const focused = document.activeElement;
-
-      if (event.shiftKey && (focused === enterButton || focused === curtain)) {
+      if (k === "ArrowLeft" || k === "a" || k === "A") {
         event.preventDefault();
-        comboButton.focus();
-      } else if (!event.shiftKey && (focused === comboButton || focused === curtain)) {
+        input.left = true;
+        if (padLeft) padLeft.classList.add("is-pressed");
+      } else if (k === "ArrowRight" || k === "d" || k === "D") {
         event.preventDefault();
-        enterButton.focus();
+        input.right = true;
+        if (padRight) padRight.classList.add("is-pressed");
+      } else if (k === "ArrowDown" || k === "s" || k === "S" || k === "Shift") {
+        event.preventDefault();
+        input.block = true;
+        if (padBlock) padBlock.classList.add("is-pressed");
+      } else if (k === "j" || k === "J" || k === "z" || k === "Z") {
+        triggerMove("punch");
+      } else if (k === "k" || k === "K" || k === "x" || k === "X") {
+        triggerMove("kick");
+      } else if (k === "l" || k === "L" || k === " ") {
+        event.preventDefault();
+        triggerMove("special");
+      } else if (k === "r" || k === "R") {
+        resetFight(true);
+      }
+    }
+
+    function onKeyup(event) {
+      if (!active) return;
+      const k = event.key;
+      if (k === "ArrowLeft" || k === "a" || k === "A") {
+        input.left = false;
+        if (padLeft) padLeft.classList.remove("is-pressed");
+      } else if (k === "ArrowRight" || k === "d" || k === "D") {
+        input.right = false;
+        if (padRight) padRight.classList.remove("is-pressed");
+      } else if (k === "ArrowDown" || k === "s" || k === "S" || k === "Shift") {
+        input.block = false;
+        if (padBlock) padBlock.classList.remove("is-pressed");
       }
     }
 
     enterButton.addEventListener("click", () => dismiss());
-    comboButton.addEventListener("click", throwCombo);
+    restartButton.addEventListener("click", () => {
+      resetFight(true);
+      startAnimation();
+    });
     curtain.addEventListener("keydown", onKeydown);
+    window.addEventListener("keyup", onKeyup);
+    window.addEventListener("blur", clearInputs);
 
     curtain.addEventListener("transitionend", event => {
       if (
@@ -4164,12 +4890,16 @@
 
       if (document.hidden) {
         stopAnimation();
+        clearInputs();
       } else if (!closing) {
         startAnimation();
       }
     });
 
-    window.addEventListener("pagehide", stopAnimation);
+    window.addEventListener("pagehide", () => {
+      stopAnimation();
+      clearInputs();
+    });
 
     window.addEventListener("pageshow", () => {
       if (active && !closing) startAnimation();
