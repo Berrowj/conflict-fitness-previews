@@ -51,6 +51,9 @@
       --mask-hero-fade: linear-gradient(90deg, transparent 0%, oklch(5% 0.008 50) 24%, oklch(5% 0.008 50) 100%);
       --scrim-coach-1: oklch(6% 0.008 50 / .18);
       --scrim-coach-2: oklch(6% 0.008 50 / .93);
+      --scrim-pt-head-mid: rgba(11, 11, 11, .28);
+      --scrim-pt-head: rgba(11, 11, 11, .9);
+      --shadow-pt-text: 0 2px 20px rgba(0, 0, 0, .9);
       --space-5: 20px;
       --space-6: 24px;
       --space-8: 32px;
@@ -819,42 +822,77 @@
     }
 
     .pt-head {
+      position: relative;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: var(--space-4);
-      padding: var(--space-4) var(--space-6);
+      justify-content: flex-end;
+      min-height: 210px;
+      padding: var(--space-8) var(--space-6) var(--space-3);
       border-bottom: 1px solid var(--color-rule);
       background: var(--color-paper);
+      color: var(--color-ink);
+      text-align: center;
+      overflow: hidden;
     }
 
-    .pt-head-lead {
-      display: flex;
-      align-items: center;
-      gap: var(--space-3);
-      min-width: 0;
+    .pt-head::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(180deg, transparent 0%, transparent 40%, var(--scrim-pt-head-mid) 68%, var(--scrim-pt-head) 100%);
+      pointer-events: none;
+    }
+
+    .pt-head-cutout {
+      position: absolute;
+      left: 50%;
+      bottom: -14%;
+      z-index: 1;
+      height: 112%;
+      width: auto;
+      max-width: none;
+      transform: translateX(-50%);
+      opacity: 0.92;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .pt-head-copy {
+      position: relative;
+      z-index: 3;
+    }
+
+    .pt-head-close {
+      position: absolute;
+      top: var(--space-3);
+      right: var(--space-4);
+      z-index: 4;
     }
 
     .pt-title {
       font-family: var(--font-display);
       font-weight: 400;
-      font-size: clamp(30px, 4vw, 48px);
-      line-height: 1;
+      font-size: clamp(38px, 5.4vw, 62px);
+      line-height: .96;
       text-transform: uppercase;
+      text-shadow: var(--shadow-pt-text);
     }
 
     .pt-sub {
       margin-top: var(--space-1);
-      color: var(--color-muted);
+      color: var(--color-ink-2);
       font-size: 14px;
+      text-shadow: var(--shadow-pt-text);
     }
 
     .pt-body {
       overflow-y: auto;
-      padding: var(--space-5) var(--space-6) var(--space-6);
+      padding: var(--space-4) var(--space-6) var(--space-5);
       display: flex;
       flex-direction: column;
-      gap: var(--space-5);
+      gap: var(--space-4);
     }
 
     .pt-rates {
@@ -889,15 +927,6 @@
       background: var(--color-paper-3);
     }
 
-    .pt-avatar {
-      width: 48px;
-      height: 48px;
-      flex: 0 0 48px;
-      border-radius: var(--radius-sharp);
-      object-fit: cover;
-      object-position: center 20%;
-    }
-
     .pt-rate-copy {
       min-width: 0;
     }
@@ -930,10 +959,10 @@
       border-radius: var(--radius-sharp);
       background: var(--color-paper-2);
       color: var(--color-ink);
-      padding: var(--space-5);
+      padding: var(--space-4) var(--space-5);
       display: flex;
       flex-direction: column;
-      gap: var(--space-4);
+      gap: var(--space-3);
     }
 
     .pt-panel-head {
@@ -2467,7 +2496,17 @@
       }
 
       .pt-head {
-        padding: var(--space-4);
+        min-height: 212px;
+        padding: var(--space-12) var(--space-4) var(--space-4);
+      }
+
+      .pt-head-close {
+        top: var(--space-2);
+        right: var(--space-2);
+      }
+
+      .pt-title {
+        font-size: clamp(32px, 9.2vw, 44px);
       }
 
       .pt-body {
@@ -2920,14 +2959,12 @@
 
   <dialog class="pt-modal" id="ptModal" aria-labelledby="ptModalTitle">
     <div class="pt-head">
-      <div class="pt-head-lead">
-        <img class="pt-avatar" src="../assets/coach-josh.jpg" alt="" width="48" height="48">
-        <div>
-          <h2 class="pt-title" id="ptModalTitle">Book PT with Josh.</h2>
-          <p class="pt-sub">Joshua Lappin, 60 min, Old Woking</p>
-        </div>
+      <img class="pt-head-cutout" src="../assets/josh-cutout.png" alt="" aria-hidden="true">
+      <div class="pt-head-copy">
+        <h2 class="pt-title" id="ptModalTitle">Book PT with Josh.</h2>
+        <p class="pt-sub">Joshua Lappin, 60 min, Old Woking</p>
       </div>
-      <button type="button" class="circle-button" id="closePtModal">
+      <button type="button" class="circle-button pt-head-close" id="closePtModal">
         <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
         <span>Close</span>
       </button>
@@ -3882,16 +3919,16 @@
                     <input class="pt-input" id="ptClientContact" type="text" autocomplete="email" placeholder="07... or you@email.com" value="${escapeHtml(clientContact)}">
                   </div>
                 </div>
+                <div class="pt-submit-row">
+                  <a class="btn btn-red" id="ptWaBtn" href="${escapeHtml(buildWaHref(rate))}" target="_blank" rel="noopener noreferrer">
+                    Request slot on WhatsApp
+                    <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+                  </a>
+                  <a class="text-link" href="tel:+447867770122">Call 07867 770122</a>
+                </div>
+                <p class="pt-reassure">No payment taken until Josh confirms your slot.</p>
               </div>
             </div>
-            <div class="pt-submit-row">
-              <a class="btn btn-red" id="ptWaBtn" href="${escapeHtml(buildWaHref(rate))}" target="_blank" rel="noopener noreferrer">
-                Request slot on WhatsApp
-                <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
-              </a>
-              <a class="text-link" href="tel:+447867770122">Call 07867 770122</a>
-            </div>
-            <p class="pt-reassure">No payment taken until Josh confirms your slot.</p>
           `;
 
           const waBtn = document.getElementById("ptWaBtn");
