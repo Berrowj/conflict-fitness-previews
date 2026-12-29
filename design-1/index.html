@@ -796,6 +796,258 @@
       color: var(--color-ink-2);
     }
 
+    .pt-modal {
+      width: min(100%, 880px);
+      max-width: calc(100vw - 24px);
+      max-height: 92dvh;
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--color-rule-strong);
+      border-radius: var(--radius-sharp);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      overflow: hidden;
+    }
+
+    .pt-modal::backdrop {
+      background: var(--scrim-dialog);
+    }
+
+    .pt-modal[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: var(--space-4) var(--space-6);
+      border-bottom: 1px solid var(--color-rule);
+      background: var(--color-paper);
+    }
+
+    .pt-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .pt-sub {
+      margin-top: var(--space-1);
+      color: var(--color-muted);
+      font-size: 14px;
+    }
+
+    .pt-body {
+      overflow-y: auto;
+      padding: var(--space-5) var(--space-6) var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+
+    .pt-coaches {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+
+    .pt-coach-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-height: 64px;
+      padding: var(--space-3);
+      border: 1px solid var(--color-rule);
+      border-radius: var(--radius-sharp);
+      background: var(--color-paper-2);
+      color: var(--color-ink);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 220ms var(--ease), background-color 220ms var(--ease);
+    }
+
+    .pt-coach-btn:hover {
+      border-color: var(--color-rule-strong);
+      background: var(--color-paper-3);
+    }
+
+    .pt-coach-btn[aria-selected="true"] {
+      border-color: var(--color-accent);
+      background: var(--color-paper-3);
+    }
+
+    .pt-avatar {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border-radius: var(--radius-sharp);
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .pt-avatar-initials {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border: 1px solid var(--color-rule-strong);
+      border-radius: var(--radius-sharp);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      font-family: var(--font-display);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .pt-coach-copy {
+      min-width: 0;
+    }
+
+    .pt-coach-name {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    .pt-coach-role {
+      display: block;
+      margin-top: 2px;
+      color: var(--color-muted);
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    .pt-panel {
+      border: 1px solid var(--color-rule);
+      border-radius: var(--radius-sharp);
+      background: var(--color-paper-2);
+      color: var(--color-ink);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .pt-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-2) var(--space-4);
+    }
+
+    .pt-panel-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(24px, 2.8vw, 34px);
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .pt-panel-note {
+      color: var(--color-ink-2);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .pt-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-5);
+      font-size: 13px;
+      color: var(--color-ink-2);
+    }
+
+    .pt-cal-frame {
+      width: 100%;
+      min-height: 600px;
+      border: 0;
+      border-radius: var(--radius-sharp);
+      background: var(--color-paper);
+    }
+
+    .pt-label {
+      display: block;
+      margin-bottom: var(--space-2);
+      color: var(--color-ink-2);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .pt-slot-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .pt-pill {
+      min-height: 44px;
+      padding: 0 var(--space-3);
+      border: 1px solid var(--color-rule-strong);
+      border-radius: var(--radius-sharp);
+      background: transparent;
+      color: var(--color-ink-2);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 220ms var(--ease), background-color 220ms var(--ease), color 220ms var(--ease);
+    }
+
+    .pt-pill:hover {
+      border-color: var(--color-ink);
+      color: var(--color-ink);
+    }
+
+    .pt-pill[aria-pressed="true"] {
+      border-color: var(--color-accent);
+      background: var(--color-accent);
+      color: var(--color-accent-ink);
+    }
+
+    .pt-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+
+    .pt-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 var(--space-3);
+      border: 1px solid var(--color-rule-strong);
+      border-radius: var(--radius-sharp);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+    }
+
+    .pt-input::placeholder {
+      color: var(--color-muted);
+    }
+
+    .pt-submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3) var(--space-5);
+      padding-top: var(--space-1);
+    }
+
+    .pt-reassure {
+      color: var(--color-muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
     .section {
       padding-block: var(--section-space);
       background: var(--color-paper);
@@ -2085,6 +2337,44 @@
         flex-direction: column;
       }
 
+      .pt-modal {
+        max-width: 100vw;
+        max-height: 94dvh;
+      }
+
+      .pt-head {
+        padding: var(--space-4);
+      }
+
+      .pt-body {
+        padding: var(--space-4);
+      }
+
+      .pt-coaches {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .pt-coach-btn {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-2);
+        min-height: 0;
+        padding: var(--space-3);
+        overflow: hidden;
+      }
+
+      .pt-coach-name {
+        font-size: 13px;
+      }
+
+      .pt-fields {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .pt-panel {
+        padding: var(--space-4);
+      }
+
       .coach {
         flex: none;
         width: 100%;
@@ -2487,6 +2777,23 @@
     </div>
   </dialog>
 
+  <dialog class="pt-modal" id="ptModal" aria-labelledby="ptModalTitle">
+    <div class="pt-head">
+      <div>
+        <h2 class="pt-title" id="ptModalTitle">Book a PT.</h2>
+        <p class="pt-sub">£60, 60 min, Old Woking</p>
+      </div>
+      <button type="button" class="circle-button" id="closePtModal">
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        <span>Close</span>
+      </button>
+    </div>
+    <div class="pt-body">
+      <div class="pt-coaches" id="ptCoaches" role="tablist" aria-label="Choose a trainer"></div>
+      <div class="pt-panel" id="ptPanel" role="tabpanel"></div>
+    </div>
+  </dialog>
+
   <main id="home">
     <section class="hero" aria-labelledby="heroHeading">
       <video
@@ -2832,16 +3139,15 @@
             <dd class="ledger-detail"></dd>
             <dd class="ledger-price">£60</dd>
             <dd class="ledger-action">
-              <a
+              <button
+                type="button"
                 class="text-link ledger-buy"
-                href="https://team-conflict-limited.odoo.com/form?product=pts-woking"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Select 1-Hour PT"
+                data-open-pt
+                aria-label="Book 1-Hour PT"
               >
-                Select
-                <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
-              </a>
+                Book
+                <svg class="icon" aria-hidden="true"><use href="#icon-next"/></svg>
+              </button>
             </dd>
           </div>
         </dl>
@@ -2856,15 +3162,14 @@
             Choose membership
             <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
           </a>
-          <a
+          <button
+            type="button"
             class="btn btn-ghost"
-            href="https://team-conflict-limited.odoo.com/form?product=pts-woking"
-            target="_blank"
-            rel="noopener noreferrer"
+            data-open-pt
           >
             Book PT
-            <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
-          </a>
+            <svg class="icon" aria-hidden="true"><use href="#icon-next"/></svg>
+          </button>
         </div>
       </div>
     </section>
@@ -3259,6 +3564,198 @@
           });
         }
       });
+
+      /* PT Booking Modal: paste each coach's free Cal.com link ("username/pt-1hr")
+       * to switch them instantly from WhatsApp slot request to live Cal.com + Stripe booking. */
+      const PT_COACHES = [
+        { id: "josh", name: "Joshua Lappin", first: "Josh", role: "Head Coach", photo: "../assets/coach-josh.jpg", calLink: "" },
+        { id: "scott", name: "Scott Saunders", first: "Scott", role: "Coach", photo: "../assets/coach-scott.jpg", calLink: "" },
+        { id: "luca", name: "Luca Cipollone", first: "Luca", role: "Fighter & Coach", photo: "../assets/coach-luca.jpg", calLink: "" },
+        { id: "tommy", name: "Tommy Cracknell", first: "Tommy", role: "Fighter & Coach", photo: "", initials: "TC", calLink: "" }
+      ];
+      const PT_TIMES = ["Morning", "Afternoon", "Evening"];
+      const ptModal = document.getElementById("ptModal");
+      const closePtModal = document.getElementById("closePtModal");
+      const ptCoachesEl = document.getElementById("ptCoaches");
+      const ptPanelEl = document.getElementById("ptPanel");
+
+      function getUpcomingDays() {
+        const days = [];
+        const fmt = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" });
+        const base = new Date();
+        for (let i = 1; i <= 7; i++) {
+          const d = new Date(base);
+          d.setDate(base.getDate() + i);
+          days.push(fmt.format(d));
+        }
+        return days;
+      }
+
+      if (ptModal && ptCoachesEl && ptPanelEl) {
+        const upcomingDays = getUpcomingDays();
+        let activeCoachId = PT_COACHES[0].id;
+        let selectedDay = upcomingDays[0];
+        let selectedTime = "Evening";
+        let clientName = "";
+        let clientContact = "";
+
+        function escapeHtml(str) {
+          return String(str).replace(/[&<>"']/g, (ch) => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+          }[ch]));
+        }
+
+        function buildWaHref(coach) {
+          const parts = [
+            `Hi Team Conflict, I'd like to book a 1-hour PT (£60) with ${coach.name}.`,
+            `Preferred day: ${selectedDay}`,
+            `Preferred time: ${selectedTime}`
+          ];
+          if (clientName.trim()) parts.push(`Name: ${clientName.trim()}`);
+          if (clientContact.trim()) parts.push(`Contact: ${clientContact.trim()}`);
+          return `https://wa.me/447867770122?text=${encodeURIComponent(parts.join("\n"))}`;
+        }
+
+        function renderCoaches() {
+          ptCoachesEl.innerHTML = PT_COACHES.map((coach) => {
+            const avatar = coach.photo
+              ? `<img class="pt-avatar" src="${escapeHtml(coach.photo)}" alt="" width="44" height="44">`
+              : `<span class="pt-avatar-initials" aria-hidden="true">${escapeHtml(coach.initials || coach.first.slice(0, 2))}</span>`;
+            const selected = coach.id === activeCoachId;
+            return `<button type="button" class="pt-coach-btn" role="tab" data-coach-id="${escapeHtml(coach.id)}" aria-selected="${selected}" aria-controls="ptPanel">${avatar}<span class="pt-coach-copy"><span class="pt-coach-name">${escapeHtml(coach.name)}</span><span class="pt-coach-role">${escapeHtml(coach.role)}</span></span></button>`;
+          }).join("");
+
+          ptCoachesEl.querySelectorAll(".pt-coach-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              activeCoachId = btn.dataset.coachId;
+              renderCoaches();
+              renderPanel();
+            });
+          });
+        }
+
+        function renderPanel() {
+          const coach = PT_COACHES.find((c) => c.id === activeCoachId) || PT_COACHES[0];
+          ptPanelEl.setAttribute("aria-label", `Book PT with ${coach.name}`);
+
+          if (coach.calLink) {
+            const src = `https://app.cal.com/${coach.calLink}?embed=true&theme=dark&layout=month_view`;
+            ptPanelEl.innerHTML = `
+              <div class="pt-panel-head">
+                <h3 class="pt-panel-title">${escapeHtml(coach.name)}</h3>
+                <p class="pt-panel-note">£60 for 60 minutes</p>
+              </div>
+              <div class="pt-steps">
+                <span>1. Pick a day &amp; time</span>
+                <span>2. Pay via Stripe</span>
+                <span>3. ${escapeHtml(coach.first)} confirms &amp; sends invite</span>
+              </div>
+              <iframe class="pt-cal-frame" src="${escapeHtml(src)}" title="Book a PT with ${escapeHtml(coach.name)}" loading="lazy"></iframe>
+            `;
+            return;
+          }
+
+          const dayButtons = upcomingDays.map((day) =>
+            `<button type="button" class="pt-pill" data-pt-day="${escapeHtml(day)}" aria-pressed="${day === selectedDay}">${escapeHtml(day)}</button>`
+          ).join("");
+          const timeButtons = PT_TIMES.map((time) =>
+            `<button type="button" class="pt-pill" data-pt-time="${escapeHtml(time)}" aria-pressed="${time === selectedTime}">${escapeHtml(time)}</button>`
+          ).join("");
+
+          ptPanelEl.innerHTML = `
+            <div class="pt-panel-head">
+              <h3 class="pt-panel-title">${escapeHtml(coach.name)}</h3>
+              <p class="pt-panel-note">Request a slot, pay once confirmed</p>
+            </div>
+            <div>
+              <span class="pt-label">Preferred day</span>
+              <div class="pt-slot-group">${dayButtons}</div>
+            </div>
+            <div>
+              <span class="pt-label">Preferred time</span>
+              <div class="pt-slot-group">${timeButtons}</div>
+            </div>
+            <div class="pt-fields">
+              <div>
+                <label class="pt-label" for="ptClientName">Your name</label>
+                <input class="pt-input" id="ptClientName" type="text" autocomplete="name" placeholder="Full name" value="${escapeHtml(clientName)}">
+              </div>
+              <div>
+                <label class="pt-label" for="ptClientContact">Mobile or email</label>
+                <input class="pt-input" id="ptClientContact" type="text" autocomplete="email" placeholder="07... or you@email.com" value="${escapeHtml(clientContact)}">
+              </div>
+            </div>
+            <div class="pt-submit-row">
+              <a class="btn btn-red" id="ptWaBtn" href="${escapeHtml(buildWaHref(coach))}" target="_blank" rel="noopener noreferrer">
+                Request slot on WhatsApp
+                <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+              </a>
+              <a class="text-link" href="tel:+447867770122">Call 07867 770122</a>
+            </div>
+            <p class="pt-reassure">No payment taken until ${escapeHtml(coach.first)} confirms your slot.</p>
+          `;
+
+          const waBtn = document.getElementById("ptWaBtn");
+          const syncWa = () => {
+            if (waBtn) waBtn.href = buildWaHref(coach);
+          };
+
+          ptPanelEl.querySelectorAll("[data-pt-day]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              selectedDay = btn.dataset.ptDay;
+              ptPanelEl.querySelectorAll("[data-pt-day]").forEach((b) =>
+                b.setAttribute("aria-pressed", String(b === btn))
+              );
+              syncWa();
+            });
+          });
+
+          ptPanelEl.querySelectorAll("[data-pt-time]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              selectedTime = btn.dataset.ptTime;
+              ptPanelEl.querySelectorAll("[data-pt-time]").forEach((b) =>
+                b.setAttribute("aria-pressed", String(b === btn))
+              );
+              syncWa();
+            });
+          });
+
+          const nameInput = document.getElementById("ptClientName");
+          const contactInput = document.getElementById("ptClientContact");
+          if (nameInput) nameInput.addEventListener("input", () => { clientName = nameInput.value; syncWa(); });
+          if (contactInput) contactInput.addEventListener("input", () => { clientContact = contactInput.value; syncWa(); });
+        }
+
+        function openPtModal(coachId) {
+          if (coachId && PT_COACHES.some((c) => c.id === coachId)) {
+            activeCoachId = coachId;
+          }
+          renderCoaches();
+          renderPanel();
+          if (!ptModal.open) ptModal.showModal();
+          syncPlayback();
+        }
+
+        document.querySelectorAll("[data-open-pt]").forEach((btn) => {
+          btn.addEventListener("click", () => openPtModal());
+        });
+
+        if (closePtModal) {
+          closePtModal.addEventListener("click", () => ptModal.close());
+        }
+
+        ptModal.addEventListener("click", (event) => {
+          if (event.target === ptModal) ptModal.close();
+        });
+
+        ptModal.addEventListener("close", syncPlayback);
+
+        const ptParam = new URLSearchParams(location.search).get("pt");
+        if (ptParam) {
+          const match = PT_COACHES.find((c) => c.id === ptParam.toLowerCase());
+          openPtModal(match ? match.id : PT_COACHES[0].id);
+        }
+      }
     })();
   </script>
 
@@ -3285,7 +3782,7 @@
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const permitted = () => !motion.matches;
-    const autoOpen = () => !motion.matches && !new URLSearchParams(location.search).has("skip");
+    const autoOpen = () => !motion.matches && !new URLSearchParams(location.search).has("skip") && !new URLSearchParams(location.search).has("pt");
 
     const W = 240;
     const H = 135;
