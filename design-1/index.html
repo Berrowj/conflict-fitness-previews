@@ -1017,6 +1017,18 @@
       gap: var(--space-2);
     }
 
+    .pt-time-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+
+    .pt-time-grid .pt-pill {
+      min-height: 40px;
+      padding: 0 var(--space-2);
+      font-variant-numeric: tabular-nums;
+    }
+
     .pt-pill {
       min-height: 44px;
       padding: 0 var(--space-3);
@@ -1194,7 +1206,7 @@
     .pt-side-stack {
       display: flex;
       flex-direction: column;
-      gap: var(--space-4);
+      gap: var(--space-3);
     }
 
     .pt-side-stack .pt-fields {
@@ -2555,6 +2567,14 @@
         min-height: 44px;
       }
 
+      .pt-time-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .pt-time-grid .pt-pill {
+        min-height: 44px;
+      }
+
       .coach {
         flex: none;
         width: 100%;
@@ -3753,7 +3773,7 @@
         { id: "solo", alias: "45", price: "£45", label: "Solo PT", note: "1 person, 60 min", calLink: "" },
         { id: "shared", alias: "60", price: "£60", label: "Shared PT", note: "2+ people, 60 min", calLink: "" }
       ];
-      const PT_TIMES = ["Morning", "Afternoon", "Evening"];
+      const PT_TIMES = ["11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"];
       const ptModal = document.getElementById("ptModal");
       const closePtModal = document.getElementById("closePtModal");
       const ptRatesEl = document.getElementById("ptRates");
@@ -3794,15 +3814,24 @@
         return ptMonthTitleFmt.format(new Date(y, m, 1));
       }
 
+      function isBookableDay(d, minDate, maxDate) {
+        if (d < minDate || d > maxDate) return false;
+        const dow = d.getDay();
+        return dow === 3 || dow === 5;
+      }
+
       if (ptModal && ptRatesEl && ptPanelEl) {
         const minDate = startOfDay(new Date());
         minDate.setDate(minDate.getDate() + 1);
         const maxDate = new Date(minDate.getFullYear(), minDate.getMonth(), minDate.getDate() + 89, 23, 59, 59);
         let activeRateId = PT_RATES[0].id;
         let selectedDate = new Date(minDate);
+        while (!isBookableDay(selectedDate, minDate, maxDate) && selectedDate <= maxDate) {
+          selectedDate.setDate(selectedDate.getDate() + 1);
+        }
         let viewYear = selectedDate.getFullYear();
         let viewMonth = selectedDate.getMonth();
-        let selectedTime = "Evening";
+        let selectedTime = "11:00";
         let clientName = "";
         let clientContact = "";
 
@@ -3816,7 +3845,7 @@
           const parts = [
             `Hi Josh, I'd like to book a ${rate.label} (${rate.price}, ${rate.note}).`,
             `Preferred date: ${formatDateLong(selectedDate)}`,
-            `Preferred time: ${selectedTime}`
+            `Preferred time: ${selectedTime} (1 hour)`
           ];
           if (clientName.trim()) parts.push(`Name: ${clientName.trim()}`);
           if (clientContact.trim()) parts.push(`Contact: ${clientContact.trim()}`);
@@ -3850,7 +3879,7 @@
           for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
             const d = new Date(viewYear, viewMonth, dayNum);
             const key = dateKey(d);
-            const disabled = d < minDate || d > maxDate;
+            const disabled = !isBookableDay(d, minDate, maxDate);
             const label = formatDateLong(d);
             cells.push(`<button type="button" class="pt-cal-day" data-cal-date="${key}" aria-pressed="${key === selectedKey}" aria-label="${escapeHtml(label)}"${disabled ? " disabled" : ""}>${dayNum}</button>`);
           }
@@ -3887,27 +3916,30 @@
           ptPanelEl.innerHTML = `
             <div class="pt-panel-head">
               <h3 class="pt-panel-title">${escapeHtml(rate.label)} with Josh (${escapeHtml(rate.price)})</h3>
-              <p class="pt-panel-note">Book up to 90 days ahead, pay once confirmed</p>
+              <p class="pt-panel-note">Wed &amp; Fri, 11am to 6pm (book up to 90 days ahead)</p>
             </div>
             <div class="pt-cal-split">
-              <div class="pt-cal-box">
-                <div class="pt-cal-nav">
-                  <button type="button" class="pt-cal-nav-btn" data-cal-nav="-1" aria-label="Previous month"${atMinMonth ? " disabled" : ""}>&lt;</button>
-                  <span class="pt-cal-month">${escapeHtml(formatMonthTitle(viewYear, viewMonth))}</span>
-                  <button type="button" class="pt-cal-nav-btn" data-cal-nav="1" aria-label="Next month"${atMaxMonth ? " disabled" : ""}>&gt;</button>
+              <div class="pt-side-stack">
+                <div class="pt-cal-box">
+                  <div class="pt-cal-nav">
+                    <button type="button" class="pt-cal-nav-btn" data-cal-nav="-1" aria-label="Previous month"${atMinMonth ? " disabled" : ""}>&lt;</button>
+                    <span class="pt-cal-month">${escapeHtml(formatMonthTitle(viewYear, viewMonth))}</span>
+                    <button type="button" class="pt-cal-nav-btn" data-cal-nav="1" aria-label="Next month"${atMaxMonth ? " disabled" : ""}>&gt;</button>
+                  </div>
+                  <div class="pt-cal-weekdays" aria-hidden="true">
+                    <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                  </div>
+                  <div class="pt-cal-grid" role="group" aria-label="Choose a date">
+                    ${renderCalendarCells()}
+                  </div>
+                  <p class="pt-cal-picked">Selected: <strong id="ptPickedDate">${escapeHtml(formatDateLong(selectedDate))}</strong></p>
                 </div>
-                <div class="pt-cal-weekdays" aria-hidden="true">
-                  <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
-                </div>
-                <div class="pt-cal-grid" role="group" aria-label="Choose a date">
-                  ${renderCalendarCells()}
-                </div>
-                <p class="pt-cal-picked">Selected: <strong id="ptPickedDate">${escapeHtml(formatDateLong(selectedDate))}</strong></p>
+                <p class="pt-reassure">Online PTs run Wed &amp; Fri, 11am to 6pm. Live slots sync to Josh's calendar once connected.</p>
               </div>
               <div class="pt-side-stack">
                 <div>
-                  <span class="pt-label">Preferred time</span>
-                  <div class="pt-slot-group">${timeButtons}</div>
+                  <span class="pt-label">1-hour time slot</span>
+                  <div class="pt-time-grid">${timeButtons}</div>
                 </div>
                 <div class="pt-fields">
                   <div>
@@ -3926,7 +3958,6 @@
                   </a>
                   <a class="text-link" href="tel:+447867770122">Call 07867 770122</a>
                 </div>
-                <p class="pt-reassure">No payment taken until Josh confirms your slot.</p>
               </div>
             </div>
           `;
