@@ -3142,7 +3142,7 @@
 
           <div class="ledger-row">
             <dt>1-Hour PT</dt>
-            <dd class="ledger-detail"></dd>
+            <dd class="ledger-detail">Solo or 2+ people</dd>
             <dd class="ledger-price">£45 / £60</dd>
             <dd class="ledger-action">
               <button
@@ -3572,11 +3572,11 @@
       });
 
       /* PT Booking Modal (Josh Lappin only): paste Josh's two free Cal.com event links
-       * ("joshua-lappin/pt-60" and "joshua-lappin/pt-45") to switch from the preview
+       * ("joshua-lappin/pt-solo" and "joshua-lappin/pt-shared") to switch from the preview
        * slot-request fallback to live Cal.com + Stripe booking. */
       const PT_RATES = [
-        { id: "60", price: "£60", label: "1-Hour PT", note: "60-minute session", calLink: "" },
-        { id: "45", price: "£45", label: "1-Hour PT", note: "£45 hourly rate", calLink: "" }
+        { id: "solo", alias: "45", price: "£45", label: "Solo PT", note: "1 person, 60 min", calLink: "" },
+        { id: "shared", alias: "60", price: "£60", label: "Shared PT", note: "2+ people, 60 min", calLink: "" }
       ];
       const PT_TIMES = ["Morning", "Afternoon", "Evening"];
       const ptModal = document.getElementById("ptModal");
@@ -3612,7 +3612,7 @@
 
         function buildWaHref(rate) {
           const parts = [
-            `Hi Josh, I'd like to book a 1-hour PT (${rate.price}).`,
+            `Hi Josh, I'd like to book a ${rate.label} (${rate.price}, ${rate.note}).`,
             `Preferred day: ${selectedDay}`,
             `Preferred time: ${selectedTime}`
           ];
@@ -3645,14 +3645,14 @@
             ptPanelEl.innerHTML = `
               <div class="pt-panel-head">
                 <h3 class="pt-panel-title">${escapeHtml(rate.label)} (${escapeHtml(rate.price)})</h3>
-                <p class="pt-panel-note">60 minutes with Joshua Lappin</p>
+                <p class="pt-panel-note">${escapeHtml(rate.note)} with Joshua Lappin</p>
               </div>
               <div class="pt-steps">
                 <span>1. Pick a day &amp; time</span>
                 <span>2. Pay ${escapeHtml(rate.price)} via Stripe</span>
                 <span>3. Josh confirms &amp; sends invite</span>
               </div>
-              <iframe class="pt-cal-frame" src="${escapeHtml(src)}" title="Book a ${escapeHtml(rate.price)} PT with Joshua Lappin" loading="lazy"></iframe>
+              <iframe class="pt-cal-frame" src="${escapeHtml(src)}" title="Book a ${escapeHtml(rate.label)} (${escapeHtml(rate.price)}) with Joshua Lappin" loading="lazy"></iframe>
             `;
             return;
           }
@@ -3666,7 +3666,7 @@
 
           ptPanelEl.innerHTML = `
             <div class="pt-panel-head">
-              <h3 class="pt-panel-title">1-Hour PT with Josh (${escapeHtml(rate.price)})</h3>
+              <h3 class="pt-panel-title">${escapeHtml(rate.label)} with Josh (${escapeHtml(rate.price)})</h3>
               <p class="pt-panel-note">Request a slot, pay once confirmed</p>
             </div>
             <div>
@@ -3754,7 +3754,8 @@
 
         const ptParam = new URLSearchParams(location.search).get("pt");
         if (ptParam) {
-          const match = PT_RATES.find((r) => r.id === ptParam.toLowerCase());
+          const key = ptParam.toLowerCase();
+          const match = PT_RATES.find((r) => r.id === key || r.alias === key);
           openPtModal(match ? match.id : PT_RATES[0].id);
         }
       }
