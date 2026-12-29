@@ -1048,6 +1048,130 @@
       line-height: 1.4;
     }
 
+    .pt-cal-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+      gap: var(--space-5);
+      align-items: start;
+    }
+
+    .pt-cal-box {
+      border: 1px solid var(--color-rule);
+      border-radius: var(--radius-sharp);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      padding: var(--space-4);
+    }
+
+    .pt-cal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      margin-bottom: var(--space-3);
+    }
+
+    .pt-cal-month {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--color-ink);
+    }
+
+    .pt-cal-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0 var(--space-2);
+      border: 1px solid var(--color-rule-strong);
+      border-radius: var(--radius-sharp);
+      background: transparent;
+      color: var(--color-ink);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 220ms var(--ease), background-color 220ms var(--ease);
+    }
+
+    .pt-cal-nav-btn:hover:not(:disabled) {
+      border-color: var(--color-ink);
+      background: var(--color-paper-2);
+    }
+
+    .pt-cal-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .pt-cal-weekdays,
+    .pt-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space-1);
+    }
+
+    .pt-cal-weekdays {
+      margin-bottom: var(--space-2);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-muted);
+    }
+
+    .pt-cal-day {
+      min-height: 40px;
+      padding: 0;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sharp);
+      background: var(--color-paper-2);
+      color: var(--color-ink);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: border-color 200ms var(--ease), background-color 200ms var(--ease), color 200ms var(--ease);
+    }
+
+    .pt-cal-day:hover:not(:disabled) {
+      border-color: var(--color-rule-strong);
+      background: var(--color-paper-3);
+    }
+
+    .pt-cal-day[aria-pressed="true"] {
+      border-color: var(--color-accent);
+      background: var(--color-accent);
+      color: var(--color-accent-ink);
+    }
+
+    .pt-cal-day:disabled {
+      background: transparent;
+      color: var(--color-muted);
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .pt-cal-blank {
+      min-height: 40px;
+    }
+
+    .pt-cal-picked {
+      margin-top: var(--space-3);
+      font-size: 13px;
+      color: var(--color-ink-2);
+    }
+
+    .pt-side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .pt-side-stack .pt-fields {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     .section {
       padding-block: var(--section-space);
       background: var(--color-paper);
@@ -2378,6 +2502,20 @@
         padding: var(--space-4);
       }
 
+      .pt-cal-split {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-4);
+      }
+
+      .pt-cal-box {
+        padding: var(--space-3);
+      }
+
+      .pt-cal-day,
+      .pt-cal-blank {
+        min-height: 44px;
+      }
+
       .coach {
         flex: none;
         width: 100%;
@@ -3584,22 +3722,49 @@
       const ptRatesEl = document.getElementById("ptRates");
       const ptPanelEl = document.getElementById("ptPanel");
 
-      function getUpcomingDays() {
-        const days = [];
-        const fmt = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" });
-        const base = new Date();
-        for (let i = 1; i <= 7; i++) {
-          const d = new Date(base);
-          d.setDate(base.getDate() + i);
-          days.push(fmt.format(d));
-        }
-        return days;
+      function startOfDay(d) {
+        return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      }
+
+      function dateKey(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function parseDateKey(key) {
+        const [y, m, day] = key.split("-").map(Number);
+        return new Date(y, m - 1, day);
+      }
+
+      const ptDateLongFmt = new Intl.DateTimeFormat("en-GB", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+      const ptMonthTitleFmt = new Intl.DateTimeFormat("en-GB", {
+        month: "long",
+        year: "numeric"
+      });
+
+      function formatDateLong(d) {
+        return ptDateLongFmt.format(d);
+      }
+
+      function formatMonthTitle(y, m) {
+        return ptMonthTitleFmt.format(new Date(y, m, 1));
       }
 
       if (ptModal && ptRatesEl && ptPanelEl) {
-        const upcomingDays = getUpcomingDays();
+        const minDate = startOfDay(new Date());
+        minDate.setDate(minDate.getDate() + 1);
+        const maxDate = new Date(minDate.getFullYear(), minDate.getMonth(), minDate.getDate() + 89, 23, 59, 59);
         let activeRateId = PT_RATES[0].id;
-        let selectedDay = upcomingDays[0];
+        let selectedDate = new Date(minDate);
+        let viewYear = selectedDate.getFullYear();
+        let viewMonth = selectedDate.getMonth();
         let selectedTime = "Evening";
         let clientName = "";
         let clientContact = "";
@@ -3613,7 +3778,7 @@
         function buildWaHref(rate) {
           const parts = [
             `Hi Josh, I'd like to book a ${rate.label} (${rate.price}, ${rate.note}).`,
-            `Preferred day: ${selectedDay}`,
+            `Preferred date: ${formatDateLong(selectedDate)}`,
             `Preferred time: ${selectedTime}`
           ];
           if (clientName.trim()) parts.push(`Name: ${clientName.trim()}`);
@@ -3634,6 +3799,25 @@
               renderPanel();
             });
           });
+        }
+
+        function renderCalendarCells() {
+          const firstOffset = (new Date(viewYear, viewMonth, 1).getDay() + 6) % 7;
+          const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+          const selectedKey = dateKey(selectedDate);
+          const cells = [];
+
+          for (let i = 0; i < firstOffset; i++) {
+            cells.push(`<span class="pt-cal-blank" aria-hidden="true"></span>`);
+          }
+          for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
+            const d = new Date(viewYear, viewMonth, dayNum);
+            const key = dateKey(d);
+            const disabled = d < minDate || d > maxDate;
+            const label = formatDateLong(d);
+            cells.push(`<button type="button" class="pt-cal-day" data-cal-date="${key}" aria-pressed="${key === selectedKey}" aria-label="${escapeHtml(label)}"${disabled ? " disabled" : ""}>${dayNum}</button>`);
+          }
+          return cells.join("");
         }
 
         function renderPanel() {
@@ -3657,9 +3841,8 @@
             return;
           }
 
-          const dayButtons = upcomingDays.map((day) =>
-            `<button type="button" class="pt-pill" data-pt-day="${escapeHtml(day)}" aria-pressed="${day === selectedDay}">${escapeHtml(day)}</button>`
-          ).join("");
+          const atMinMonth = viewYear === minDate.getFullYear() && viewMonth === minDate.getMonth();
+          const atMaxMonth = viewYear === maxDate.getFullYear() && viewMonth === maxDate.getMonth();
           const timeButtons = PT_TIMES.map((time) =>
             `<button type="button" class="pt-pill" data-pt-time="${escapeHtml(time)}" aria-pressed="${time === selectedTime}">${escapeHtml(time)}</button>`
           ).join("");
@@ -3667,24 +3850,38 @@
           ptPanelEl.innerHTML = `
             <div class="pt-panel-head">
               <h3 class="pt-panel-title">${escapeHtml(rate.label)} with Josh (${escapeHtml(rate.price)})</h3>
-              <p class="pt-panel-note">Request a slot, pay once confirmed</p>
+              <p class="pt-panel-note">Book up to 90 days ahead, pay once confirmed</p>
             </div>
-            <div>
-              <span class="pt-label">Preferred day</span>
-              <div class="pt-slot-group">${dayButtons}</div>
-            </div>
-            <div>
-              <span class="pt-label">Preferred time</span>
-              <div class="pt-slot-group">${timeButtons}</div>
-            </div>
-            <div class="pt-fields">
-              <div>
-                <label class="pt-label" for="ptClientName">Your name</label>
-                <input class="pt-input" id="ptClientName" type="text" autocomplete="name" placeholder="Full name" value="${escapeHtml(clientName)}">
+            <div class="pt-cal-split">
+              <div class="pt-cal-box">
+                <div class="pt-cal-nav">
+                  <button type="button" class="pt-cal-nav-btn" data-cal-nav="-1" aria-label="Previous month"${atMinMonth ? " disabled" : ""}>&lt;</button>
+                  <span class="pt-cal-month">${escapeHtml(formatMonthTitle(viewYear, viewMonth))}</span>
+                  <button type="button" class="pt-cal-nav-btn" data-cal-nav="1" aria-label="Next month"${atMaxMonth ? " disabled" : ""}>&gt;</button>
+                </div>
+                <div class="pt-cal-weekdays" aria-hidden="true">
+                  <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                </div>
+                <div class="pt-cal-grid" role="group" aria-label="Choose a date">
+                  ${renderCalendarCells()}
+                </div>
+                <p class="pt-cal-picked">Selected: <strong id="ptPickedDate">${escapeHtml(formatDateLong(selectedDate))}</strong></p>
               </div>
-              <div>
-                <label class="pt-label" for="ptClientContact">Mobile or email</label>
-                <input class="pt-input" id="ptClientContact" type="text" autocomplete="email" placeholder="07... or you@email.com" value="${escapeHtml(clientContact)}">
+              <div class="pt-side-stack">
+                <div>
+                  <span class="pt-label">Preferred time</span>
+                  <div class="pt-slot-group">${timeButtons}</div>
+                </div>
+                <div class="pt-fields">
+                  <div>
+                    <label class="pt-label" for="ptClientName">Your name</label>
+                    <input class="pt-input" id="ptClientName" type="text" autocomplete="name" placeholder="Full name" value="${escapeHtml(clientName)}">
+                  </div>
+                  <div>
+                    <label class="pt-label" for="ptClientContact">Mobile or email</label>
+                    <input class="pt-input" id="ptClientContact" type="text" autocomplete="email" placeholder="07... or you@email.com" value="${escapeHtml(clientContact)}">
+                  </div>
+                </div>
               </div>
             </div>
             <div class="pt-submit-row">
@@ -3698,16 +3895,28 @@
           `;
 
           const waBtn = document.getElementById("ptWaBtn");
+          const pickedEl = document.getElementById("ptPickedDate");
           const syncWa = () => {
             if (waBtn) waBtn.href = buildWaHref(rate);
           };
 
-          ptPanelEl.querySelectorAll("[data-pt-day]").forEach((btn) => {
+          ptPanelEl.querySelectorAll("[data-cal-nav]").forEach((btn) => {
             btn.addEventListener("click", () => {
-              selectedDay = btn.dataset.ptDay;
-              ptPanelEl.querySelectorAll("[data-pt-day]").forEach((b) =>
+              const step = Number(btn.dataset.calNav);
+              const next = new Date(viewYear, viewMonth + step, 1);
+              viewYear = next.getFullYear();
+              viewMonth = next.getMonth();
+              renderPanel();
+            });
+          });
+
+          ptPanelEl.querySelectorAll("[data-cal-date]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              selectedDate = parseDateKey(btn.dataset.calDate);
+              ptPanelEl.querySelectorAll("[data-cal-date]").forEach((b) =>
                 b.setAttribute("aria-pressed", String(b === btn))
               );
+              if (pickedEl) pickedEl.textContent = formatDateLong(selectedDate);
               syncWa();
             });
           });
